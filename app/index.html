@@ -127,7 +127,7 @@ function render(){
   const grp=new Map();other.forEach(b=>{const g=b.src+'|'+b.when;(grp.get(g)||grp.set(g,[]).get(g)).push(b)});
   const chips=[...grp.values()].map(g=>{const on=g.every(b=>ch.on[b.id]);
     return`<button class="chip ${on?'on':''}" data-a="tog" data-ids="${esc(g.map(b=>b.id).join('|'))}"><i>${on?'✓':''}</i><div><b>${esc(g[0].src)}: ${g.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', ')}${g[0].round?'<em>1× pro Runde</em>':''}</b><span>${esc(L(g[0],'when'))}</span></div></button>`}).join('');
-  const dice=ch.cards.map(k=>byKey.get(k)).filter(Boolean).flatMap(c=>(L(c,'text')+'\n'+L(c,'action')).split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|count as success|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet/i.test(t)).map((t,i)=>{const id=key(c)+'#'+i,u=ch.used[id];
+  const dice=ch.cards.map(k=>byKey.get(k)).filter(Boolean).flatMap(c=>(L(c,'text')+'\n'+L(c,'action')).split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet/i.test(t)).map((t,i)=>{const id=key(c)+'#'+i,u=ch.used[id];
     return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(title(c))}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${esc(t)}</span></div></button>`
       :`<div class="chip plain"><div><b>${esc(title(c))}</b><span>${esc(t)}</span></div></div>`})).join('');
   const hasRound=other.some(b=>b.round)||/data-a="use"/.test(dice);
