@@ -7,7 +7,7 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 - `python3 tools/scrape.py` – Wikitext aller Karten/Ermittler aus eldritchhorror.fandom.com nach `data/raw.json` (gitignored).
 - `python3 tools/build.py` – baut `app/cards.json` aus raw.json + `data/de-names.json` (deutsche Suchnamen, großteils geraten) + `data/tr-out-*.json` (deutsche Texte).
 - Übersetzungen greifen nur, wenn der englische Text noch dem in `data/tr-in-*.json` entspricht. Ändert sich die Textbereinigung in `clean()`, fallen Karten still auf Englisch zurück → Build-Ausgabe „uebersetzt: karten N“ prüfen. Kosmetische Ersetzungen deshalb in der `fix`-Liste nach dem Übersetzen, nicht in `clean()`.
-- Boni: `bonuses()` erkennt „+N Skill“ pro Satz; `cond` = always/combat/spell/other. „other“ wird in der App zum Schalter.
+- Boni: `bonuses()` erkennt „+N Skill“ pro Satz; `cond` = always/combat/spell/other. „other“ wird in der App zum Schalter. Sätze mit „once per round“ bekommen `round: true` und sind ebenfalls Schalter; der Knopf „Neue Runde“ setzt sie und die als benutzt markierten Würfel-Effekte zurück.
 
 ## Fallen
 

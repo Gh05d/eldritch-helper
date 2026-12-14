@@ -84,7 +84,9 @@ def bonuses(text):
         if not found:
             continue
         low = sent.lower()
-        if 'combat encounter' in low:
+        if 'combat encounter' in low and 'spell' in low:
+            cond = 'other'  # gilt je nach Wahl für Kampf oder Zauber -> Schalter
+        elif 'combat encounter' in low:
             cond = 'combat'
         elif 'spell' in low:
             cond = 'spell'
@@ -93,7 +95,10 @@ def bonuses(text):
         else:
             cond = 'other'
         for val, skill in found:
-            out.append({'skill': skill.lower(), 'val': int(val), 'cond': cond, 'when': sent.strip()})
+            b = {'skill': skill.lower(), 'val': int(val), 'cond': cond, 'when': sent.strip()}
+            if 'once per round' in low:
+                b['round'] = True  # in der App Schalter statt automatisch
+            out.append(b)
     return out
 
 
@@ -184,6 +189,17 @@ def main():
         apply(c, 'card|' + c['type'] + ':' + c['name'], ('text', 'action', 'reckoning'))
     for i in invs:
         apply(i, 'inv|' + i['name'], ('abilities',))
+    de_skill = {'lore': 'Wissen', 'influence': 'Einfluss', 'observation': 'Wahrnehmung', 'strength': 'Stärke', 'will': 'Wille'}
+    for x in cards + invs:
+        de_text = '\n'.join(x.get(f + 'De', '') for f in ('text', 'action', 'abilities'))
+        for b in x.get('bonuses', []):
+            if b.get('whenDe'):
+                continue
+            # deutschen Satz zum Bonus suchen: gleicher Wert und gleiche Fertigkeit
+            for sent in re.split(r'(?<=[.!?])\s+|\n', de_text):
+                if '+%d' % b['val'] in sent and de_skill[b['skill']] in sent:
+                    b['whenDe'] = sent.strip()
+                    break
     fix = [(r'\bet\b', 'Eldritch token', 'Mythosmarker'),
            (r'NoInvestigators', 'the number of investigators', 'der Anzahl der Ermittler')]
     for x in cards + invs:
