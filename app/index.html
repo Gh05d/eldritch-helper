@@ -89,6 +89,7 @@ const save=()=>localStorage.setItem('eh-state',JSON.stringify(S));
 const cur=()=>S.chars.find(c=>c.id===S.cur);
 const key=c=>c.type+':'+c.name;
 const title=c=>c.de&&c.de[0]&&c.de[0]!==c.name?c.de[0]:c.name;
+const L=(o,f)=>o[f+'De']||o[f]||'';
 const sub=c=>c.de&&c.de[0]&&c.de[0]!==c.name?c.name:'';
 
 function sources(ch){ // alle Bonusquellen des Charakters
@@ -118,8 +119,8 @@ function render(){
   const other=src.filter(b=>b.cond==='other');
   const grp=new Map();other.forEach(b=>{const g=b.src+'|'+b.when;(grp.get(g)||grp.set(g,[]).get(g)).push(b)});
   const chips=[...grp.values()].map(g=>{const on=g.every(b=>ch.on[b.id]);
-    return`<button class="chip ${on?'on':''}" data-a="tog" data-ids="${esc(g.map(b=>b.id).join('|'))}"><i>${on?'✓':''}</i><div><b>${esc(g[0].src)}: ${g.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', ')}</b><span>${esc(g[0].when)}</span></div></button>`}).join('');
-  const dice=ch.cards.map(k=>byKey.get(k)).filter(Boolean).flatMap(c=>(c.text+'\n'+c.action).split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|count as success/i.test(t)).map(t=>`<p><b>${esc(title(c))}:</b> ${esc(t)}</p>`)).join('');
+    return`<button class="chip ${on?'on':''}" data-a="tog" data-ids="${esc(g.map(b=>b.id).join('|'))}"><i>${on?'✓':''}</i><div><b>${esc(g[0].src)}: ${g.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', ')}</b><span>${esc(L(g[0],'when'))}</span></div></button>`}).join('');
+  const dice=ch.cards.map(k=>byKey.get(k)).filter(Boolean).flatMap(c=>(L(c,'text')+'\n'+L(c,'action')).split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|count as success|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet/i.test(t)).map(t=>`<p><b>${esc(title(c))}:</b> ${esc(t)}</p>`)).join('');
   const groups=Object.keys(TY).map(t=>{const cs=ch.cards.map((k,i)=>[byKey.get(k),i]).filter(([c])=>c&&c.type===t);
     return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,c.bonuses.length?c.bonuses.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', '):'')).join('')+'</div>':''}).join('');
   m.innerHTML=`
@@ -132,7 +133,7 @@ function render(){
   <div class="note">Eingerechnet: ${actTxt}. Pro Fertigkeit zählt nur der höchste Bonus; − / + setzt Verbesserungsmarker (max. ±2).</div>
   ${chips?`<h2>Situationsboni (antippen, wenn sie gelten)</h2><div class="chips">${chips}</div>`:''}
   ${dice?`<h2>Würfel-Effekte</h2><div class="box">${dice}</div>`:''}
-  <h2>Fähigkeiten</h2><div class="box">${inv.abilities.split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>
+  <h2>Fähigkeiten</h2><div class="box">${L(inv,'abilities').split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:|Aktion:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>
   <h2>Karte hinzufügen</h2>
   <div class="search"><input type="search" id="q" placeholder="Name deutsch oder englisch, z. B. Schrot…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(query)}"><div class="res" id="res"></div></div>
   ${groups||'<div class="empty">Noch keine Karten.</div>'}
@@ -162,7 +163,7 @@ function pick(){
 function showCard(i){
   const ch=cur(),c=byKey.get(ch.cards[i]),d=$('#dlg');
   d.innerHTML=`${c.img?`<img class="big" src="${thumb(c.img,480)}" alt="">`:''}<b style="font-size:18px">${esc(title(c))}</b><div class="note" style="margin:2px 0 8px">${sub(c)?esc(sub(c))+' · ':''}<span class="tag">${TY[c.type]}</span>${c.traits.map(t=>`<span class="tag">${esc(t)}</span>`).join('')} ${esc(c.exp)}</div>
-  <div class="box">${[c.text,c.action&&'Aktion: '+c.action,c.reckoning&&'Abrechnung: '+c.reckoning].filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')||'Kein Effekttext (siehe Rückseite der Karte).'}</div>
+  <div class="box">${[L(c,'text'),c.action&&'Aktion: '+L(c,'action'),c.reckoning&&'Abrechnung: '+L(c,'reckoning')].filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')||'Kein Effekttext (siehe Rückseite der Karte).'}</div>
   <div class="acts"><button class="danger" data-a="rm" data-i="${i}">Ablegen</button><button data-a="close">Schließen</button></div>`;
   d.showModal();
 }

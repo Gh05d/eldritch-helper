@@ -1,0 +1,359 @@
+{
+ "card|asset:.38 Revolver": {
+  "text": "Gain +2 Strength during Combat Encounters."
+ },
+ "card|asset:Agency Quarantine": {
+  "text": "When you gain this card, immediately choose a space. Each Monster on the chosen space loses 4 Health.\nThen discard this card."
+ },
+ "card|asset:Agent of Secrets": {
+  "text": "Gain +1 Lore and +1 Observation.\nYou may reroll 1 die when resolving a Lore or Observation test."
+ },
+ "card|artifact:Alien Device": {
+  "text": "Gain +3 Lore when resolving Spell effects.\nYou may spend 1 Sanity to reroll any number of dice when resolving a Lore test as part of a Spell effect."
+ },
+ "card|asset:Ancient Manuscript": {
+  "text": "Gain +1 Lore and +1 Will.\nOnce per round, you may reroll 1 die when resolving a test."
+ },
+ "card|asset:Ankh": {
+  "text": "Gain +2 Lore when resolving Spell effects.\nGain +2 Will when resolving Combat Encounters."
+ },
+ "card|asset:Arcane Assistant": {
+  "text": "Roll 1 additional die when resolving a Lore test as part of a Spell effect."
+ },
+ "card|asset:Arcane Scholar": {
+  "text": "Gain +1 Lore.\nYou may reroll 1 die when resolving a Lore test."
+ },
+ "card|unique:Asenath Waite": {
+  "text": "When you gain this card from the deck, gain 1 Spell.\nWhen a Gate spawns, you may discard 2 Spells to discard that Gate and each Monster on that space."
+ },
+ "card|asset:Astute Researcher": {
+  "text": "When you gain this card from the deck or reserve, gain 2 Task Unique Asset. Then discard 1 Task Unique Asset.\nWhenever you discard a Task Unique Asset, gain 1 clue."
+ },
+ "card|condition:Back Injury": {
+  "text": "When you perform a Rest action, you may roll 1 die. On a 5 or 6, discard this card.",
+  "reckoning": "Test Strength. If you fail, flip this card."
+ },
+ "card|unique:Basil Elton": {
+  "text": "Roll 1 additional die when resolving a test if you are on a space containing a Gate.",
+  "action": "Move 1 space along a Ship path, then perform 1 additional action."
+ },
+ "card|artifact:Black Fan": {
+  "text": "Gain +2 Influence and +2 Will.\nYou may add 2 successes to your test result when performing an Acquire Assets action."
+ },
+ "card|condition:Blight": {
+  "text": "When you gain this card, discard 1 Ally Asset.",
+  "reckoning": "The allies you surround yourself with act erratically and without cause. Flip this card."
+ },
+ "card|asset:Book of Spells": {
+  "text": "When you gain this card from the deck or reserve, gain 2 Spells and discard 1 of them.\nGain +2 Lore when resolving Spell effects."
+ },
+ "card|spell:Call the Storm": {
+  "action": "Choose a Monster on your space and test Lore-1. If you pass, the chosen Monster loses 3 Health.\nThen flip this card."
+ },
+ "card|asset:Cat Burglar": {
+  "text": "Action: Roll 1 die. On a 5 or 6, gain 1 Item or Trinket Asset from the reserve. On a 1, discard this card."
+ },
+ "card|spell:Clairvoyance": {
+  "text": "During the Encounter Phase, you may test Lore. If you pass, you may choose to encounter a clue as if you are on its space, ignoring Monsters on that space.\nThen flip this card."
+ },
+ "card|asset:Conspiracy Theorist": {
+  "text": "Gain +2 Observation during Research Encounters.\nReckoning: Roll 1 die. On a 4, 5, or 6, gain 1 clue.",
+  "whens": [
+   "Gain +2 Observation during Research Encounters."
+  ]
+ },
+ "card|asset:Courier Needed!": {
+  "text": "When you gain this card, immediately gain a Courier Run Unique Asset.\nThen discard this card."
+ },
+ "card|artifact:Crystal of the Elder Things": {
+  "text": "Mythos card text effects cannot cause you to lose Health or Sanity."
+ },
+ "card|asset:Curiosity Shoppe": {
+  "text": "When you gain this card, immediately gain 1 Artifact.\nThen discard this card."
+ },
+ "card|unique:Danforth": {
+  "text": "When you gain this card from the deck, improve Will.\nOnce per round, you may spend 1 focus to prevent yourself from losing up to 2 Sanity."
+ },
+ "card|condition:Debt": {
+  "action": "Test Influence. If you pass, discard this card.",
+  "reckoning": "Some men have come to collect on your debt. Flip this card."
+ },
+ "card|artifact:Dhol Chants": {
+  "text": "When resolving a Combat Encounter, you may test Lore. If you pass, you may spend 1 Sanity to roll 3 additional dice when resolving the Strength test during that encounter."
+ },
+ "card|unique:Dog Sled": {
+  "action": "Move to an adjacent space on the Antarctica side board. Then perform 1 additional action."
+ },
+ "card|artifact:Dragon Idol": {
+  "text": "Action: You lose 1 Sanity and 1 Monster on your space or an adjacent space loses 2 Health.\nYou may spend 1 Sanity to reroll any number of dice when resolving a Strength test during a Combat Encounter."
+ },
+ "card|unique:Duke": {
+  "text": "Once per round, you may reroll 1 die when resolving a test.\nWhen you perform a Rest action, recover 1 additional Sanity."
+ },
+ "card|artifact:Elixir of Life": {
+  "text": "Action: Test Will. If you pass, you may spend 1 Sanity to recover all Health and discard all Illness, Injury, and Madness Conditions."
+ },
+ "card|asset:Enchanted Blade": {
+  "text": "Gain +1 Will and +3 Strength during Combat Encounters."
+ },
+ "card|asset:Enchanted Jewelry": {
+  "text": "If you would lose Sanity, you may spend 1 focus to prevent 2 of that Sanity loss."
+ },
+ "card|unique:Erich Weiss": {
+  "text": "Roll 1 additional die when resolving a Lore or Observation test.\nYou cannot become Delayed or gain a Detained Condition unless you choose to."
+ },
+ "card|asset:Expedition Guide": {
+  "text": "When you spend a focus to reroll a die when resolving an Observation or Strength test, you may reroll up to 2 dice instead."
+ },
+ "card|unique:Eye of Darkness": {
+  "text": "When you gain or spend an et to reroll a die, you may reroll 1 other die."
+ },
+ "card|artifact:Fetch Stick": {
+  "text": "Gain +6 Strength during Combat Encounters. \nIf you defeat a Monster during a Combat Encounter, gain 1 clue."
+ },
+ "card|asset:Fishing Net": {
+  "text": "You may reroll 1 die when resolving a Strength test during a Combat Encounter.\nReduce the damage of Monsters you encounter by 1 to a minimum of 1."
+ },
+ "card|artifact:Flute of the Outer Gods": {
+  "text": "Action: Spend 2 Health and 2 Sanity to defeat all Monsters on your space."
+ },
+ "card|asset:Forbidden Text": {
+  "text": "Gain +1 Will.\nGain +2 Will during Combat Encounters."
+ },
+ "card|asset:Fresh Fruit": {
+  "text": "When you perform a Rest action, you may discard this card to recover 1 additional Health and 1 additional Sanity."
+ },
+ "card|asset:Gambler's Dice": {
+  "text": "You roll a minimum of 2 dice when resolving tests.\nOnce per round, you may reroll 2 dice with matching results when resolving a test."
+ },
+ "card|artifact:Glass of Mortlan": {
+  "text": "Each 6 you roll when resolving a Spell effect counts as 2 successes.\nYou may prevent the loss of 1 Sanity when resolving your Spell effects."
+ },
+ "card|asset:Grotesque Compendium": {
+  "text": "Gain +4 Lore when resolving Spell effects.\nEach 6 you roll when resolving a Spell effect counts as two successes."
+ },
+ "card|condition:Hallucinations": {
+  "text": "When you perform a Rest action, you may roll 1 die. On a 5 or 6, discard this card.",
+  "reckoning": "Test Will. If you fail, flip this card."
+ },
+ "card|condition:Head Injury": {
+  "text": "When you perform a Rest action, you cannot recover Sanity; roll 1 die. On a 4, 5, or 6, discard this card.",
+  "reckoning": "Test Strength. If you fail, flip this card."
+ },
+ "card|artifact:Hemisphere Map": {
+  "text": "Once per round, during the Action Phase, you may move to an adjacent space."
+ },
+ "card|asset:Hitman": {
+  "text": "When you gain this card from the deck or reserve, gain 1 random Weapon Asset from the deck.\nRoll 1 additional die when resolving a Strength test during a Combat Encounter."
+ },
+ "card|condition:Hunger": {
+  "text": "When you perform a Rest action, you cannot recover Sanity; roll 1 die. On a 4, 5, or 6, discard this card.",
+  "reckoning": "Test Will. If you fail, flip this card."
+ },
+ "card|condition:Infection": {
+  "text": "When you perform a Rest action, you cannot recover Health; roll 1 die. On a 4, 5, or 6, discard this card.",
+  "reckoning": "Test Strength. If you fail, flip this card."
+ },
+ "card|spell:Intervene": {
+  "text": "When another investigator resolves a Combat Encounter, you may test Lore. If you pass, that investigator gains +3 Strength during this encounter.\nThen flip this card.",
+  "whens": [
+   "If you pass, that investigator gains +3 Strength during this encounter."
+  ]
+ },
+ "card|unique:Jake Williams": {
+  "text": "When you gain this card from the deck, improve Strength.\nOnce per round, during the Action Phase, you may shuffle the Expedition Encounters deck and/or the Mystic Ruins Encounter deck."
+ },
+ "card|artifact:Khopesh of the Abyss": {
+  "text": "Gain +5 Strength during Combat Encounters.\nOnce per round, when you defeat a Monster during a Combat Encounter, you may move to the nearest space containing a Monster."
+ },
+ "card|unique:Know Thy Enemy": {
+  "text": "Whenever you gain a clue during a Research Encounter, place 1 et on this card. Then you may flip this card."
+ },
+ "card|unique:Light of Reason": {
+  "text": "Whenever you gain clue during a Research Encounter, you may spend 1 Clue to place 1 Clue on this card. Then you may flip this card."
+ },
+ "card|asset:Lodge Disciple": {
+  "text": "Gain +1 Lore and +1 Influence.\nYou may reroll 1 die when resolving a Lore or Influence test."
+ },
+ "card|unique:Lost Treasure": {
+  "text": "You may discard this card to add 3 successes to your test result during an Acquire Assets action.\nWhen you perform a Rest action, you may examine the intricate markings (Observation-1). If you pass, flip this card."
+ },
+ "card|asset:Lucky Ring": {
+  "text": "You may reroll 1 die when resolving a test."
+ },
+ "card|asset:Map of the Ley Lines": {
+  "text": "Gain +1 Lore and +1 Will.\nOnce per round, you may reroll 1 die when resolving a test during an Other World Encounter."
+ },
+ "card|artifact:Mask of the Watcher": {
+  "text": "Reduce the horror of Monsters you encounter to 1.\nWhen you pass a Will test during a Combat Encounter, gain 1 focus."
+ },
+ "card|asset:Medical Journal": {
+  "text": "You may reroll 1 die when resolving a Strength test as part of an Illness or Injury Condition effect.\nWhen you perform a Rest action, recover 1 additional Health."
+ },
+ "card|spell:Mind's Eye": {
+  "text": "You may reroll 1 die when resolving an Influence or Will test.",
+  "reckoning": "Test Lore and flip this card."
+ },
+ "card|spell:Mists of Releh": {
+  "text": "During the Encounter Phase, you may test Lore. If you pass, you may choose an encounter as if there are no Monsters on your space.\nThen flip this card."
+ },
+ "card|asset:Museum Director": {
+  "text": "When you gain this card from the deck or reserve, gain 1 Artifact.\nRoll 1 additional die when resolving a Will test during a Combat Encounter."
+ },
+ "card|asset:Mystic Scroll": {
+  "text": "You may reroll 1 die when resolving a Lore test."
+ },
+ "card|asset:News Report": {
+  "text": "When you gain this card, immediately spawn 3 clue.\nThen discard this card."
+ },
+ "card|asset:Occult Grimoire": {
+  "text": "Gain +3 Lore when resolving Spell effects.\nReduce the horror of Monsters you encounter by 1 to a minimum of 1."
+ },
+ "card|unique:Old Journal": {
+  "action": "Test Observation. If you pass, you discover information that may prove useful to your cause; flip this card."
+ },
+ "card|asset:Painkillers": {
+  "text": "You may reroll 1 die when resolving a Strength test as part of an Illness or Injury Condition effect."
+ },
+ "card|artifact:Pentacle of Planes": {
+  "text": "Action: Defeat 1 Monster on your space. You lose Sanity equal to its toughness.\nReduce the damage and horror of Monsters you encounter by 2 to a minimum of 1."
+ },
+ "card|unique:Pharaonic Mask": {
+  "text": "You may perform the action abilities of other investigators on the game board.",
+  "reckoning": "You hear the whispers of the pharaohs from the past. Flip this card."
+ },
+ "card|spell:Poison Mist": {
+  "action": "Test Lore+1. If you pass, discard Monsters from your space with total toughness equal to or less than your test result.\nThen flip this card."
+ },
+ "card|asset:Police Raid": {
+  "text": "When you gain this card, immediately choose a space. Each Monster on the chosen space loses 3 Health.\nThen discard this card."
+ },
+ "card|asset:Private Flight": {
+  "text": "When you gain this card, immediately move to any space of your choice.\nThen discard this card."
+ },
+ "card|unique:Professor Morgan": {
+  "text": "When you gain this card from the deck, gain 2 Task Unique Assets, then discard 1 of them.\nWhen another effect causes you to place a token on a Task Asset, place 1 additional token of that type on that card."
+ },
+ "card|asset:Protective Totem": {
+  "text": "Once per round, if you would lose 2 or more Health and/or Sanity, prevent 1 of that loss."
+ },
+ "card|unique:Push It to the Limit": {
+  "text": "When you perform a Rest action, you may push your body to its limit (Strength). If you pass, place 1 et on this card; then you may flip this card."
+ },
+ "card|condition:Relentless": {
+  "text": "When resolving a Strength test during a Combat Encounter, you may reduce the Monster's toughness by 1 to a minimum of 1 during the encounter. If you do, flip this card."
+ },
+ "card|asset:Ritual Candles": {
+  "text": "You may discard this card to gain +5 Lore when resolving a Spell effect.\nAction: You may discard this card to gain 1 Spell."
+ },
+ "card|asset:Rumor Mill": {
+  "text": "When you gain this card, immediately gain 1 clue. \nThen discard this card."
+ },
+ "card|artifact:Satchel of the Void": {
+  "text": "You cannot gain a Lost in Time and Space Condition unless you choose to.\nAction: Look at the top Gate in the Gate stack. Gain 1 clue if that Gate corresponds to the current Omen."
+ },
+ "card|unique:Sealing the Old Ones": {
+  "text": "When you pass a Lore test when resolving a Spell effect, you may discard that Spell after resolving its effects to place 1 et on this card. Then you may flip this card."
+ },
+ "card|asset:Seek the Truth": {
+  "text": "Whenever you gain a clue during a Research Encounter, spawn 1 Clue. Then, you may spend 3 Clues and discard this card to advance the active Mystery by 1."
+ },
+ "card|spell:Shriveling": {
+  "action": "Test Lore. If you pass, choose a Monster on your space to lose 2 Health.\nThen flip this card."
+ },
+ "card|asset:Silver Twilight Ritual": {
+  "text": "When you gain this card, immediately retreat doom by 1.\nThen discard this card."
+ },
+ "card|asset:Sledgehammer": {
+  "text": "Gain +1 Strength.\nGain +2 Strength during Combat Encounters."
+ },
+ "card|asset:Spirit Dagger": {
+  "text": "Gain +1 Will and +2 Strength during Combat Encounters."
+ },
+ "card|spell:Storm of Spirits": {
+  "text": "When resolving a Combat Encounter, you may resolve a Lore test in place of a Strength test, using the same test modifier.\nThen flip this card."
+ },
+ "card|artifact:Sword of Saint Jerome": {
+  "text": "Gain +2 Will and +5 Strength when resolving Combat Encounters.\nIf you defeat a Monster during a Combat Encounter, recover 1 Sanity."
+ },
+ "card|unique:Tablet Shards": {
+  "text": "When you perform a Rest action, you may attempt to piece together the tablet shards (Observation-1). If you pass, flip this card."
+ },
+ "card|condition:Terror": {
+  "text": "When you perform a Rest action, you cannot recover Sanity; roll 1 die. On a 4, 5, or 6, discard this card.",
+  "reckoning": "Test Will. If you fail, flip this card."
+ },
+ "card|asset:Three-card Monte": {
+  "text": "When you gain this card, immediately roll 1 die. On a 5 or 6, gain 1 Asset of your choice from the reserve, or 1 random Asset with value 3 or greater from the deck. \nThen discard this card."
+ },
+ "card|asset:Tommy Gun": {
+  "text": "Gain +4 Strength during Combat Encounters."
+ },
+ "card|asset:Treasured Memento": {
+  "text": "Once per round, when you spend 1 focus, you may gain 1 Focus."
+ },
+ "card|unique:Unspeakable Research": {
+  "text": "When you perform a Rest action, you may delve deeper into the secrets of the ancient ones (Observation). If you pass, place 1 et on this card; then you may flip this card."
+ },
+ "card|asset:Vatican Missionary": {
+  "text": "Gain +1 Will.\nYou may reroll 1 die when resolving a Will test."
+ },
+ "card|condition:Wanted": {
+  "text": "You cannot perform Acquire Assets actions.\nWhen you perform a Travel action, you may roll 1 die. On a 4, 5, or 6, discard this card.",
+  "reckoning": "Test Observation. If you fail, flip this card."
+ },
+ "card|asset:Willful Aristocrat": {
+  "text": "Gain +1 Influence and +1 Will.\nYou may reroll 1 die when resolving an Influence or Will test."
+ },
+ "card|asset:Witch Doctor": {
+  "text": "Investigators on your space may recover 1 additional Health or discard a Cursed Condition when performing a Rest action."
+ },
+ "card|artifact:Zanthu Tablets": {
+  "text": "Gain +3 Lore when resolving Spell effects.\nAction: Test Lore. If you pass, you may spend 1 Sanity to gain 2 Spells, then discard 1 Spell."
+ },
+ "inv|Agnes Baker": {
+  "abilities": "Action: Test Lore-1. If you pass, gain 1 Spell.\nYou may spend 1 Health to roll 2 additional dice when resolving a Lore test as part of a Spell effect."
+ },
+ "inv|Calvin Wright": {
+  "abilities": "Action: You may trade any amount of Health and/or Sanity with another investigator on any space. Then perform 1 additional action.\nIf you would impair a skill or discard an Improvement token, you may recover 1 Health and 1 Sanity instead."
+ },
+ "inv|Daisy Walker": {
+  "abilities": "Action: If you are on a city space, test Observation. If you pass, gain 1 Tome Asset from the reserve or 1 random Tome Asset from the deck.\nWhen you perform a Rest action, you may perform 1 additional action on a Ritual or Tome possession you have."
+ },
+ "inv|Diana Stanley": {
+  "abilities": "Action: If there is a Cultist Monster on your space, discard all Monsters on your space or move the Cultist Monster to any other space.\nReduce the horror of Monsters you encounter to 1."
+ },
+ "inv|Gloria Goldberg": {
+  "abilities": "Action: If you are on a city space, gain 1 Tome Asset of your choice from the reserve or discard pile.\nYou and other investigators on your space roll 1 additional die when resolving a test during an Other World Encounter."
+ },
+ "inv|Jenny Barnes": {
+  "abilities": "Action: You or another investigator on a city space may perform an Acquire Assets action and gain +2 Influence during that action.\nOnce per round, when you or another investigator gains a Debt Condition, that investigator may discard that Condition.",
+  "whens": [
+   "Action: You or another investigator on a city space may perform an Acquire Assets action and gain +2 Influence during that action."
+  ]
+ },
+ "inv|Leo Anderson": {
+  "abilities": "Action: Test Influence. If you pass, gain 1 Ally Asset of your choice from the reserve or the discard pile.\nIf you are on a wilderness space, investigators on your space roll 1 additional die when resolving tests."
+ },
+ "inv|Mandy Thompson": {
+  "abilities": "Action: Draw 2 clue from the Clue pool. Spawn 1 of them and discard the other.\nAfter resolving a Research Encounter, if you gained exactly 1 clue from that encounter, gain 1 additional Clue."
+ },
+ "inv|Minh Thi Phan": {
+  "abilities": "Action: You and another investigator on your space each gain 1 travel ticket of your choice.\nYou and other investigators on your space each gain +1 to all skills if there is another investigator on your space or you have one or more Ally assets.",
+  "whens": [
+   "You and other investigators on your space each gain +1 to all skills if there is another investigator on your space or you have one or more Ally assets."
+  ]
+ },
+ "inv|Preston Fairmont": {
+  "abilities": "Action: You and another investigator on your space may perform an Acquire Assets action and/or a Gather Resources action.\nOnce per round, when you gain an Asset from the reserve or deck, recover 1 Sanity."
+ },
+ "inv|Sefina Rousseau": {
+  "abilities": "Action: You may spend 1 Improvement token to gain 1 clue, 1 focus, and 1 resource. \nAfter resolving a test, if you rolled two or more successes, you may spend 1 focus to improve that skill."
+ },
+ "inv|Tony Morgan": {
+  "abilities": "Action: Test Influence. If you pass, you may spend up to 2 focus to gain 1 clue for each Focus spent.\nWhen you defeat a Monster during a Combat Encounter, gain 1 focus."
+ },
+ "inv|Wendy Adams": {
+  "abilities": "Action: Gain 1 Trinket Asset of your choice from the reserve or discard pile.\nOnce per round, if you would gain a non-Deal Condition or an Impairment token, you may choose to not gain that Condition or Impairment token instead."
+ }
+}

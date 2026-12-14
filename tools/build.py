@@ -161,6 +161,39 @@ def main():
             'reroll': yes(p.get('reroll')), 'dice': yes(p.get('additional dice')),
             'file': p.get('picname', '').strip() or title + '.png',
         })
+    tr = {}
+    for f in sorted((ROOT / 'data').glob('tr-out-*.json')):
+        tr.update(json.loads(f.read_text()))
+    tin = {}
+    for f in sorted((ROOT / 'data').glob('tr-in-*.json')):
+        tin.update(json.loads(f.read_text()))
+
+    def apply(x, k, fields):
+        t, src = tr.get(k), tin.get(k, {})
+        if not t:
+            return
+        for f in fields:
+            # nur uebernehmen, wenn der englische Text seit der Uebersetzung unveraendert ist
+            if t.get(f) and src.get(f) == x.get(f):
+                x[f + 'De'] = t[f]
+        wmap = dict(zip(src.get('whens', []), t.get('whens', [])))
+        for b in x.get('bonuses', []):
+            if wmap.get(b['when']):
+                b['whenDe'] = wmap[b['when']]
+    for c in cards:
+        apply(c, 'card|' + c['type'] + ':' + c['name'], ('text', 'action', 'reckoning'))
+    for i in invs:
+        apply(i, 'inv|' + i['name'], ('abilities',))
+    fix = [(r'\bet\b', 'Eldritch token', 'Mythosmarker'),
+           (r'NoInvestigators', 'the number of investigators', 'der Anzahl der Ermittler')]
+    for x in cards + invs:
+        for f in ('text', 'action', 'reckoning', 'abilities'):
+            for pat, en, de_ in fix:
+                if x.get(f):
+                    x[f] = re.sub(pat, en, x[f])
+                if x.get(f + 'De'):
+                    x[f + 'De'] = re.sub(pat, de_, x[f + 'De'])
+    print('uebersetzt: karten', sum(1 for c in cards if c.get('textDe') or c.get('actionDe')), 'ermittler', sum(1 for i in invs if i.get('abilitiesDe')))
     urls = image_urls([c['file'] for c in cards] + [i['file'] for i in invs])
     miss = [c for c in cards if not urls.get(c['file'].replace(' ', '_')) and not urls.get(c['file'])]
     alt = image_urls([re.sub(r'\.\w+$', '.jpg', c['file']) for c in miss])

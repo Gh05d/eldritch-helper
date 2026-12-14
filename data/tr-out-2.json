@@ -1,0 +1,370 @@
+{
+ "card|asset:.32 Colt Pocket": {
+  "text": "Wirf 1 zusätzlichen Würfel, wenn du eine Stärke-Probe während einer Kampfbegegnung ablegst.\nDu darfst 1 Würfel neu würfeln, wenn du eine Stärke-Probe während einer Kampfbegegnung ablegst."
+ },
+ "card|unique:Ace of Swords": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, verbessere Stärke.\nImmer wenn du bei einer Stärke-Probe als Teil einer Kampfbegegnung eine 1 würfelst, darfst du diesen Würfel neu würfeln."
+ },
+ "card|unique:Agent Callahan": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, erhalte 1 Besondere Unterstützung Agency Secrets.\nErhalte +2 Einfluss und +2 Wahrnehmung."
+ },
+ "card|asset:Alchemical Concoction": {
+  "text": "Du darfst diese Karte ablegen, um während einer Kampfbegegnung +5 Stärke zu erhalten."
+ },
+ "card|condition:Amnesia": {
+  "text": "Wenn du eine Ausruhen-Aktion ausführst, darfst du 1 Würfel werfen. Bei einer 5 oder 6 lege diese Karte ab.",
+  "reckoning": "Lege eine Wille-Probe ab. Wenn sie misslingt, drehe diese Karte um."
+ },
+ "card|asset:Ancient Tome": {
+  "text": "Aktion: Du studierst die Worte der längst toten Sprache (Wissen). Wenn du bestehst, darfst du 1 Geistige Gesundheit ausgeben, um 1 Hinweis, 1 Zauber oder 1 Besondere Unterstützung Aufgabe zu erhalten."
+ },
+ "card|asset:Appeal to the Council": {
+  "text": "Wenn du diese Karte erhältst, darfst du sofort 2 Hinweise ausgeben, um das Verderben um 1 zurückzusetzen.\nLege dann diese Karte ab."
+ },
+ "card|asset:Arcane Manuscripts": {
+  "text": "Erhalte +1 Wissen, wenn du Zaubereffekte abhandelst."
+ },
+ "card|asset:Arcanist": {
+  "text": "Wenn du diese Karte vom Stapel oder aus der Auslage erhältst, erhalte 2 Zauber. Lege dann 1 Zauber ab.\nWirf 1 zusätzlichen Würfel, wenn du eine Wissen-Probe als Teil eines Zaubereffekts ablegst."
+ },
+ "card|asset:Astronomy Guidebook": {
+  "text": "Wenn du während einer Andere-Welt-Begegnung ein Tor schließt, regeneriere 1 Geistige Gesundheit und erhalte 1 Hinweis."
+ },
+ "card|spell:Azure Flame": {
+  "text": "Jede 6, die du bei einer Stärke-Probe während einer Kampfbegegnung würfelst, zählt als 2 Erfolge.",
+  "reckoning": "Lege eine Wissen-Probe ab und drehe diese Karte um."
+ },
+ "card|asset:Bank Loan": {
+  "text": "Wenn du die Aktion „Unterstützung erwerben“ ausführst, darfst du einen Zustand Schulden erhalten, um sofort 2 Erfolge zu deinem Probenergebnis hinzuzufügen."
+ },
+ "card|artifact:Black Book": {
+  "text": "Erhalte +2 auf alle Fertigkeiten, wenn du einen Zustand Dark Pact hast.\nAktion: Du darfst einen Dark Pact erhalten, um beliebig viele andere Zustände und alle deine Mythosmarker abzulegen.",
+  "whens": [
+   "Erhalte +2 auf alle Fertigkeiten, wenn du einen Zustand Dark Pact hast."
+  ]
+ },
+ "card|spell:Blessing of Isis": {
+  "action": "Lege eine Wissen-Probe -1 ab. Wenn du bestehst, wähle einen Ermittler auf deinem Feld, der keinen Zustand Gesegnet hat; er erhält einen Zustand Gesegnet.\nDrehe dann diese Karte um."
+ },
+ "card|artifact:Bone Pipes": {
+  "text": "Aktion: Lege eine Wissen-Probe ab. Wenn du bestehst, darfst du 1 Geistige Gesundheit ausgeben, um 1 Monster auf deinem Feld oder einem angrenzenden Feld zu wählen. Das gewählte Monster verliert 2 Ausdauer oder bewegt sich um 1 Feld."
+ },
+ "card|unique:Bury Them Deep": {
+  "text": "Wenn ein nicht-epischer Monster besiegt oder abgelegt wird, darfst du 1 Fokus ausgeben, um dieses Monster auf diese Karte zu legen. Dann darfst du diese Karte umdrehen."
+ },
+ "card|asset:Carbine Rifle": {
+  "text": "Einmal pro Runde darfst du während einer Kampfbegegnung +5 Stärke erhalten."
+ },
+ "card|asset:Chief Inspector": {
+  "text": "Erhalte +1 Wahrnehmung.\nErhalte +2 Wahrnehmung während Forschungsbegegnungen.",
+  "whens": [
+   "Erhalte +2 Wahrnehmung während Forschungsbegegnungen."
+  ]
+ },
+ "card|asset:Consecration": {
+  "text": "Wenn du diese Karte erhältst, erhalte sofort 1 Zustand Boon.\nLege dann diese Karte ab."
+ },
+ "card|condition:Corruption": {
+  "text": "Du darfst 1 Mythosmarker erhalten, um 1 Würfel neu zu würfeln, wenn du eine Probe ablegst.\nWenn du einen Zustand Boon erhalten würdest, lege stattdessen diese Karte ab.",
+  "reckoning": "Erhalte 1 Mythosmarker. Drehe dann diese Karte um."
+ },
+ "card|unique:Cryptic Text": {
+  "action": "Du versuchst, eine kryptische Botschaft im Text zu entziffern (Wissen). Wenn du bestehst, deckst du Geheimnisse auf, die das Schicksal der Menschheit verändern könnten; drehe diese Karte um."
+ },
+ "card|asset:Cultist's Journal": {
+  "text": "Erhalte +2 Wille und +2 Stärke während Kampfbegegnungen."
+ },
+ "card|unique:Cursed Tablet": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, verbessere 1 Fertigkeit deiner Wahl.",
+  "action": "Du rufst die Macht der Tafel an, aber zu welchem Preis? Drehe diese Karte um."
+ },
+ "card|unique:Death XIII": {
+  "text": "Immer wenn ein Mysterium gelöst wird, setze das Verderben um 1 zurück."
+ },
+ "card|condition:Detained": {
+  "text": "Du kannst dich nicht bewegen und keine anderen Aktionen als die Aktion auf dieser Karte ausführen.\nStatt eine Begegnung abzuhandeln, drehe diese Karte um.",
+  "action": "Lege eine Einfluss-Probe ab. Wenn du bestehst, lege diese Karte ab."
+ },
+ "card|asset:Divination": {
+  "text": "Wenn du diese Karte erhältst, sieh dir die obersten 3 Tore im Torstapel an. Lege beliebig viele davon unter den Torstapel und den Rest in beliebiger Reihenfolge obenauf.\nLege dann diese Karte ab."
+ },
+ "card|unique:Dr. Hiram Upham": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, erhalte 2 Hinweise.",
+  "action": "Du darfst 2 Hinweise ausgeben, um 1 Monster deiner Wahl auf einem Feld mit einem Tor abzulegen."
+ },
+ "card|asset:Dream Diary": {
+  "text": "Erhalte +1 Wissen während Andere-Welt-Begegnungen.\nWenn du eine Ausruhen-Aktion ausführst, lasse 1 Hinweis erscheinen.",
+  "whens": [
+   "Erhalte +1 Wissen während Andere-Welt-Begegnungen."
+  ]
+ },
+ "card|asset:Elder Sign": {
+  "text": "Du darfst 1 Würfel neu würfeln, wenn du eine Wille-Probe während einer Kampfbegegnung ablegst.\nVerringere das Grauen von Monstern, denen du begegnest, um 1, mindestens auf 1."
+ },
+ "card|spell:Enchant Weapon": {
+  "text": "Monster, denen du begegnest, verlieren Physische Resistenz.\nDu darfst bis zu 2 Würfel neu würfeln, wenn du eine Stärke-Probe während einer Kampfbegegnung ablegst.",
+  "reckoning": "Lege eine Wissen-Probe ab und drehe diese Karte um."
+ },
+ "card|asset:Enchanted Dagger": {
+  "text": "Erhalte +2 Stärke während Kampfbegegnungen."
+ },
+ "card|unique:Enoch Bowen": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, schließe 1 Tor deiner Wahl auf einem beliebigen Feld.\nWirf 1 zusätzlichen Würfel, wenn du eine Wissen- oder Wille-Probe ablegst."
+ },
+ "card|unique:Etienne Laurent": {
+  "text": "Du darfst 1 Erfolg zu deinem Probenergebnis hinzufügen, wenn du während einer Aktion „Unterstützung erwerben“ eine Einfluss-Probe ablegst.\nEinmal pro Runde darfst du während der Aktionsphase 1 Karte aus der Auslage ablegen."
+ },
+ "card|unique:Exploring the Ruins": {
+  "text": "Nachdem du eine Expeditionsbegegnung oder eine Mystische-Ruinen-Begegnung abgehandelt hast, darfst du 1 Fokus ausgeben, um 1 Fokus auf diese Karte zu legen. Dann darfst du diese Karte umdrehen."
+ },
+ "card|spell:Feed the Mind": {
+  "action": "Lege eine Wissen-Probe -1 ab. Wenn du bestehst, wähle einen Ermittler auf deinem Feld; er verbessert 1 Fertigkeit seiner Wahl.\nDrehe dann diese Karte um."
+ },
+ "card|asset:Fine Jewelry": {
+  "text": "Du darfst 1 zum Ergebnis von 1 Würfel hinzuzählen, wenn du während einer Aktion „Unterstützung erwerben“ eine Einfluss-Probe ablegst."
+ },
+ "card|spell:Flesh Ward": {
+  "text": "Einmal pro Runde darfst du, wenn ein Ermittler Ausdauer verlieren würde, eine Wissen-Probe ablegen. Wenn du bestehst, verhindere, dass dieser Ermittler bis zu 2 Ausdauer verliert.\nDrehe dann diese Karte um."
+ },
+ "card|asset:Forbidden Secrets": {
+  "text": "Erhalte +1 Wille während Kampfbegegnungen.\nWenn du eine Wille-Probe während einer Kampfbegegnung abhandelst und keine Geistige Gesundheit verlierst, erhalte 1 Hinweis."
+ },
+ "card|unique:Four of Cups": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, verbessere Wille.\nImmer wenn du bei einer Wille-Probe als Teil einer Kampfbegegnung eine 1 würfelst, darfst du diesen Würfel neu würfeln."
+ },
+ "card|artifact:G'harne Fragments": {
+  "text": "Als Teil einer Reise-Aktion darfst du 1 Ausdauer ausgeben, um dich entlang eines beliebigen Pfades um 1 zusätzliches Feld zu bewegen."
+ },
+ "card|asset:Genealogy Research": {
+  "text": "Wenn du während einer Kampfbegegnung ein Monster mit Zähigkeit 2 oder mehr besiegst, darfst du die Überreste der Kreatur untersuchen (Wahrnehmung). Wenn du bestehst, erhalte 2 Hinweise und lege diese Karte ab."
+ },
+ "card|asset:Grisly Totem": {
+  "text": "Erhalte +1 Stärke und +1 Wille.\nEinmal pro Runde darfst du 1 Würfel neu würfeln, wenn du eine Probe ablegst."
+ },
+ "card|condition:Guts": {
+  "text": "Wenn du eine Kampfbegegnung abhandelst, darfst du während dieser Begegnung +2 Wille erhalten. Wenn du das tust, drehe diese Karte um, bevor du die Probe ablegst."
+ },
+ "card|condition:Haunted": {
+  "text": "Wenn du einen Zustand Gesegnet erhalten oder Wille verbessern würdest, darfst du stattdessen diese Karte ablegen.",
+  "reckoning": "Wirf 1 Würfel. Bei einer 1, 2 oder 3 drehe diese Karte um."
+ },
+ "card|artifact:Heart of Winter": {
+  "text": "Du kannst keinen Zustand Unterkühlung erhalten, außer du entscheidest dich dafür.\nErhalte +2 auf alle Fertigkeiten, wenn du einen Zustand Unterkühlung hast.",
+  "whens": [
+   "Erhalte +2 auf alle Fertigkeiten, wenn du einen Zustand Unterkühlung hast."
+  ]
+ },
+ "card|asset:Hired Muscle": {
+  "text": "Erhalte +1 Stärke.\nDu darfst 1 Würfel neu würfeln, wenn du eine Stärke-Probe ablegst."
+ },
+ "card|asset:Holy Water": {
+  "text": "Du darfst diese Karte ablegen, um während einer Kampfbegegnung +5 Wille und +5 Stärke zu erhalten.\nAktion: Du darfst diese Karte ablegen, um einen Ermittler auf deinem Feld zu wählen. Dieser Ermittler erhält einen Zustand Gesegnet."
+ },
+ "card|condition:Hypothermia": {
+  "text": "Wenn du eine Ausruhen-Aktion ausführst, kannst du keine Ausdauer regenerieren; wirf 1 Würfel. Bei einer 4, 5 oder 6 lege diese Karte ab.\nWenn du einen weiteren Zustand Unterkühlung erhalten würdest, drehe stattdessen diese Karte um."
+ },
+ "card|condition:Internal Injury": {
+  "text": "Wenn du eine Ausruhen-Aktion ausführst, darfst du 1 Würfel werfen. Bei einer 5 oder 6 lege diese Karte ab.",
+  "reckoning": "Lege eine Stärke-Probe ab. Wenn sie misslingt, drehe diese Karte um."
+ },
+ "card|unique:Jack Brady": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, erhalte 3 Hinweise.\nNachdem du eine Expeditionsbegegnung oder Mystische-Ruinen-Begegnung abgehandelt hast, erhalte 1 Besondere Unterstützung Relikt."
+ },
+ "card|artifact:Key to Carcosa": {
+  "text": "Einmal pro Runde darfst du 1 Geistige Gesundheit ausgeben, um beliebig viele Würfel neu zu würfeln, wenn du eine Probe ablegst."
+ },
+ "card|artifact:King in Yellow": {
+  "text": "Erhalte +2 auf alle Fertigkeiten, wenn du einen Zustand Blight hast.\nAbrechnung: Erhalte einen Zustand Blight.",
+  "whens": [
+   "Erhalte +2 auf alle Fertigkeiten, wenn du einen Zustand Blight hast."
+  ]
+ },
+ "card|condition:Leg Injury": {
+  "text": "Wenn du eine Ausruhen-Aktion ausführst, darfst du 1 Würfel werfen. Bei einer 5 oder 6 lege diese Karte ab.",
+  "reckoning": "Lege eine Stärke-Probe ab. Wenn sie misslingt, drehe diese Karte um."
+ },
+ "card|artifact:Livre d'Ivon": {
+  "text": "Aktion: Lege eine Wissen-Probe -1 ab. Wenn du bestehst, darfst du 1 Geistige Gesundheit ausgeben, um dich auf ein beliebiges Feld deiner Wahl zu bewegen."
+ },
+ "card|asset:Lodge Researcher": {
+  "text": "Wenn du während einer Kampfbegegnung ein Monster besiegst, regeneriere 1 Geistige Gesundheit und erhalte 1 Hinweis."
+ },
+ "card|asset:Lucky Rabbit's Foot": {
+  "text": "Einmal pro Runde darfst du 1 Würfel neu würfeln, wenn du eine Probe ablegst."
+ },
+ "card|asset:Magnifying Glass": {
+  "text": "Einmal pro Runde darfst du oder ein anderer Ermittler auf deinem Feld 1 Hinweis ausgeben, um beliebig viele Würfel neu zu würfeln, wenn eine Probe abgelegt wird."
+ },
+ "card|artifact:Mask of Sthenelus": {
+  "text": "Aktion: Du darfst 1 Verbesserungs- oder Beeinträchtigungsmarker ausgeben, um 1 Fertigkeit deiner Wahl zu verbessern oder 1 Zustand Talent zu erhalten."
+ },
+ "card|asset:Mauser C96": {
+  "text": "Erhalte +2 Stärke während Kampfbegegnungen.\nDu darfst 1 Würfel neu würfeln, wenn du eine Stärke-Probe während einer Kampfbegegnung ablegst."
+ },
+ "card|artifact:Milk of Shub-Niggurath": {
+  "text": "Aktion: Lege eine Wille-Probe ab. Wenn du bestehst, darfst du 1 Geistige Gesundheit ausgeben, um alle Ausdauer zu regenerieren und Stärke zweimal zu verbessern; dann überfällt dich ein Monster!"
+ },
+ "card|asset:Mission Briefing": {
+  "text": "Wenn du diese Karte erhältst, erhalte sofort 2 Besondere Unterstützungen Aufgabe.\nLege dann 1 Unterstützung Aufgabe und diese Karte ab."
+ },
+ "card|asset:Museum Curator": {
+  "text": "Du darfst 1 Würfel neu würfeln, wenn du während einer Expeditionsbegegnung oder einer Mystische-Ruinen-Begegnung eine Probe ablegst.\nWenn du diese Karte vom Stapel oder aus der Auslage erhältst, erhalte 1 Besondere Unterstützung Relikt."
+ },
+ "card|asset:Mystic Bounty Hunter": {
+  "text": "Erhalte +1 Stärke während Kampfbegegnungen.\nErhalte +2 Wissen, wenn du Zaubereffekte abhandelst."
+ },
+ "card|artifact:Necronomicon": {
+  "text": "Aktion: Lege eine Wissen-Probe ab. Wenn du bestehst, darfst du 1 Geistige Gesundheit ausgeben, um 2 Zauber zu erhalten."
+ },
+ "card|spell:Occult Exaltation": {
+  "action": "Aktion: Wähle dich selbst oder einen anderen Ermittler auf deinem Feld und lege eine Wissen-Probe ab. Wenn du bestehst, erhält der gewählte Ermittler 1 Zustand Talent.\nDrehe dann diese Karte um."
+ },
+ "card|asset:Occult Text": {
+  "text": "Erhalte +1 Wille während Kampfbegegnungen.\nMonster, denen du begegnest, verlieren Physische Resistenz."
+ },
+ "card|asset:Otherworld Codex": {
+  "text": "Erhalte +1 Wissen und +1 Wille.\nSpiele mit aufgedecktem obersten Tor des Torstapels."
+ },
+ "card|asset:Patrolling the Streets": {
+  "text": "Wenn du während einer Kampfbegegnung ein Monster mit Zähigkeit 3 oder mehr besiegst, darfst du diese Karte ablegen, um das Verderben um 1 zurückzusetzen."
+ },
+ "card|asset:Personal Assistant": {
+  "text": "Erhalte +1 Einfluss.\nDu darfst 1 Würfel neu würfeln, wenn du eine Einfluss-Probe ablegst."
+ },
+ "card|asset:Pocket Watch": {
+  "text": "Du kannst nicht aufgehalten werden, außer du entscheidest dich dafür."
+ },
+ "card|asset:Police Ledger": {
+  "text": "Wenn du eine Ausruhen-Aktion ausführst, darfst du versuchen, das Hauptbuch zu entziffern (Wahrnehmung). Wenn du bestehst, darfst du diese Karte ablegen, um 1 Hinweis zu erhalten."
+ },
+ "card|asset:Private Care": {
+  "text": "Wenn du diese Karte erhältst, regeneriere sofort alle Ausdauer und Geistige Gesundheit.\nLege dann diese Karte ab."
+ },
+ "card|unique:Professor Armitage": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, erhalte 1 Zauber.\nEinmal pro Runde darfst du 1 Erfolg zu deinem Probenergebnis hinzufügen, wenn du eine Wissen-Probe als Teil eines Zaubereffekts ablegst."
+ },
+ "card|asset:Protective Amulet": {
+  "text": "Erhalte +1 Wille während Kampfbegegnungen."
+ },
+ "card|unique:Purifying the World": {
+  "text": "Wenn du während einer Kampfbegegnung ein nicht-epischer Monster besiegst, lege dieses Monster auf diese Karte. Dann darfst du diese Karte umdrehen."
+ },
+ "card|unique:Randolph Carter": {
+  "text": "Erhalte +2 Wissen und +2 Wille.\nEinmal pro Runde darfst du während der Aktionsphase das oberste Tor des Torstapels aufdecken. Wenn du das tust, darfst du es unter den Torstapel legen."
+ },
+ "card|condition:Righteous": {
+  "text": "Wenn du eine Fokus-Aktion oder eine Ausruhen-Aktion ausführst, erhalte 1 Fokus oder regeneriere 1 Geistige Gesundheit.",
+  "reckoning": "Du darfst diese Karte umdrehen."
+ },
+ "card|condition:Rugged": {
+  "text": "Du darfst 1 Würfel neu würfeln, wenn du eine Stärke-Probe ablegst.\nEinmal pro Runde: Wenn du 2 oder mehr Ausdauer verlieren würdest, verhindere den Verlust von 1 davon. Drehe dann diese Karte um."
+ },
+ "card|asset:Sanctuary": {
+  "text": "Wenn du diese Karte erhältst, darfst du sofort 1 Zustand ablegen.\nLege dann diese Karte ab."
+ },
+ "card|asset:Scroll of Secrets": {
+  "text": "Wenn du diese Karte vom Stapel oder aus der Auslage erhältst, erhalte 1 Hinweis.\nErhalte +2 Wissen, wenn du Zaubereffekte abhandelst."
+ },
+ "card|asset:Security Squad": {
+  "text": "Wenn du eine Kampfbegegnung abhandelst, darfst du anstelle der Stärke-Probe eine Einfluss-Probe mit demselben Probenmodifikator ablegen."
+ },
+ "card|artifact:Shining Trapezohedron": {
+  "text": "Aktion: Wähle 1 Monster auf einem beliebigen Feld und wirf 1 Würfel. Bei einer 5 oder 6 lege dieses Monster ab. Bei einer 1-4 bewege dieses Monster auf dein Feld."
+ },
+ "card|asset:Silver Twilight Host": {
+  "text": "Wenn du diese Karte erhältst, regeneriere sofort 3 Ausdauer und 3 Geistige Gesundheit und erhalte 1 Zustand Boon.\nLege dann diese Karte ab."
+ },
+ "card|condition:Skulduggery": {
+  "action": "Lege eine Wahrnehmung-Probe +2 ab. Wenn du bestehst, darfst du 1 Unterstützung Gegenstand oder Kleinod aus der Auslage erhalten, deren Wert gleich deinem Probenergebnis oder niedriger ist.\nDrehe dann diese Karte um."
+ },
+ "card|spell:Spectral Razor": {
+  "text": "Wenn du eine Kampfbegegnung abhandelst, darfst du eine Wissen-Probe ablegen. Wenn du bestehst, wirf 1 zusätzlichen Würfel, wenn du während dieser Begegnung die Stärke-Probe ablegst.\nDrehe dann diese Karte um."
+ },
+ "card|unique:Stone Tablet": {
+  "text": "Wenn du eine Ausruhen-Aktion ausführst, darfst du versuchen, die Schnitzereien auf der Tafel zu entziffern (Wissen -1). Wenn du bestehst, drehe diese Karte um."
+ },
+ "card|spell:Summoning": {
+  "action": "Lege eine Wissen-Probe +2 ab. Wenn du bestehst, darfst du 1 Monster deiner Wahl, dessen Zähigkeit gleich deinem Probenergebnis oder niedriger ist, auf dein Feld bewegen.\nDrehe dann diese Karte um."
+ },
+ "card|artifact:T'tka Halot": {
+  "text": "Aktion: Lege eine Wissen-Probe ab. Wenn du bestehst, darfst du 1 Geistige Gesundheit ausgeben, um 1 Monster auf deinem Feld zu wählen; es verliert 3 Ausdauer."
+ },
+ "card|unique:Tempted by Darkness": {
+  "text": "Am Ende der Mythosphase darfst du 2 Ausdauer und 2 Geistige Gesundheit ausgeben, um diese Karte umzudrehen. Wenn du diese Karte nicht umdrehst, erhalte 1 Mythosmarker."
+ },
+ "card|artifact:The Silver Key": {
+  "text": "Einmal pro Runde darfst du 1 Hinweis weniger ausgeben, um einen Effekt zu bezahlen.\nDu darfst 1 Würfel neu würfeln, wenn du während einer Andere-Welt-Begegnung eine Probe ablegst."
+ },
+ "card|asset:Tome of Secrets": {
+  "text": "Einmal pro Runde darfst du 1 Fokus anstelle von 1 Hinweis ausgeben.\nWenn du eine Fokus-Aktion ausführst, regeneriere 1 Geistige Gesundheit."
+ },
+ "card|unique:Treasure Map": {
+  "text": "Wenn du diese Karte vom Stapel erhältst, lege 1 zufälligen Hinweis offen auf diese Karte.\nNachdem du eine Ortsbegegnung oder eine Expeditionsbegegnung auf diesem Feld abgehandelt hast, drehe diese Karte um."
+ },
+ "card|artifact:Twin Scepters": {
+  "text": "Erhalte +4 Stärke während Kampfbegegnungen.\nErhalte +4 Wissen, wenn du Zaubereffekte abhandelst."
+ },
+ "card|asset:Vampiric Talisman": {
+  "text": "Erhalte +2 Stärke während Kampfbegegnungen.\nWenn du während einer Kampfbegegnung ein Monster besiegst, erhalte 1 Fokus."
+ },
+ "card|unique:Walking the Ley Lines": {
+  "text": "Wenn du während einer Andere-Welt-Begegnung ein Tor schließt, lege dieses Tor auf diese Karte. Dann darfst du diese Karte umdrehen."
+ },
+ "card|asset:Whiskey": {
+  "text": "Du darfst diese Karte ablegen, um zu verhindern, dass ein Ermittler auf deinem Feld bis zu 2 Geistige Gesundheit verliert."
+ },
+ "card|asset:Wireless Report": {
+  "text": "Wenn du diese Karte erhältst, gib sofort beliebig viele Hinweise einem anderen Ermittler auf einem beliebigen Feld."
+ },
+ "card|spell:Wrack": {
+  "text": "Wenn du eine Kampfbegegnung abhandelst, darfst du eine Wissen-Probe -1 ablegen. Wenn du bestehst, erhalte +5 Stärke während dieser Begegnung.\nDrehe dann diese Karte um.",
+  "whens": [
+   "Wenn du bestehst, erhalte +5 Stärke während dieser Begegnung."
+  ]
+ },
+ "inv|Agatha Crane": {
+  "abilities": "Aktion: Du darfst 1 Aktion auf einen Besitz Ritual oder Foliant ausführen, den du hast, und erhältst während dieser Aktion +2 Wissen.\nEinmal pro Runde: Wenn du eine Wissen-Probe als Teil eines Zaubereffekts bestehst, erhalte 1 Hinweis.",
+  "whens": [
+   "Aktion: Du darfst 1 Aktion auf einen Besitz Ritual oder Foliant ausführen, den du hast, und erhältst während dieser Aktion +2 Wissen."
+  ]
+ },
+ "inv|Bob Jenkins": {
+  "abilities": "Aktion: Du darfst beliebig viele Besitztümer Gegenstand oder Kleinod mit einem anderen Ermittler auf einem beliebigen Feld tauschen.\nWenn du die Aktion „Unterstützung erwerben“ ausführst, verringere den Wert jeder Karte in der Auslage um 1, mindestens auf 1."
+ },
+ "inv|Charlie Kane": {
+  "abilities": "Aktion: Ein anderer Ermittler deiner Wahl darf sofort 1 zusätzliche Aktion ausführen.\nWenn du die Aktion „Unterstützung erwerben“ ausführst, darfst du anderen Ermittlern erlauben, beliebige von dir gekaufte Karten zu erhalten."
+ },
+ "inv|Dexter Drake": {
+  "abilities": "Aktion: Bewege 1 Monster von deinem Feld auf ein anderes Feld mit einem Tor.\nEinmal pro Runde darfst du, wenn du einen Zauber erhältst, 1 zusätzlichen Zauber erhalten."
+ },
+ "inv|George Barnaby": {
+  "abilities": "Aktion: Lege eine Einfluss-Probe ab. Für jeden Erfolg darf ein anderer Ermittler deiner Wahl auf einem beliebigen Feld einen Zustand Schulden oder Detained ablegen.\nEinmal pro Runde darfst du 1 Fokus ausgeben, um 1 zum Ergebnis von 1 Würfel hinzuzuzählen, wenn du eine Probe ablegst."
+ },
+ "inv|Jacqueline Fine": {
+  "abilities": "Aktion: Du darfst beliebig viele Hinweise mit einem Ermittler auf einem beliebigen Feld tauschen.\nEinmal pro Runde darfst du, wenn ein anderer Ermittler einen nicht gewöhnlichen Zustand erhält, die Rückseite dieser Karte ansehen und 1 Hinweis erhalten."
+ },
+ "inv|Kate Winthrop": {
+  "abilities": "Aktion: Wenn du auf einem Feld mit einem Tor bist, lege 1 Monster auf deinem Feld ab, dessen Zähigkeit niedriger ist als deine Wahrnehmung.\nWenn ein Tor auf deinem Feld erscheinen würde, lege dieses Tor stattdessen ab und erhalte 1 Hinweis."
+ },
+ "inv|Luke Robinson": {
+  "abilities": "Aktion: Bewege dich auf ein Feld mit einem Tor, das dem aktuellen Omen entspricht.\nWährend der Begegnungsphase darfst du 1 Fokus oder 1 Geistige Gesundheit ausgeben, um einem Tor auf deinem Feld zu begegnen, als wären keine Monster auf deinem Feld."
+ },
+ "inv|Michael McGlen": {
+  "abilities": "Aktion: Wenn du auf einem Stadtfeld bist, darfst du 1 Unterstützung Gegenstand oder Dienstleistung deiner Wahl aus der Auslage erhalten. Wenn du das tust, erhalte einen Zustand Gesucht.\nEinmal pro Runde darfst du 1 Würfel neu würfeln, wenn du einen Zustand Pakt oder Verfolgung abhandelst."
+ },
+ "inv|Patrice Hathaway": {
+  "abilities": "Aktion: Du darfst 1 Hinweis und 1 Fokus ausgeben, um 1 Fertigkeit deiner Wahl zu verbessern.\nWenn du während einer Andere-Welt-Begegnung ein Tor schließt, erhalte 1 Hinweis und 1 Fokus."
+ },
+ "inv|Roland Banks": {
+  "abilities": "Aktion: Lege beliebig viele Unterstützungen Dienstleistung aus der Auslage beiseite.\nEinmal pro Runde darfst du oder ein anderer Ermittler während der Aktionsphase 1 von dir beiseitegelegte Unterstützung Dienstleistung erhalten, 1 Karte aus der Auslage ablegen oder 1 Hinweis erscheinen lassen."
+ },
+ "inv|Tommy Muldoon": {
+  "abilities": "Aktion: Bewege 1 Monster deiner Wahl mit Zähigkeit 3 oder weniger von einem angrenzenden Feld auf dein Feld.\nWährend der Begegnungsphase dürfen andere Ermittler auf deinem Feld eine Begegnung wählen, als wären keine Monster auf ihrem Feld."
+ },
+ "inv|Vincent Lee": {
+  "abilities": "Aktion: Du oder ein anderer Ermittler auf deinem Feld dürft 1 Zustand Verletzung oder Krankheit ablegen und/oder eine Ausruhen-Aktion ausführen.\nWenn du oder ein anderer Ermittler auf deinem Feld eine Ausruhen-Aktion ausführt, darf dieser Ermittler 1 zusätzliche Ausdauer regenerieren."
+ },
+ "inv|Zoey Samaras": {
+  "abilities": "Aktion: Wenn du weniger als 2 Unterstützungen Aufgabe hast, erhalte 1 Besondere Unterstützung Aufgabe.\nWenn du während einer Kampfbegegnung keine Geistige Gesundheit verloren hast, wirf 2 zusätzliche Würfel, wenn du während dieser Begegnung die Stärke-Probe ablegst."
+ }
+}
