@@ -129,16 +129,17 @@ function render(){
   const chips=[...grp.values()].map(g=>{const on=g.every(b=>ch.on[b.id]);
     return`<button class="chip ${on?'on':''}" data-a="tog" data-ids="${esc(g.map(b=>b.id).join('|'))}"><i>${on?'✓':''}</i><div><b>${esc(g[0].src)}: ${g.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', ')}${g[0].round?'<em>1× pro Runde</em>':''}</b><span>${esc(L(g[0],'when'))}</span></div></button>`}).join('');
   const st=inv.story,res=st&&ch.story,resName=res&&L(st,res==='reward'?'rewardName':'consName');
-  const dsrc=ch.cards.map(k=>byKey.get(k)).filter(Boolean).map(c=>[key(c),title(c),L(c,'text')+'\n'+L(c,'action')]);
+  const dsrc=ch.cards.map(k=>byKey.get(k)).filter(Boolean).map(c=>[key(c),title(c),L(c,'text')+(c.action?'\nAktion: '+L(c,'action').replace(/\s*\n\s*/g,' '):'')]);
   if(res)dsrc.push(['story:'+res,resName,L(st,res)]);
   let anyRound=false;
+  const actHtml=t=>esc(t).replace(/^(Action|Aktion):/,'<b>Aktion:</b>');
   const bonusTxt=new Set(src.filter(manual).map(b=>L(b,'when').trim()));
-  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet|reduce the (?:damage|horror)|reduce (?:that|the) Monster's|lose Physical|(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)[^.]*(?:verringer|reduzier|senk)|(?:verringer|reduzier|senk)[^.]*(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)|Resistenz|once per round|einmal pro Runde|recover|regenerier|additional|zusätzlich/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id],cb=/combat encounter|kampfbegegnung|monster/i.test(t),sp=/spell|zauber/i.test(t);
+  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n/).map(t=>t.trim()).filter(t=>/^(?:Action|Aktion):|reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet|reduce the (?:damage|horror)|reduce (?:that|the) Monster's|lose Physical|(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)[^.]*(?:verringer|reduzier|senk)|(?:verringer|reduzier|senk)[^.]*(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)|Resistenz|once per round|einmal pro Runde|recover|regenerier|additional|zusätzlich/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id],cb=/combat encounter|kampfbegegnung|monster/i.test(t),sp=/spell|zauber/i.test(t);
     if(RND.test(t))anyRound=true;
     if(bonusTxt.has(t.trim()))return''; // steht schon als Schalter bei den Situationsboni
-    if((cb||sp)&&!((cb&&mode==='combat')||(sp&&mode==='spell')))return'';
-    return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(dt)}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${esc(t)}</span></div></button>`
-      :`<div class="chip plain"><div><b>${esc(dt)}</b><span>${esc(t)}</span></div></div>`})).join('');
+    if(!/^(?:Action|Aktion):/.test(t)&&(cb||sp)&&!((cb&&mode==='combat')||(sp&&mode==='spell')))return'';
+    return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(dt)}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${actHtml(t)}</span></div></button>`
+      :`<div class="chip plain"><div><b>${esc(dt)}</b><span>${actHtml(t)}</span></div></div>`})).join('');
   const hasRound=src.some(b=>b.round)||anyRound;
   const groups=Object.keys(TY).map(t=>{const cs=ch.cards.map((k,i)=>[byKey.get(k),i]).filter(([c])=>c&&c.type===t);
     return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,c.bonuses.length?c.bonuses.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', '):'',1)).join('')+'</div>':''}).join('');
