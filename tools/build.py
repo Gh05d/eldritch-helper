@@ -166,6 +166,22 @@ def main():
             'reroll': yes(p.get('reroll')), 'dice': yes(p.get('additional dice')),
             'file': p.get('picname', '').strip() or title + '.png',
         })
+    sraw = ROOT / 'data' / 'raw-stories.json'
+    by_inv = {i['name']: i for i in invs}
+    stories = []
+    for title, wt in sorted(json.loads(sraw.read_text())['pages'].items() if sraw.exists() else []):
+        _, p = template(wt[wt.find('{{Personal Story'):])
+        inv = by_inv.get(clean(p.get('investigator')))
+        if not inv:
+            skipped.append(title + ' [story ohne Ermittler]')
+            continue
+        bullets = lambda v: re.sub(r'^\*\s*', '', re.split(r'\n=*\s*Rulings, clarifications', clean(v))[0], flags=re.M).strip()
+        st = {'inv': inv['name'], 'name': re.sub(r' \(Personal Story\)$', '', title), 'text': bullets(p.get('personal story')),
+              'rewardName': clean(p.get('reward name')), 'reward': bullets(p.get('reward')),
+              'consName': clean(p.get('consequence name')), 'cons': bullets(p.get('consequence'))}
+        st['bonuses'] = [dict(b, cond='other', src=k) for k in ('reward', 'cons') for b in bonuses(st[k])]
+        inv['story'] = st
+        stories.append(st)
     tr = {}
     for f in sorted((ROOT / 'data').glob('tr-out-*.json')):
         tr.update(json.loads(f.read_text()))
@@ -189,9 +205,14 @@ def main():
         apply(c, 'card|' + c['type'] + ':' + c['name'], ('text', 'action', 'reckoning'))
     for i in invs:
         apply(i, 'inv|' + i['name'], ('abilities',))
+    for st in stories:
+        # die Vorlagen der Geschichten (tr-in-4/5) entstanden aus den schon bereinigten Texten
+        for f in ('text', 'reward', 'cons'):
+            st[f] = re.sub(r'NoInvestigators', 'the number of investigators', re.sub(r'\bet\b', 'Eldritch token', st[f]))
+        apply(st, 'story|' + st['inv'], ('name', 'text', 'rewardName', 'reward', 'consName', 'cons'))
     de_skill = {'lore': 'Wissen', 'influence': 'Einfluss', 'observation': 'Wahrnehmung', 'strength': 'Stärke', 'will': 'Wille'}
-    for x in cards + invs:
-        de_text = '\n'.join(x.get(f + 'De', '') for f in ('text', 'action', 'abilities'))
+    for x in cards + invs + stories:
+        de_text = '\n'.join(x.get(f + 'De', '') for f in ('text', 'action', 'abilities', 'reward', 'cons'))
         for b in x.get('bonuses', []):
             if b.get('whenDe'):
                 continue
@@ -202,14 +223,14 @@ def main():
                     break
     fix = [(r'\bet\b', 'Eldritch token', 'Mythosmarker'),
            (r'NoInvestigators', 'the number of investigators', 'der Anzahl der Ermittler')]
-    for x in cards + invs:
-        for f in ('text', 'action', 'reckoning', 'abilities'):
+    for x in cards + invs + stories:
+        for f in ('text', 'action', 'reckoning', 'abilities', 'reward', 'cons'):
             for pat, en, de_ in fix:
                 if x.get(f):
                     x[f] = re.sub(pat, en, x[f])
                 if x.get(f + 'De'):
                     x[f + 'De'] = re.sub(pat, de_, x[f + 'De'])
-    print('uebersetzt: karten', sum(1 for c in cards if c.get('textDe') or c.get('actionDe')), 'ermittler', sum(1 for i in invs if i.get('abilitiesDe')))
+    print('uebersetzt: karten', sum(1 for c in cards if c.get('textDe') or c.get('actionDe')), 'ermittler', sum(1 for i in invs if i.get('abilitiesDe')), 'geschichten', sum(1 for t in stories if t.get('textDe')), 'von', len(stories))
     urls = image_urls([c['file'] for c in cards] + [i['file'] for i in invs])
     miss = [c for c in cards if not urls.get(c['file'].replace(' ', '_')) and not urls.get(c['file'])]
     alt = image_urls([re.sub(r'\.\w+$', '.jpg', c['file']) for c in miss])

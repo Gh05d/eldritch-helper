@@ -69,6 +69,7 @@ dialog .acts{display:flex;gap:8px;margin-top:12px}dialog .acts button{flex:1}
 .danger{border-color:var(--bad);color:var(--bad)}
 footer{max-width:640px;margin:28px auto 0;padding:0 12px;color:var(--dim);font-size:11.5px}
 footer a{color:var(--dim)}
+.story>b{font-size:16px}.story .out{margin:6px 0;font-weight:700}.story.reward{border-color:#4a8f5c}.story.reward .out{color:#7fd197}.story.cons{border-color:#a34a4a}.story.cons .out{color:#e58a8a}.story .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.story p{margin:6px 0}.story .acts button{flex:1 1 140px}
 </style>
 </head>
 <body>
@@ -127,12 +128,19 @@ function render(){
   const grp=new Map();other.forEach(b=>{const g=b.src+'|'+b.when;(grp.get(g)||grp.set(g,[]).get(g)).push(b)});
   const chips=[...grp.values()].map(g=>{const on=g.every(b=>ch.on[b.id]);
     return`<button class="chip ${on?'on':''}" data-a="tog" data-ids="${esc(g.map(b=>b.id).join('|'))}"><i>${on?'✓':''}</i><div><b>${esc(g[0].src)}: ${g.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', ')}${g[0].round?'<em>1× pro Runde</em>':''}</b><span>${esc(L(g[0],'when'))}</span></div></button>`}).join('');
-  const dice=ch.cards.map(k=>byKey.get(k)).filter(Boolean).flatMap(c=>(L(c,'text')+'\n'+L(c,'action')).split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet/i.test(t)).map((t,i)=>{const id=key(c)+'#'+i,u=ch.used[id];
-    return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(title(c))}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${esc(t)}</span></div></button>`
-      :`<div class="chip plain"><div><b>${esc(title(c))}</b><span>${esc(t)}</span></div></div>`})).join('');
+  const st=inv.story,res=st&&ch.story,resName=res&&L(st,res==='reward'?'rewardName':'consName');
+  const dsrc=ch.cards.map(k=>byKey.get(k)).filter(Boolean).map(c=>[key(c),title(c),L(c,'text')+'\n'+L(c,'action')]);
+  if(res)dsrc.push(['story:'+res,resName,L(st,res)]);
+  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id];
+    return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(dt)}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${esc(t)}</span></div></button>`
+      :`<div class="chip plain"><div><b>${esc(dt)}</b><span>${esc(t)}</span></div></div>`})).join('');
   const hasRound=other.some(b=>b.round)||/data-a="use"/.test(dice);
   const groups=Object.keys(TY).map(t=>{const cs=ch.cards.map((k,i)=>[byKey.get(k),i]).filter(([c])=>c&&c.type===t);
     return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,c.bonuses.length?c.bonuses.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', '):'')).join('')+'</div>':''}).join('');
+  const para=t=>t.split('\n').filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('');
+  const story=!st?'':`<h2>Persönliche Geschichte</h2><div class="box story ${res||''}"><b>${esc(L(st,'name'))}</b>`+(res
+    ?`<div class="out">${res==='reward'?'Belohnung':'Konsequenz'}: ${esc(resName)}</div>${para(L(st,res))}<div class="acts"><button data-a="story" data-r="">Zurück auf offen</button></div>`
+    :`${para(L(st,'text'))}<div class="acts"><button data-a="story" data-r="reward">Belohnung: ${esc(L(st,'rewardName'))}</button><button data-a="story" data-r="cons">Konsequenz: ${esc(L(st,'consName'))}</button></div>`)+'</div>';
   m.innerHTML=`
   <div class="hero"><img src="${thumb(inv.img,160)}" alt="">
     <div style="flex:1;min-width:0"><div class="n">${esc(inv.name)}</div><div class="p">${esc(inv.prof)} · ${esc(inv.role)}</div>
@@ -145,6 +153,7 @@ function render(){
   ${dice?`<h2>Würfel-Effekte${/data-a="use"/.test(dice)?' (antippen = benutzt)':''}</h2><div class="chips">${dice}</div>`:''}
   ${hasRound?`<button class="newround" data-a="round">↻ Neue Runde (setzt 1× pro Runde zurück)</button>`:''}
   <h2>Fähigkeiten</h2><div class="box">${L(inv,'abilities').split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:|Aktion:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>
+  ${story}
   <h2>Karte hinzufügen</h2>
   <div class="search"><input type="search" id="q" placeholder="Name deutsch oder englisch, z. B. Schrot…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(query)}"><div class="res" id="res"></div></div>
   ${groups||'<div class="empty">Noch keine Karten.</div>'}
@@ -188,6 +197,7 @@ document.addEventListener('click',e=>{
   else if(a==='mode')mode=b.dataset.m;
   else if(a==='imp'){const s=b.dataset.s;ch.imp[s]=Math.max(-2,Math.min(2,(ch.imp[s]||0)+ +b.dataset.d))}
   else if(a==='vit'){const k=b.dataset.k,inv=invBy.get(ch.inv);ch[k]=Math.max(0,Math.min(k==='hp'?inv.health:inv.sanity,ch[k]+ +b.dataset.d))}
+  else if(a==='story'){if(b.dataset.r)ch.story=b.dataset.r;else delete ch.story;Object.keys(ch.used||{}).forEach(i=>i.startsWith('story:')&&delete ch.used[i])}
   else if(a==='use'){ch.used=ch.used||{};const i=b.dataset.id;ch.used[i]?delete ch.used[i]:ch.used[i]=1}
   else if(a==='round'){for(const c of S.chars){c.used={};const rb=new Set(sources(c).filter(x=>x.round).map(x=>x.id));Object.keys(c.on).forEach(i=>rb.has(i)&&delete c.on[i])}}
   else if(a==='tog'){const ids=b.dataset.ids.split('|'),on=!ids.every(i=>ch.on[i]);ids.forEach(i=>on?ch.on[i]=1:delete ch.on[i])}

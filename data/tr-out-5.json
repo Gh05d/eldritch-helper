@@ -1,0 +1,218 @@
+{
+ "story|Lily Chen": {
+  "name": "Alles, was bleibt",
+  "text": "Wenn du jede deiner Fertigkeiten verbessert hast, lege diese Karte ab und erhalte die Belohnung Der Auserwählte. \nWenn das Verderben auf 6 oder niedriger vorrückt, lege diese Karte ab und erhalte die Konsequenz Zum Scheitern verurteilt.",
+  "rewardName": "Der Auserwählte",
+  "reward": "Nachdem du deine Aktionsfähigkeit ausgeführt hast, regeneriere 1 Ausdauer und 1 Geistige Gesundheit.\nWirf 2 zusätzliche Würfel bei Proben, wenn du Epischen Monstern begegnest.",
+  "consName": "Zum Scheitern verurteilt",
+  "cons": "Wenn du diese Karte erhältst, lege 1 Verbesserungsmarker für jede Fertigkeit ab.\nDu kannst eine Fertigkeit kein zweites Mal verbessern, es sei denn, du gibst 1 Ausdauer oder 1 Geistige Gesundheit aus."
+ },
+ "story|Lola Hayes": {
+  "name": "Im Rampenlicht",
+  "text": "Wenn du zum ersten Mal für jede Fertigkeit eine Probe bestehst, lege einen passenden Verbesserungsmarker auf diese Karte. Wenn dann für jede Fertigkeit ein Verbesserungsmarker auf dieser Karte liegt, lege diese Karte ab und erhalte die Belohnung Method Acting. \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Auflösung.",
+  "rewardName": "Method Acting",
+  "reward": "Wenn du diese Karte erhältst, verbessere 2 Fertigkeiten deiner Wahl.\nNachdem du deine Aktionsfähigkeit ausgeführt hast, darfst du 1 zusätzliche Aktion ausführen.",
+  "consName": "Auflösung",
+  "cons": "Immer wenn dir eine Probe misslingt, lege 1 Verbesserungsmarker ab. Wenn du das nicht kannst, verlierst du deine gesamte Geistige Gesundheit. Dieser Verlust an Geistiger Gesundheit kann nicht verhindert werden."
+ },
+ "story|Luke Robinson": {
+  "name": "Schatten des Zweifels",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Träumer. \nAm Ende der Begegnungsphase, wenn sich 5 oder mehr Tore auf dem Spielbrett befinden, lege diese Karte ab und erhalte die Konsequenz Schlaflosigkeit.",
+  "rewardName": "Träumer",
+  "reward": "Wenn du diese Karte erhältst, erhalte 1 Besondere Unterstützung Walking the Ley Lines.\nWenn du bei einer Andere-Welt-Begegnung ein Tor schließt, erhalte 1 Hinweis und 1 Fokus.",
+  "consName": "Schlaflosigkeit",
+  "cons": "Deine maximale Geistige Gesundheit wird um 2 verringert. \nDu kannst im Rahmen einer Ausruhen-Aktion Ausdauer oder Geistige Gesundheit regenerieren, aber nicht beides."
+ },
+ "story|Mandy Thompson": {
+  "name": "Die Punkte verbinden",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Die Antwort ist klar \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Unausweichlichkeit.",
+  "rewardName": "Die Antwort ist klar",
+  "reward": "Wenn du diese Karte erhältst, lasse 3 Hinweise erscheinen.\nBetrachte die Anzahl der Ermittler als um 1 niedriger, wenn du ihren Wert auf Mysterium-, Abenteuer- und Mythoskarten bestimmst.",
+  "consName": "Unausweichlichkeit",
+  "cons": "Wenn du diese Karte erhältst, rücke das Verderben um 1 vor. \nWirf 1 Würfel weniger bei einer Probe während einer Forschungsbegegnung oder bei einem Effekt einer Mysterium- oder Gerücht-Mythoskarte."
+ },
+ "story|Marie Lambeau": {
+  "name": "Die Warnung der Großmutter",
+  "text": "Wenn du einen Zauber Glamour, einen Zauber Incantation und einen Zauber Ritual hast, lege diese Karte ab und erhalte die Belohnung Rauchiger Samt. \nWenn das Verderben auf 6 oder niedriger vorrückt, lege diese Karte ab und erhalte die Konsequenz Das Böse von einst.",
+  "rewardName": "Rauchiger Samt",
+  "reward": "Wenn du diese Karte erhältst, bewege das Verderben um 1 zurück.\nEinmal pro Runde, nachdem du eine Aktion ausgeführt hast, darfst du erlauben, dass ein anderer Ermittler auf einem beliebigen Feld diese Aktion ausführt.",
+  "consName": "Das Böse von einst",
+  "cons": "Wenn du diese Karte erhältst, ziehe 3 gelbe Mythoskarten aus der Spielschachtel und handle den Texteffekt jeder Karte ab. Lege diese Karten dann ab."
+ },
+ "story|Mark Harrigan": {
+  "name": "Verschattetes Herz",
+  "text": "Wenn du bei einer Kampfbegegnung ein nicht-episches Monster besiegst, lege dieses Monster auf diese Karte. Wenn dann die Gesamtzähigkeit der Monster auf dieser Karte 10 oder mehr beträgt, lege diese Karte ab und erhalte die Belohnung Ein Grund zu leben. \nWenn ein anderer Ermittler besiegt oder verschlungen wird, lege diese Karte ab und erhalte die Konsequenz Völlige Hingabe.",
+  "rewardName": "Ein Grund zu leben",
+  "reward": "Deine maximale Geistige Gesundheit wird um 2 erhöht.\nWenn du diese Karte erhältst, regeneriere 2 Geistige Gesundheit.\nWenn ein Monster durch deine Aktionsfähigkeit Ausdauer verliert, verliert es 2 zusätzliche Ausdauer.",
+  "consName": "Völlige Hingabe",
+  "cons": "Erhöhe den Schaden und den Schrecken von Monstern, denen du begegnest, um 1. \nNachdem du eine Kampfbegegnung abgehandelt hast, verlieren du und dieses Monster je 1 Ausdauer."
+ },
+ "story|Michael McGlen": {
+  "name": "Schwur der Rache",
+  "text": "Wenn du bei einer Kampfbegegnung ein nicht-episches Monster besiegst, lege dieses Monster auf diese Karte. Wenn dann die Gesamtzähigkeit der Monster auf dieser Karte 10 oder mehr beträgt, lege diese Karte ab und erhalte die Belohnung Für Louie. \nAm Ende der Aktionsphase, wenn du 2 oder mehr Pakt- und/oder Verfolgungs-Zustände hast, lege diese Karte ab und erhalte die Konsequenz Auf der Flucht.",
+  "rewardName": "Für Louie",
+  "reward": "Wenn du diese Karte erhältst, regeneriere 2 Geistige Gesundheit und verbessere Stärke und Wille.\nDeine maximale Geistige Gesundheit wird um 2 erhöht.",
+  "consName": "Auf der Flucht",
+  "cons": "Wenn du diese Karte erhältst, verschlechtere deinen Einfluss zweimal. \nDu musst jede Runde die Aktion Reisen ausführen, wenn du kannst."
+ },
+ "story|Minh Thi Phan": {
+  "name": "Allein und verängstigt",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Loyalität. \nAm Ende der Aktionsphase, wenn sich kein anderer Ermittler auf deinem Feld befindet und du keine Verbündeter-Unterstützung hast, lege 1 Mythosmarker auf diese Karte. Wenn dann 3 Mythosmarker auf dieser Karte liegen, lege diese Karte ab und erhalte die Konsequenz Zerfall.",
+  "rewardName": "Loyalität",
+  "reward": "Wenn du diese Karte erhältst, erhalte 1 Charakter-Besondere-Unterstützung.\nDu kannst deine Verbündeter-Unterstützungen nicht ablegen, es sei denn, du entscheidest dich dafür.",
+  "consName": "Zerfall",
+  "cons": "Wenn du diese Karte erhältst, verschlechtere Einfluss und Wille. \nDeine maximale Ausdauer und Geistige Gesundheit werden um 1 verringert."
+ },
+ "story|Monterey Jack": {
+  "name": "Auf der Suche nach vergangenen Zeiten",
+  "text": "Nachdem du eine Expeditionsbegegnung abgehandelt hast, lege 1 Mythosmarker auf diese Karte. Wenn dann 3 Mythosmarker auf dieser Karte liegen, lege diese Karte ab und erhalte die Belohnung Nichts bleibt verborgen. \nAm Ende der Begegnungsphase, wenn sich auf dem Spielbrett mindestens so viele Hinweise befinden wie die Anzahl der Ermittler + 6, lege diese Karte ab und erhalte die Konsequenz Zu tief gegraben.",
+  "rewardName": "Nichts bleibt verborgen",
+  "reward": "Wenn du diese Karte erhältst, erhalte 1 Artefakt.\nNachdem du eine Expeditionsbegegnung oder eine Begegnung in mystischen Ruinen abgehandelt hast, erhalte 1 Hinweis und lasse 1 Hinweis erscheinen.",
+  "consName": "Zu tief gegraben",
+  "cons": "Wenn du diese Karte erhältst, verschlechtere Wahrnehmung und 1 weitere Fertigkeit deiner Wahl. \nDeine maximale Ausdauer und Geistige Gesundheit werden um 1 verringert."
+ },
+ "story|Norman Withers": {
+  "name": "In den Sternen geschrieben",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Wie vorhergesagt. \nWenn das Omen auf ein blaues Feld der Omenleiste vorrückt, lege 1 Mythosmarker auf diese Karte. Wenn dann 5 Mythosmarker auf dieser Karte liegen, lege diese Karte ab und erhalte die Konsequenz Diskreditiert.",
+  "rewardName": "Wie vorhergesagt",
+  "reward": "Wenn du diese Karte erhältst, bewege das Omen auf ein beliebiges Feld der Leiste, ohne das Verderben vorrücken zu lassen.\nEinmal pro Runde darfst du 1 Hinweis weniger ausgeben, um einen Effekt zu bezahlen.",
+  "consName": "Diskreditiert",
+  "cons": "Wenn du diese Karte erhältst, lasse 1 Tor erscheinen. \nDeine maximale Geistige Gesundheit wird um 2 verringert."
+ },
+ "story|Patrice Hathaway": {
+  "name": "Kadenz",
+  "text": "Nachdem du deine Aktionsfähigkeit ausgeführt hast, lege diese Karte ab und erhalte die Belohnung Inspirierende Virtuosin, wenn du 3 oder mehr Verbesserungsmarker hast. \nAm Ende der Begegnungsphase, wenn sich auf dem Spielbrett mindestens so viele Hinweise befinden wie die Anzahl der Ermittler + 6, lege diese Karte ab und erhalte die Konsequenz Chant du Cygne.",
+  "rewardName": "Inspirierende Virtuosin",
+  "reward": "Einmal pro Runde, wenn ein Tor erscheint, erhalte 1 Hinweis.\nDu darfst erlauben, dass ein anderer Ermittler auf einem beliebigen Feld deine Hinweise ausgibt.",
+  "consName": "Chant du Cygne",
+  "cons": "Wenn du diese Karte erhältst, lasse 1 Tor erscheinen. \nDu wirfst bei Proben höchstens 3 Würfel."
+ },
+ "story|Preston Fairmont": {
+  "name": "Reichtum ohne Arbeit",
+  "text": "Nachdem du oder ein anderer Ermittler eine Aktion Unterstützung erwerben ausgeführt hat, lege diese Karte ab und erhalte die Belohnung Philanthropie, wenn dieser Ermittler 8 oder mehr Unterstützungen hat. \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte stattdessen die Konsequenz Wuchernde Gier.",
+  "rewardName": "Philanthropie",
+  "reward": "Wenn du diese Karte erhältst, verbessere Einfluss und Wille.\nEinmal pro Runde, wenn du oder ein anderer Ermittler eine Ressource erhält, darf dieser Ermittler 1 zusätzliche Ressource erhalten.",
+  "consName": "Wuchernde Gier",
+  "cons": "Du kannst im Rahmen eines Handels keinen deiner Besitztümer an einen anderen Ermittler geben. \nWenn ein anderer Ermittler eine Aktion Unterstützung erwerben ausführt, verliere 1 Geistige Gesundheit."
+ },
+ "story|Rex Murphy": {
+  "name": "Den Fluch brechen",
+  "text": "Wenn du einen Zustand Verflucht erhältst, darfst du 5 Hinweise ausgeben, um diese Karte abzulegen und die Belohnung Fluch gebannt zu erhalten. \nWenn du einen Zustand Verflucht umdrehen würdest, lege stattdessen diese Karte ab und erhalte die Konsequenz Abwärtsspirale.",
+  "rewardName": "Fluch gebannt",
+  "reward": "Du verlierst deine passive Fähigkeit.\nWenn du diese Karte erhältst, lege einen Zustand Verflucht ab.\nAbrechnung: Erhalte 1 Hinweis und verbessere 1 Fertigkeit deiner Wahl.",
+  "consName": "Abwärtsspirale",
+  "cons": "Abrechnung: Drehe deinen Zustand Verflucht um."
+ },
+ "story|Rita Young": {
+  "name": "Trotz aller Vorurteile",
+  "text": "Wenn du bei einer Kampfbegegnung ein nicht-episches Monster besiegst, lege dieses Monster auf diese Karte. Wenn dann die Gesamtzähigkeit der Monster auf dieser Karte 10 oder mehr beträgt, lege diese Karte ab und erhalte die Belohnung Das Comeback. \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Lasst mich in Ruhe!",
+  "rewardName": "Das Comeback",
+  "reward": "Wenn du diese Karte erhältst, verbessere Wahrnehmung und Wille.\nEinmal pro Runde, wenn du einen Talent-Zustand erhältst, verbessere 1 Fertigkeit deiner Wahl.",
+  "consName": "Lasst mich in Ruhe!",
+  "cons": "Erhöhe den Schaden und den Schrecken von Monstern, denen du begegnest, um 1."
+ },
+ "story|Roland Banks": {
+  "name": "Die Wahrheit ist irgendwo da draußen",
+  "text": "Immer wenn du bei einer Forschungsbegegnung einen Hinweis erhältst, lege 1 Mythosmarker auf diese Karte. Wenn dann 3 Mythosmarker auf dieser Karte liegen, lege diese Karte ab und erhalte die Belohnung Nach Vorschrift. \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Vorruhestand.",
+  "rewardName": "Nach Vorschrift",
+  "reward": "Wenn du diese Karte erhältst, lege 2 zufällige Dienstleistung-Unterstützungen vom Stapel beiseite.\nDu darfst deine passive Fähigkeit bis zu zweimal pro Runde einsetzen.",
+  "consName": "Vorruhestand",
+  "cons": "Wenn diese Karte ins Spiel kommt, rücke das Verderben um 1 vor.\nZiehe 1 vom Ergebnis jedes Würfels ab, den du im Rahmen eines Effekts eines Zustands, der kein Pakt ist, würfelst."
+ },
+ "story|Sefina Rousseau": {
+  "name": "Berufung",
+  "text": "Wenn du einen Verbesserungsmarker ausgibst, darfst du diesen Marker auf diese Karte legen. Wenn 3 Verbesserungsmarker auf dieser Karte liegen, lege diese Karte ab und erhalte die Belohnung Die gemalte Welt.\nAm Ende der Begegnungsphase, wenn sich 5 oder mehr Tore auf dem Spielbrett befinden, lege diese Karte ab und erhalte die Konsequenz Verlorene Wirklichkeit.",
+  "rewardName": "Die gemalte Welt",
+  "reward": "Wenn du diese Karte erhältst, verbessere Wissen und Wille.\nAktion: Decke das oberste Tor des Torstapels auf. Lege dieses Tor ab oder führe eine zusätzliche Aktion aus.",
+  "consName": "Verlorene Wirklichkeit",
+  "cons": "Wirf 1 Würfel weniger bei einer Wahrnehmung-Probe.\nNachdem du eine Andere-Welt-Begegnung abgehandelt hast, bewege dich auf ein zufälliges Feld."
+ },
+ "story|Silas Marsh": {
+  "name": "Der Ruf",
+  "text": "Wenn du eine Ressource ausgibst, lege diese Ressource auf diese Karte. Wenn dann 5 oder mehr Ressourcen auf dieser Karte liegen, lege diese Karte ab und erhalte die Belohnung Ruhige See. \nWenn du nur noch 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Dunkle Tiefen.",
+  "rewardName": "Ruhige See",
+  "reward": "Einmal pro Runde darfst du 1 Ressource weniger ausgeben, um einen Effekt zu bezahlen.\nWenn du im Rahmen einer Ausruhen-Aktion eine Ressource ausgibst, regeneriere 1 Geistige Gesundheit oder erhalte 1 Fokus.",
+  "consName": "Dunkle Tiefen",
+  "cons": "Wenn du besiegt würdest, wirst du stattdessen verschlungen. \nAbrechnung: Verliere 1 Geistige Gesundheit."
+ },
+ "story|Sister Mary": {
+  "name": "Er ist mein Hirte",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Fürchte kein Unheil.\nWenn du einen Zustand Übel erhalten würdest, lege stattdessen diese Karte ab und erhalte die Konsequenz Erschütterter Glaube.",
+  "rewardName": "Fürchte kein Unheil",
+  "reward": "Wenn du diese Karte erhältst, verbessere Einfluss und Wille\nDu kannst keinen Segen-Zustand ablegen und keinen Übel-Zustand erhalten, es sei denn, du entscheidest dich dafür.",
+  "consName": "Erschütterter Glaube",
+  "cons": "Wenn du diese Karte erhältst, verschlechtere Wille zweimal.\nWenn du Geistige Gesundheit verlieren würdest, verlierst du stattdessen diese Menge plus 1."
+ },
+ "story|Tommy Muldoon": {
+  "name": "Wir brauchen einen Helden!",
+  "text": "Wenn du bei einer Kampfbegegnung ein nicht-episches Monster besiegst, lege dieses Monster auf diese Karte. Wenn dann die Gesamtzähigkeit der Monster auf dieser Karte 10 oder mehr beträgt, lege diese Karte ab und erhalte die Belohnung Tapferer Beschützer. \nWenn ein anderer Ermittler besiegt oder verschlungen wird, lege diese Karte ab und erhalte die Konsequenz Nicht gut genug.",
+  "rewardName": "Tapferer Beschützer",
+  "reward": "Wenn du diese Karte erhältst, verbessere Stärke und Wille.\nEinmal pro Runde darfst du beliebig viele Würfel neu würfeln, wenn du bei einer Kampfbegegnung eine Probe ablegst.",
+  "consName": "Nicht gut genug",
+  "cons": "Wenn du diese Karte erhältst, lege 2 Verbesserungsmarker ab. \nDeine maximale Ausdauer und Geistige Gesundheit werden um 1 verringert."
+ },
+ "story|Tony Morgan": {
+  "name": "Nervenkitzel der Jagd",
+  "text": "Wenn du bei einer Kampfbegegnung ein nicht-episches Monster besiegst, lege dieses Monster auf diese Karte. Wenn dann 5 oder mehr Monster auf dieser Karte liegen, lege diese Karte ab und erhalte die Belohnung Trophäenjäger. \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Auf der schwarzen Liste.",
+  "rewardName": "Trophäenjäger",
+  "reward": "Aktion: Du darfst beliebig viele Fokus ausgeben, um dieselbe Anzahl Hinweise zu erhalten.\nWenn du bei einer Kampfbegegnung ein Monster besiegst, erhalte 1 Ressource.",
+  "consName": "Auf der schwarzen Liste",
+  "cons": "Wenn du diese Karte erhältst, erhalte einen Zustand Abmachung. \nDu kannst im Rahmen einer Aktion Unterstützung erwerben keinen Fokus und keine Ressourcen ausgeben."
+ },
+ "story|Trish Scarborough": {
+  "name": "Den Code knacken",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Grenzen sprengen. \nWenn das Verderben auf 6 oder niedriger vorrückt, lege diese Karte ab und erhalte die Konsequenz Schatten.",
+  "rewardName": "Grenzen sprengen",
+  "reward": "Erhalte +X auf alle Fertigkeiten, wobei X die Anzahl deiner Fokus ist. \nEinmal pro Runde, wenn du 1 Fokus ausgibst, darfst du 1 Fokus erhalten.",
+  "consName": "Schatten",
+  "cons": "Wirf 1 Würfel weniger bei einer Einfluss- oder Wahrnehmung-Probe.\nDu kannst jeden Würfel nicht mehr als einmal neu würfeln."
+ },
+ "story|Ursula Downs": {
+  "name": "Die nächste große Entdeckung",
+  "text": "Aktion: Wenn du auf einem benannten Stadtfeld bist, darfst du 1 Artefakt und diese Karte ablegen, um die Belohnung Berühmt zu erhalten. \nWenn das Verderben auf 6 oder niedriger vorrückt, lege diese Karte ab und erhalte die Konsequenz Büchse der Pandora.",
+  "rewardName": "Berühmt",
+  "reward": "Wenn du diese Karte erhältst, erhalte die Besondere Unterstützung Jake Williams.\nEinmal pro Runde darfst du während der Aktionsphase 1 Fokus oder 1 Ressource erhalten.",
+  "consName": "Büchse der Pandora",
+  "cons": "Wenn du diese Karte erhältst, rücke das Verderben um 1 vor. \nAbrechnung: Lasse 1 Monster auf dem Feld erscheinen, das ein Tor mit den wenigsten Monstern enthält."
+ },
+ "story|Vincent Lee": {
+  "name": "Der Doktor ist da",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Primum non nocere. \nWenn ein anderer Ermittler mit null Ausdauer besiegt wird, lege diese Karte ab und erhalte die Konsequenz Tödliche Wunden.",
+  "rewardName": "Primum non nocere",
+  "reward": "Wenn du diese Karte erhältst, erhalte einen Zustand Composed und einen Zustand Practiced.\nWenn du eine Ressource erhältst, erhalte 1 zusätzliche Ressource.",
+  "consName": "Tödliche Wunden",
+  "cons": "Wenn du diese Karte erhältst, lege 1 Talent-Zustand ab. \nDeine maximale Ausdauer wird um 2 verringert."
+ },
+ "story|Wendy Adams": {
+  "name": "Andenken",
+  "text": "Nachdem du eine Forschungsbegegnung abgehandelt hast, darfst du 3 Hinweise ausgeben, um 1 zufälligen Hinweis offen auf diese Karte zu legen. Nachdem du eine Ortsbegegnung auf diesem Feld abgehandelt hast, lege diese Karte ab und erhalte die Belohnung Wiedervereint. \nWenn du einen Zustand Übel, Krankheit, Verletzung oder Wahnsinn erhältst, lege diese Karte ab und erhalte die Konsequenz Niedergeschlagen.",
+  "rewardName": "Wiedervereint",
+  "reward": "Texteffekte von Mythoskarten können nicht bewirken, dass du Ausdauer oder Geistige Gesundheit verlierst.",
+  "consName": "Niedergeschlagen",
+  "cons": "Wenn dir eine Probe misslingt, verliere 1 Geistige Gesundheit.\nDu kannst nicht der Leitende Ermittler sein, es sei denn, es gibt keine andere Möglichkeit."
+ },
+ "story|William Yorick": {
+  "name": "Sein oder Nichtsein",
+  "text": "Wenn ein Mysterium gelöst wird, lege diese Karte ab und erhalte die Belohnung Hingabe. \nWenn du nur noch 1 Ausdauer oder 1 Geistige Gesundheit hast, lege diese Karte ab und erhalte die Konsequenz Ach, armer Yorick.",
+  "rewardName": "Hingabe",
+  "reward": "Wenn du diese Karte erhältst, verbessere Wahrnehmung und 1 weitere Fertigkeit deiner Wahl.\nWenn du bei einer Kampfbegegnung ein Monster besiegst, erhalte 1 Ressource.",
+  "consName": "Ach, armer Yorick",
+  "cons": "Deine maximale Ausdauer wird um 2 verringert. \nWirf 1 Würfel weniger bei einer Wille-Probe."
+ },
+ "story|Wilson Richards": {
+  "name": "Ordentliche Arbeit",
+  "text": "Wenn ein Gerücht während der Begegnungsphase gelöst wird, lege diese Karte ab und erhalte die Belohnung Hansdampf in allen Gassen. \nWenn ein Gerücht während der Mythosphase gelöst wird, lege diese Karte ab und erhalte die Konsequenz Zu wenig, zu spät.",
+  "rewardName": "Hansdampf in allen Gassen",
+  "reward": "Wenn du eine Aktion Fokus ausführst, erhalte 1 Ressource.\nEinmal pro Runde, wenn du einen Fokus ausgibst, erhalte 1 Fokus.",
+  "consName": "Zu wenig, zu spät",
+  "cons": "Deine maximale Ausdauer wird um 2 verringert. \nDu kannst jeden Würfel nicht mehr als einmal neu würfeln."
+ },
+ "story|Zoey Samaras": {
+  "name": "In Seinem Namen",
+  "text": "Wenn du eine Besondere Aufgaben-Unterstützung umdrehst, lege 1 Mythosmarker auf diese Karte. Wenn dann 3 oder mehr Mythosmarker auf dieser Karte liegen, lege diese Karte ab und erhalte die Belohnung Kreuzzug. \nAm Ende der Begegnungsphase, wenn sich 5 oder mehr Tore auf dem Spielbrett befinden, lege diese Karte ab und erhalte die Konsequenz Vom Weg abgekommen.",
+  "rewardName": "Kreuzzug",
+  "reward": "Wenn du diese Karte erhältst, erhalte 2 Besondere Aufgaben-Unterstützungen. Lege dann 1 Aufgaben-Unterstützung ab.\nWenn du bei einer Kampfbegegnung ein Monster besiegst, darfst du 1 Marker beliebiger Art auf eine Besondere Aufgaben-Unterstützung legen.",
+  "consName": "Vom Weg abgekommen",
+  "cons": "Wenn du diese Karte erhältst, erhalte 1 Übel-Zustand. \nWenn ein Effekt einer Besonderen Aufgaben-Unterstützung dir erlaubt, „diese Karte umzudrehen“, musst du diese Karte umdrehen."
+ }
+}

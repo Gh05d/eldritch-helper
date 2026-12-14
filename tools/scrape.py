@@ -34,7 +34,10 @@ def members(cat):
 
 
 def main():
-    cats = {c: members(c) for c in CATS}
+    out, catlist = OUT, CATS
+    if sys.argv[1:] == ['stories']:  # nur die persoenlichen Geschichten, eigener Rohdatensatz
+        out, catlist = OUT.with_name('raw-stories.json'), ['Personal Stories']
+    cats = {c: members(c) for c in catlist}
     for c, t in cats.items():
         print(c, len(t))
     titles = sorted({t for ts in cats.values() for t in ts})
@@ -46,9 +49,9 @@ def main():
             if 'revisions' in p:
                 pages[p['title']] = p['revisions'][0]['slots']['main']['content']
         time.sleep(0.5)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({'cats': cats, 'pages': pages}, ensure_ascii=False, indent=1))
-    print('pages', len(pages), '->', OUT)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({'cats': cats, 'pages': pages}, ensure_ascii=False, indent=1))
+    print('pages', len(pages), '->', out)
 
 
 main()

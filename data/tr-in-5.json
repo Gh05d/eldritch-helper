@@ -1,0 +1,218 @@
+{
+ "story|Lily Chen": {
+  "name": "All That Stands",
+  "text": "When you have improved each of your skills, discard this card and gain The Chosen One Reward. \nWhen Doom advances to 6 or lower, discard this card and gain the Doomed to Failure Consequence.",
+  "rewardName": "The Chosen One",
+  "reward": "After you perform your action ability, recover 1 Health and 1 Sanity.\nRoll 2 additional dice when resolving tests while encountering Epic Monsters.",
+  "consName": "Doomed to Failure",
+  "cons": "When you gain this card, discard 1 Improvement token for each skill.\nYou cannot improve a skill a second time unless you spend 1 Health or 1 Sanity."
+ },
+ "story|Lola Hayes": {
+  "name": "In the Limelight",
+  "text": "The first time you pass a test for each skill, place a matching Improvement token on this card. Then, if an Improvement token for each skill is on this card, discard this card and gain the Method Acting Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Denouement Consequence.",
+  "rewardName": "Method Acting",
+  "reward": "When you gain this card, improve 2 skills of your choice.\nAfter you perform your action ability, you may perform 1 additional action.",
+  "consName": "Denouement",
+  "cons": "Whenever you fail a test, discard 1 Improvement token. If you cannot, lose all of your Sanity. This loss of Sanity cannot be prevented."
+ },
+ "story|Luke Robinson": {
+  "name": "Shadow of Doubt",
+  "text": "When a Mystery is solved, discard this card and gain the Dreamer Reward. \nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Insomnia Consequence.",
+  "rewardName": "Dreamer",
+  "reward": "When you gain this card, gain 1 Walking the Ley Lines Unique Asset.\nWhen you close a Gate during an Other World Encounter, gain 1 clue and 1 focus.",
+  "consName": "Insomnia",
+  "cons": "Your maximum Sanity is reduced by 2. \nYou can recover Health or Sanity as a part of a Rest action, but not both."
+ },
+ "story|Mandy Thompson": {
+  "name": "Connect the Dots",
+  "text": "When a Mystery is solved, discard this card and gain The Answer Is Clear Reward \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Inevitability Consequence.",
+  "rewardName": "The Answer Is Clear",
+  "reward": "When you gain this card, spawn 3 Clue.\nTreat the number of investigators as 1 lower when determining its value on Mystery, Adventure, and Mythos cards.",
+  "consName": "Inevitability",
+  "cons": "When you gain this card, advance doom by 1. \nRoll 1 fewer die when resolving a test during a Research Encounter or an effect of a Mystery or Rumor Mythos card."
+ },
+ "story|Marie Lambeau": {
+  "name": "Grand-mere's Warning",
+  "text": "When you have a Glamour Spell, an Incantation Spell, and a Ritual Spell, discard this card and gain the Smokey Velvet Reward. \nWhen doom advances to 6 or lower, discard this card and gain the Evil of Old Consequence.",
+  "rewardName": "Smokey Velvet",
+  "reward": "When you gain this card, retreat doom by 1.\nOnce per round, after you perform an action, you may allow another investigator on any space to perform that action.",
+  "consName": "Evil of Old",
+  "cons": "When you gain this card, draw 3 yellow Mythos cards from the game box and resolve the text effect of each. Then discard those cards."
+ },
+ "story|Mark Harrigan": {
+  "name": "Shadowed Heart",
+  "text": "When you defeat a non-Epic Monster during a Combat Encounter, place that Monster on this card. Then, if the total toughness of Monsters on this card is 10 or greater, discard this card and gain the A Reason to Live Reward. \nWhen another investigator is defeated or devoured, discard this card and gain the Total Abandon Consequence.",
+  "rewardName": "A Reason to Live",
+  "reward": "Your maximum Sanity is increased by 2.\nWhen you gain this card, recover 2 Sanity.\nWhen a Monster loses Health from your Action ability, it loses 2 additional Health.",
+  "consName": "Total Abandon",
+  "cons": "Increase the damage and horror of Monsters you encounter by 1. \nAfter resolving a Combat Encounter, you and that Monster each lose 1 Health."
+ },
+ "story|Michael McGlen": {
+  "name": "Oath of Vengeance",
+  "text": "When you defeat a non-Epic Monster during a Combat Encounter, place that Monster on this card. Then, if the total toughness of Monster on this card is 10 or greater, discard this card and gain the For Louie Reward. \nAt the end of the Action Phase, if you have 2 or more Deal and/or Pursuit Conditions, discard this card and gain the On the Run Consequence.",
+  "rewardName": "For Louie",
+  "reward": "When you gain this card, recover 2 Sanity and improve Strength and Will.\nYour maximum Sanity is increased by 2.",
+  "consName": "On the Run",
+  "cons": "When you gain this card, impair your Influence twice. \nYou must perform the Travel action each round if able."
+ },
+ "story|Minh Thi Phan": {
+  "name": "Alone and Afraid",
+  "text": "When a Mystery is solved, discard this card and gain the Loyalty Reward. \nAt the end of the Action Phase, if there is not another investigator on your space and you have no Ally Asset, place 1 Eldritch token on this card. Then if there are 3 Eldritch tokens on this card, discard this card and gain the Falling Apart Consequence.",
+  "rewardName": "Loyalty",
+  "reward": "When you gain this card, gain 1 Character Unique Asset.\nYou cannot discard your Ally Assets unless you choose to.",
+  "consName": "Falling Apart",
+  "cons": "When you gain this card, impair Influence and Will. \nYour maximum Health and Sanity are reduced by 1."
+ },
+ "story|Monterey Jack": {
+  "name": "Searching Ages Past",
+  "text": "After resolving an Expedition Encounter, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card discard this card and gain the Nothing Stays Hidden Reward. \nAt the end of the Encounter Phase, if there are Clues on the game board equal to or greater than the number of investigators + 6, discard this card and gain the Dug Too Deep Consequence.",
+  "rewardName": "Nothing Stays Hidden",
+  "reward": "When you gain this card, gain 1 Artifact.\nAfter resolving an Expedition Encounter or a Mystic Ruins Encounter, gain 1 clue and Spawn 1 Clue.",
+  "consName": "Dug Too Deep",
+  "cons": "When you gain this card, impair Observation and 1 other skill of your choice. \nYour maximum Health and Sanity are reduced by 1."
+ },
+ "story|Norman Withers": {
+  "name": "Written in the Stars",
+  "text": "When a Mystery is solved, discard this card and gain the As Foretold Reward. \nWhen the Omen advances to a blue space of the Omen track, place 1 Eldritch token on this card. Then, if there are 5 Eldritch tokens on this card, discard this card and gain the Discredited Consequence.",
+  "rewardName": "As Foretold",
+  "reward": "When you gain this card, move the Omen to any space of the track without advancing Doom.\nOnce per round, you may spend 1 fewer clue to pay for an effect.",
+  "consName": "Discredited",
+  "cons": "When you gain this card, spawn 1 Gate. \nYour maximum Sanity is reduced by 2."
+ },
+ "story|Patrice Hathaway": {
+  "name": "Cadenza",
+  "text": "After you perform your action ability, if you have 3 or more Improvement tokens, discard this card and gain the Inspiring Virtuoso Reward. \nAt the end of the Encounter Phase, if there are clues on the game board equal to or greater than the number of investigators + 6, discard this card and gain the Chant du Cygne Consequence.",
+  "rewardName": "Inspiring Virtuoso",
+  "reward": "Once per round, when a Gate spawns, gain 1 clue.\nYou may allow another investigator on any space to spend your Clues.",
+  "consName": "Chant du Cygne",
+  "cons": "When you gain this card, spawn 1 Gate. \nYou roll a maximum of 3 dice when resolving tests."
+ },
+ "story|Preston Fairmont": {
+  "name": "Wealth Without Work",
+  "text": "After you or another investigator performs an Acquire Assets Action, if that investigator has 8 or more Assets, discard this card and gain the Philanthropy Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Festering Greed Consequence instead.",
+  "rewardName": "Philanthropy",
+  "reward": "When you gain this card, improve Influence and Will.\nOnce per round, when you or another investigator gains a resource, that investigator may gain 1 additional Resource.",
+  "consName": "Festering Greed",
+  "cons": "You cannot give any of your possession to another investigator as part of a Trade. \nWhen another investigator performs an Acquire Assets Action, lose 1 Sanity."
+ },
+ "story|Rex Murphy": {
+  "name": "Dispelling the Curse",
+  "text": "When you gain a Cursed Condition, you may spend 5 clue to discard this card and gain the Cursed Lifted Reward. \nIf you would flip a Cursed Condition, discard this card and gain the Downward Spiral Consequence instead.",
+  "rewardName": "Cursed Lifted",
+  "reward": "You lose your passive ability.\nWhen you gain this card, discard a Cursed Condition.\nReckoning: Gain 1 clue and improve 1 skill of your choice.",
+  "consName": "Downward Spiral",
+  "cons": "Reckoning: Flip your Cursed Condition."
+ },
+ "story|Rita Young": {
+  "name": "Through Prejudice",
+  "text": "When you defeat a non-Epic Monster during a Combat Encounter, place that Monster on this card. Then if the total toughness of Monsters on this card is 10 or greater, discard this card and gain The Comeback Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Leave Me Alone! Consequence.",
+  "rewardName": "The Comeback",
+  "reward": "When you gain this card, improve Observation and Will.\nOnce per round, when you gain a Talent Condition, improve 1 skill of your choice.",
+  "consName": "Leave Me Alone!",
+  "cons": "Increase the damage and horror of Monsters you encounter by 1."
+ },
+ "story|Roland Banks": {
+  "name": "The Truth is Out There",
+  "text": "Whenever you gain a clue during a Research Encounter, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card, discard this card and gain the By The Book Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Early Retirement Consequence.",
+  "rewardName": "By The Book",
+  "reward": "When you gain this card, set aside 2 random Service Assets from the deck.\nYou may use your passive ability up to twice per round.",
+  "consName": "Early Retirement",
+  "cons": "When this card enters play, advance doom by 1. \nSubtract 1 from the result of each die you roll as part of a non-Deal Condition effect."
+ },
+ "story|Sefina Rousseau": {
+  "name": "Calling",
+  "text": "When you spend an Improvement token, you may place that token on this card. When there are 3 Improvement tokens on this card, discard this card and gain The Painted World Reward.\nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Lost Reality Consequence.",
+  "rewardName": "The Painted World",
+  "reward": "When you gain this card, improve lore and will.\nAction: Reveal the top Gate of the Gate stack. Discard that Gate or perform an additional action.",
+  "consName": "Lost Reality",
+  "cons": "Roll 1 fewer die when resolving an Observation test.\nAfter resolving an Other World Encounter, move to a random space."
+ },
+ "story|Silas Marsh": {
+  "name": "The Call",
+  "text": "When you spend a resource, place that Resource on this card. Then, if there are 5 or more Resources on this card, discard this card and gain the Smooth Sailing Reward. \nWhen you have only 1 Sanity, discard this card and gain the Dark Depths Consequence.",
+  "rewardName": "Smooth Sailing",
+  "reward": "Once per round, you may spend 1 fewer resource to pay for an effect.\nWhen you spend a resource as part of a Rest action, recover 1 Sanity or gain 1 focus.",
+  "consName": "Dark Depths",
+  "cons": "If you would be defeated, you are devoured instead. \nReckoning: Lose 1 Sanity."
+ },
+ "story|Sister Mary": {
+  "name": "He is My Shepherd",
+  "text": "When a Mystery is solved, discard this card and gain the Fear No Evil Reward.\nIf you would gain a Bane Condition, discard this card and gain the Faith Shaken Consequence instead.",
+  "rewardName": "Fear No Evil",
+  "reward": "When you gain this card, improve Influence and Will\nYou cannot discard a Boon Condition nor can you gain a Bane Condition unless you choose to.",
+  "consName": "Faith Shaken",
+  "cons": "When you gain this card, impair Will twice.\nIf you would lose Sanity, lose that amount plus 1 instead."
+ },
+ "story|Tommy Muldoon": {
+  "name": "We Need a Hero!",
+  "text": "When you defeat a non-Epic Monster during a Combat Encounter, place that Monster on this card. Then, if the total toughness of Monsters on this card is 10 or greater, discard this card and gain the Valiant Protector Reward. \nWhen another investigator is Defeated or Devoured, discard this card and gain the Not Good Enough Consequence.",
+  "rewardName": "Valiant Protector",
+  "reward": "When you gain this card, improve Strength and Will.\nOnce per round, you may reroll any number of dice when resolving a test during a Combat Encounter.",
+  "consName": "Not Good Enough",
+  "cons": "When you gain this card, discard 2 Improvement tokens. \nYour maximum Health and Sanity are reduced by 1."
+ },
+ "story|Tony Morgan": {
+  "name": "Thrill of the Hunt",
+  "text": "When you defeat a non-Epic Monster during a Combat Encounter, place that Monster on this card. Then, if there are 5 or more Monsters on this card, discard this card and gain the Trophy Hunter Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Blacklisted Consequence.",
+  "rewardName": "Trophy Hunter",
+  "reward": "Action: You may spend any number of focus to gain an equal number of clues.\nWhen you defeat a Monster during a Combat Encounter, gain 1 resource.",
+  "consName": "Blacklisted",
+  "cons": "When you gain this card, gain an Agreement Condition. \nYou cannot spend focus or resources as part of an Acquire Assets Action."
+ },
+ "story|Trish Scarborough": {
+  "name": "Cracking the Code",
+  "text": "When a Mystery is solved, discard this card and gain the Breaking the Limits Reward. \nWhen doom advances to 6 or lower, discard this card and gain the Shadows Consequence.",
+  "rewardName": "Breaking the Limits",
+  "reward": "Gain +X to all skills where X is the number of focus you have. \nOnce per round, when you spend 1 focus, you may gain 1 Focus.",
+  "consName": "Shadows",
+  "cons": "Roll 1 fewer die when resolving a Influence or Observation test.\nYou cannot reroll each die more than once."
+ },
+ "story|Ursula Downs": {
+  "name": "Next Big Discovery",
+  "text": "Action: If you are on a named city space, you may discard 1 Artifact and this card to gain the Renowned Reward. \nWhen doom advances to 6 or lower, discard this card and gain the Pandora's Box Consequence.",
+  "rewardName": "Renowned",
+  "reward": "When you gain this card, gain the Jake Williams Unique Asset.\nOnce per round, during the Action Phase, you may gain 1 focus or 1 resource.",
+  "consName": "Pandora's Box",
+  "cons": "When you gain this card, advance doom by 1. \nReckoning: Spawn 1 Monster on the space that contains a Gate with the fewest Monsters."
+ },
+ "story|Vincent Lee": {
+  "name": "The Doctor is In",
+  "text": "When a Mystery is solved, discard this card and gain the Do No Harm Reward. \nWhen another investigator is defeated with zero Health, discard this card and gain the Mortal Wounds Consequence.",
+  "rewardName": "Do No Harm",
+  "reward": "When you gain this card, gain a Composed Condition and a Practiced Condition.\nWhen you gain a resource, gain 1 additional Resource.",
+  "consName": "Mortal Wounds",
+  "cons": "When you gain this card, discard 1 Talent Condition. \nYour maximum Health is reduced by 2."
+ },
+ "story|Wendy Adams": {
+  "name": "Memento",
+  "text": "After resolving a Research Encounter, you may spend 3 clue to place 1 random Clue faceup on this card. After resolving a location encounter on that space, discard this card and gain the Reunited Reward. \nWhen you gain a Bane, Illness, Injury, or Madness Condition, discard this card and gain the Downtrodden Consequence.",
+  "rewardName": "Reunited",
+  "reward": "Mythos card text effects cannot cause you to lose Health or Sanity.",
+  "consName": "Downtrodden",
+  "cons": "When you fail a test, lose 1 Sanity.\nYou cannot be the Lead Investigator unless there is no other option."
+ },
+ "story|William Yorick": {
+  "name": "To Be Or Not To Be",
+  "text": "When a Mystery is solved, discard this card and gain the Commitment Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Alas, Poor Yorick Consequence.",
+  "rewardName": "Commitment",
+  "reward": "When you gain this card, improve Observation and 1 other skill of your choice.\nWhen you defeat a Monster during a Combat Encounter, gain 1 resource.",
+  "consName": "Alas, Poor Yorick",
+  "cons": "Your maximum Health is reduced by 2. \nRoll 1 fewer die when resolving a Will test."
+ },
+ "story|Wilson Richards": {
+  "name": "Heckuva Job",
+  "text": "When a Rumor is solved during the Encounter Phase, discard this card and gain the Jack of All Trades Reward. \nWhen a Rumor is solved during the Mythos Phase, discard this card and gain the Too Little, Too Late Consequence.",
+  "rewardName": "Jack of All Trades",
+  "reward": "When you perform a Focus action, gain 1 resource.\nOnce per round, when you spend a focus, gain 1 Focus.",
+  "consName": "Too Little, Too Late",
+  "cons": "You maximum Health is reduced by 2. \nYou cannot reroll each die more than once."
+ },
+ "story|Zoey Samaras": {
+  "name": "In His Name",
+  "text": "When you flip a Task Unique Asset, place 1 Eldritch token on this card. Then if there are 3 or more Eldritch Tokens on this card, discard this card and gain the Crusade Reward. \nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Gone Astray Consequence.",
+  "rewardName": "Crusade",
+  "reward": "When you gain this card, gain 2 Task Unique Assets. Then discard 1 Task Asset.\nWhen you defeat a Monster during a Combat Encounter, you may place 1 token of any type on a Task Unique Asset.",
+  "consName": "Gone Astray",
+  "cons": "When you gain this card, gain 1 Bane Condition. \nIf an effect of a Task Unique Asset allows you to \"flip this card,\" you must flip this card."
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "story|\"Ashcan\" Pete": {
+  "name": "Powerful Nightmares",
+  "text": "When you gain this card, place 3 random Clues faceup on this card. After resolving an encounter on one of these spaces, discard that Clue. Then, if there are no Clues on this card, discard this card and gain the Sweet Dreams Reward. \nWhen you do not have the Duke Unique Asset, discard this card and gain the Barely Holding On Consequence.",
+  "rewardName": "Sweet Dreams",
+  "reward": "Once per round, you may reroll all of your dice when resolving a test.\nYou cannot discard the Duke Unique Asset unless you choose to.",
+  "consName": "Barely Holding On",
+  "cons": "After resolving setup during a campaign, discard the Duke Unique Asset. \nIf you would lose Sanity, lose that amount plus 1 instead."
+ },
+ "story|\"Skids\" O'Toole": {
+  "name": "Leave it to Chance",
+  "text": "Reckoning: Roll 2 dice.\nOn a sum of 7 or 11, discard this card and gain the Lucky Seven Reward. \nOn a sum of 2, 3, or 12, discard this card and gain the Snake Eyes Consequence.",
+  "rewardName": "Lucky Seven",
+  "reward": "Whenever you roll a 2 during a test, you may reroll that die.",
+  "consName": "Snake Eyes",
+  "cons": "You cannot reroll each die more than once."
+ },
+ "story|Agatha Crane": {
+  "name": "The Scientific Method",
+  "text": "After you gain a clue from your passive ability, you may spend 5 Clues and discard this card to gain the Rational Explanation Reward. \nWhen you have only 1 Sanity, discard this card and gain the Superstition Consequence.",
+  "rewardName": "Rational Explanation",
+  "reward": "When you gain this card, improve Lore and Observation.\nYou may spend 1 clue when resolving a test to reroll any number of dice.",
+  "consName": "Superstition",
+  "cons": "If you would lose Sanity, lose that amount plus 1 instead. \nWhenever you lose Sanity, discard that many clues."
+ },
+ "story|Agnes Baker": {
+  "name": "In a Past Life",
+  "text": "When you defeat a non-Epic Monster during a Combat Encounter, place that Monster on this card. Then, if the total toughness of Monsters on this card is 10 or greater, discard this card and gain the Blood Awakened Reward. \nWhen you have only 1 Health, discard this card and gain the History Repeats Consequence.",
+  "rewardName": "Blood Awakened",
+  "reward": "Each 6 you roll when resolving a Spell effect counts as 2 successes.\nOnce per round, you may reroll any number of dice when resolving a Lore test as part of a Spell effect.",
+  "consName": "History Repeats",
+  "cons": "Increase the damage and horror of Monsters you encounter by 1. \nAfter resolving a Spell effect, discard that Spell unless you used your passive ability."
+ },
+ "story|Akachi Onyele": {
+  "name": "Guardian of the Veil",
+  "text": "When you close a Gate during an Other World Encounter, place that Gate on this card. Then, if there are 3 Gates on this card, discard this card and gain The Earth Speaks Reward. \nWhen doom advances to 6 or lower, discard this card and gain The Earth's Anger Consequence",
+  "rewardName": "Earth Speaks",
+  "reward": "When you gain this card, improve Lore and Will.\nWhen you close a Gate during an Other World Encounter, spawn 2 clue.",
+  "consName": "Earth's Anger",
+  "cons": "When you gain this card, spawn 1 Gate. \nAfter resolving an Other World Encounter, if you did not discard that Gate, discard the nearest clue on the game board."
+ },
+ "story|Amanda Sharpe": {
+  "name": "Dreaming of R'lyeh",
+  "text": "Whenever you gain a Clue during a Research Encounter, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card, discard this card and gain the Honor Student Reward. \nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Deep Destiny Consequence.",
+  "rewardName": "Honor Student",
+  "reward": "When you gain this card, improve Lore and Observation.\nYou may spend 1 Improvement token to reroll any number of dice when resolving a test.",
+  "consName": "Deep Destiny",
+  "cons": "Whenever you fail a test, discard 1 Talent Condition. \nWhenever you move along a Ship path, lose 1 Sanity."
+ },
+ "story|Bob Jenkins": {
+  "name": "Doing Business",
+  "text": "Once per round, when you gain an Asset with printed value equal to or greater than the number of Eldritch tokens on this card, place 1 Eldritch token on this card. Then, if there are 5 Eldritch tokens on this card, discard this card and gain the Jackpot! Reward \nAt the end of the Action Phase, if you have 2 or more Deal Conditions, discard this card and gain the Greed Consequence.",
+  "rewardName": "Jackpot!",
+  "reward": "When you gain this card, gain a Silver Tongued Condition.\nYou may spend 2 successes to gain 1 Clue as part of an Acquire Assets action.",
+  "consName": "Greed",
+  "cons": "You must accept a Bank Loan as part of an Acquire Assets action if able. \nSubtract 1 from the result of each die you roll as part of a Deal Condition effect."
+ },
+ "story|Calvin Wright": {
+  "name": "A Friend Indeed",
+  "text": "After performing your action ability, if you gave another investigator a total of 6 or more Health and/or Sanity, discard this card and gain the Calvin's Will Reward.\nWhen another investigator is defeated or devoured, discard this card and gain the Calvin's Demons Consequence.",
+  "rewardName": "Calvin's Will",
+  "reward": "When you gain this card, recover 1 Health and 1 Sanity and improve will twice.\nYour maximum Health and Sanity are increased by 1.",
+  "consName": "Calvin's Demons",
+  "cons": "You cannot recover Health or Sanity as part of a Rest action.\nWhen you are defeated or devoured, advance doom by an additional 2."
+ },
+ "story|Carolyn Fern": {
+  "name": "Final Analysis",
+  "text": "Once per round, when another investigator on your space performs a Rest action, spawn 1 Clue. Then, if there is a total number of Clues in investigators' possession and/or on the game board equal to or greater than twice the number of investigators, discard this card and gain the Missing Link Reward.\nWhen another investigator is defeated with zero Sanity, discard this card and gain the Growing Unrest Consequence.",
+  "rewardName": "Missing Link",
+  "reward": "When you gain this card, improve Lore and Will.\nOnce per round, when another investigator on your space performs a Rest action, gain 1 Clue.",
+  "consName": "Growing Unrest",
+  "cons": "Your maximum Sanity is reduced by 2. \nYou can recover Health or Sanity as part of a Rest action, but not both."
+ },
+ "story|Carson Sinclair": {
+  "name": "Seeking Answers",
+  "text": "Whenever you gain a Clue during a Research Encounter, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card, discard this card and gain the Loyal Friend Reward. \nWhen another investigator is defeated or devoured, discard this card and gain the Failed Again Consequence.",
+  "rewardName": "Loyal Friend",
+  "reward": "When you gain this card, improve 2 skills of your choice.\nOther investigators on your space roll 1 additional die when resolving a test.",
+  "consName": "Failed Again",
+  "cons": "Your maximum Health and Sanity are reduced by 1. \nYou roll a maximum of 3 dice when resolving tests."
+ },
+ "story|Charlie Kane": {
+  "name": "Citizen Kane",
+  "text": "When a Mystery is solved, discard this card and gain the Kane for Office Reward. \nWhen doom advances to 6 or lower, discard this card and gain the Dark Times consequence.",
+  "rewardName": "Kane for Office",
+  "reward": "When you gain this card, improve Influence and Will.\nOnce per round, when doom advances, you may spend 2 clue to retreat Doom by 1.",
+  "consName": "Dark Times",
+  "cons": "When you perform an Acquire Assets Action, increase the value of each card in the reserve by 1."
+ },
+ "story|Daisy Walker": {
+  "name": "Unknown Secrets",
+  "text": "After performing a Rest action, you may spend 5 clue and discard this card to gain The Missing Book Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Anterograde Amnesia Consequence.",
+  "rewardName": "The Missing Book",
+  "reward": "When you gain this card, gain 2 Tome Artifacts. Then discard 1 of them.\nIf you would spend Sanity as part of a Tome possession effect, you may spend 1 fewer Sanity as part of that effect.",
+  "consName": "Anterograde Amnesia",
+  "cons": "When you do not have an Amnesia Condition, discard 1 clue or 1 Spell and gain an Amnesia Condition."
+ },
+ "story|Daniela Reyes": {
+  "name": "The Shape of Things",
+  "text": "When you spend a resource, place 1 Resource on this card. Then, if there are 8 Resources on this card, discard this card and gain the Resourceful Reward. \nAt the end of the Encounter Phase, if there are 10 or more Monsters on the game board, discard this card and gain the Superstitious Consequence.",
+  "rewardName": "Resourceful",
+  "reward": "Once per round, when you spend a resource, gain 1 Resource.\nOnce per round, you may spend 1 resource to add 1 to the result of 1 die when resolving a test.",
+  "consName": "Superstitious",
+  "cons": "Increase the horror of Monsters you encounter by 1. \nWhen you lose 1 or more Sanity during a Combat Encounter, gain 1 Madness Condition."
+ },
+ "story|Darrell Simmons": {
+  "name": "A Thousand Words",
+  "text": "Whenever you gain a clue during a Research Encounter, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card, discard this card and gain the Photographic Proof Reward. \nWhen Doom advances to 6 or lower, discard this card and gain The Film is Ruined Consequence.",
+  "rewardName": "Photographic Proof",
+  "reward": "When you gain this card, gain 3 clue.\nAs part of an Acquire Assets Action, you may spend 1 Clue to add 2 successes to your test result.",
+  "consName": "The Film is Ruined",
+  "cons": "When you gain this card, discard 1 Camera Asset. \nYou cannot accept a Bank Loan as part of an Acquire Assets action."
+ },
+ "story|Dexter Drake": {
+  "name": "The Great Drake",
+  "text": "When you pass a Lore test part of a Spell effect, place 1 Eldritch token on this card. Then if there are 6 Eldritch Tokens on this card, discard this card and gain the Sorcerer Supreme Reward.\nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Delve Too Deep Consequence.",
+  "rewardName": "Sorcerer Supreme",
+  "reward": "When you gain this card, gain 2 Ritual Spells.\nOnce per round, when you perform the action of a Ritual Spell, you may perform 1 additional action on another Ritual Spell you have.",
+  "consName": "Delve Too Deep",
+  "cons": "After flipping a Spell and resolving the effects on its back, lose 2 Sanity unless you discard that Spell."
+ },
+ "story|Diana Stanley": {
+  "name": "Bound by the Past",
+  "text": "When you discard a Monster as part of your action ability, you may place it on this card. Then, if the total toughness of Monster on this card is 8 or greater, discard this card and gain the Redeemed Reward. \nAt the end of the Encounter Phase, if there are 3 or more Cultist Monsters on the game board, discard this card and gain the One of Us Consequence.",
+  "rewardName": "Redeemed",
+  "reward": "When you gain this card, retreat doom by 1.\nOnce per round, during the Action Phase, gain 1 focus.",
+  "consName": "One of Us",
+  "cons": "When you gain this card, advance doom by 1. \nRoll 1 fewer die when resolving a test during a Combat Encounter or an Other World Encounter."
+ },
+ "story|Father Mateo": {
+  "name": "In Nomine Patris",
+  "text": "When you give a Boon Condition to another investigator, place 1 Eldritch token on this card. Then if there are 3 or more Eldritch tokens on this card, discard this card and gain the Charitable Father reward. \nAt the end of the Encounter Phase, if there are clues on the game board equal to or greater than the number of investigators + 6, discard this card and gain the Undeniable Consequence.",
+  "rewardName": "Charitable Father",
+  "reward": "When you gain a Boon Condition, gain 1 focus.\nWhen you give a Boon Condition to another investigator, you and that investigator each gain 1 focus.",
+  "consName": "Undeniable",
+  "cons": "Treat the number of investigators as 1 higher when determining its value on Mystery, Adventure, and Mythos cards."
+ },
+ "story|Finn Edwards": {
+  "name": "Don't Get Caught",
+  "text": "When you flip a Courier Run Unique Asset, place 1 random clue face up on this card. After resolving a location encounter on that space, discard this card and gain the Notorious Smuggler Reward. \nWhen you gain a Detained or a Wanted Condition, discard this card and gain the Known Criminal Consequence.",
+  "rewardName": "Notorious Smuggler",
+  "reward": "After resolving your action ability, you and/or the other investigator may perform an additional Trade or Travel action.",
+  "consName": "Known Criminal",
+  "cons": "You cannot perform the Acquire Assets action or the Prepare for Travel action."
+ },
+ "story|George Barnaby": {
+  "name": "My Sweet Maria",
+  "text": "When a Cultist Monster is defeated or discarded, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card, discard this card and gain the Justice Reward. \nWhen you have only 1 Health, discard this card and gain the Lost and Alone Consequence.",
+  "rewardName": "Justice",
+  "reward": "When you gain this card, recover 2 Health and advance the active Mystery by 1.\nYour maximum Health is increased by 2.",
+  "consName": "Lost and Alone",
+  "cons": "When you gain this card, discard all of your Ally Assets. \nYou cannot gain Ally Assets. \nYour maximum Sanity is reduced by 2."
+ },
+ "story|Gloria Goldberg": {
+  "name": "Based on a True Story",
+  "text": "When a Mystery is solved, discard this card and gain the Inspiration Reward \nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Captivated Consequence.",
+  "rewardName": "Inspiration",
+  "reward": "After you perform an action of a Tome possession, you may recover 1 Sanity, gain 1 focus, or spend 1 Sanity or 1 Focus to gain 1 clue.",
+  "consName": "Captivated",
+  "cons": "You must perform the action of a Tome possession each round if able."
+ },
+ "story|Hank Samson": {
+  "name": "Where's Pa?",
+  "text": "Whenever you gain a clue during a Research Encounter, place 1 Eldritch token on this card. Then, if there are 3 Eldritch tokens on this card, discard this card and gain the I Found Pa! Reward. \nWhen you have 3 or less Health, discard this card and gain the Congenital Analgesia Consequence.",
+  "rewardName": "I Found Pa!",
+  "reward": "When you gain this card, improve Lore and Influence.\nReduce the damage of Monsters you encounter to 1.",
+  "consName": "Congenital Analgesia",
+  "cons": "When you lose Health, gain that many Injury Conditions. \nSubtract 1 from the result of each die you roll as part of an Injury Condition effect."
+ },
+ "story|Harvey Walters": {
+  "name": "Higher Education",
+  "text": "When you improve a skill or allow another investigator to improve a skill using your action ability, place 1 Eldritch token on this card. Then if there are 5 Eldritch tokens on this card, discard this card and gain the Eureka! Reward. \nAt the end of the Encounter Phase, if there are 5 or more Gates on the game board, discard this card and gain the Worse than I Feared Consequence.",
+  "rewardName": "Eureka!",
+  "reward": "When you gain this card, improve 2 skills of your choice.\nOnce per round, when you spend a clue, gain 1 Clue.",
+  "consName": "Worse than I Feared",
+  "cons": "When you gain this card, impair 2 skills of your choice. \nIf you would lose Sanity, lose that amount plus 1 instead."
+ },
+ "story|Jacqueline Fine": {
+  "name": "Arbiter of Fate",
+  "text": "After you gain a Clue from your passive ability, you may spend 5 Clues and discard this card to gain the Oracle Reward. \nWhen doom advances to 6 or lower, shuffle the Mythos deck, discard this card, and gain the Dark Future Consequence.",
+  "rewardName": "Oracle",
+  "reward": "Once per round, when doom advances, gain 1 Clue.\nYou may spend 3 Clue to negate the text effect of an Event Mythos card.",
+  "consName": "Dark Future",
+  "cons": "Your maximum Sanity is reduced by 2. \nAfter you gain a Clue using your passive ability, lose 1 Sanity."
+ },
+ "story|Jenny Barnes": {
+  "name": "Search for Isabelle",
+  "text": "When you gain this card, place 3 random Clues faceup on this card. After resolving an encounter on one of these spaces, discard that Clue. Then, if there are no clues on this card, discard this card and gain the Isabelle Reward. \nWhen doom advances to 6 or lower, discard this card and gain the Too Late Consequence.",
+  "rewardName": "Isabelle",
+  "reward": "When you gain this card, improve Observation and Will.\nWhen another investigator accepts a Bank Loan as part of an Acquire Assets Action, that investigator adds 1 additional success to the test result.",
+  "consName": "Too Late",
+  "cons": "When you gain this card, impair Influence and Will. \nYour maximum Health and Sanity are reduced by 1."
+ },
+ "story|Jim Culver": {
+  "name": "Dead Rising",
+  "text": "When a non-Epic Monster is defeated or discarded, place that Monster on this card. Then, if there are 6 or more Monsters on this card, discard this card and gain the Sweet Harmony Reward. \nWhen you have only 1 Health or 1 Sanity, discard this card and gain the Out of Tune Consequence.",
+  "rewardName": "Sweet Harmony",
+  "reward": "When a Monster is defeated or discarded, you or another investigator may gain 1 focus or recover 1 Sanity.\nYou may reroll 1 die when resolving a test.",
+  "consName": "Out of Tune",
+  "cons": "Your maximum Health and Sanity are reduced by 1. \nRoll 1 fewer die when resolving a Will test during a Combat Encounter."
+ },
+ "story|Joe Diamond": {
+  "name": "Finish the Job",
+  "text": "When a Mystery is solved, discard this card and gain the Hardboiled Reward. \nAt the end of the Encounter Phase, if there are clues on the game board qual to or greater than the number of investigators+ 6, discard this card and gain the Cold Case Consequence.",
+  "rewardName": "Hardboiled",
+  "reward": "When you gain this card, improve 2 skills of your choice.\nIf you spend a clue to reroll a die, you may reroll up to 2 dice instead.",
+  "consName": "Cold Case",
+  "cons": "When you gain this card, impair your 2 highest skills. \nYour maximum Health is reduced by 2."
+ },
+ "story|Kate Winthrop": {
+  "name": "Resonance",
+  "text": "When a Gate is closed or discarded, place that Gate on this card. Then, if there are 5 or more Gates on this card, discard this card and gain the I Understand! Reward \nWhen another Investigator is Defeated or Devoured, discard this card and gain the Not Again Consequence.",
+  "rewardName": "I Understand!",
+  "reward": "When you gain this card, gain 3 clue.\nIf a Gate would spawn that corresponds to the current Omen, you may spend 2 clue to discard that Gate instead.",
+  "consName": "Not Again",
+  "cons": "When you gain this card, discard a total of 3 clue and/or Improvement tokens. \nYour maximum Sanity is reduced by 2."
+ },
+ "story|Leo Anderson": {
+  "name": "The Expedition",
+  "text": "When you have 5 or more Ally Assets, discard this card and gain the Full Party Reward. \nWhen another investigator is defeated or devoured, discard this card and gain the All Your Fault Consequence.",
+  "rewardName": "Full Party",
+  "reward": "When you gain this card, gain 1 Character Unique Asset.\nYou cannot discard your Ally Assets unless you choose to.",
+  "consName": "All Your Fault",
+  "cons": "Roll 1 fewer die when resolving a Influence or Will test. \nYour maximum Health and Sanity are reduced by 1."
+ }
+}
