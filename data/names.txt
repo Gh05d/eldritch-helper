@@ -1,0 +1,392 @@
+asset	.18 Derringer
+asset	.25 Automatic
+asset	.32 Colt Pocket
+asset	.38 Revolver
+asset	.45 Automatic
+asset	.45 Colt Revolver
+unique	Ace of Swords
+asset	Agency Quarantine
+unique	Agency Secrets
+asset	Agency Stakeout
+unique	Agent Callahan
+asset	Agent of Secrets
+condition	Agreement
+unique	Albert Wilmarth
+asset	Alchemical Concoction
+artifact	Alien Device
+spell	Alter Fate
+unique	Amery Wendy-Smith
+condition	Amnesia
+asset	Ancient Manuscript
+unique	Ancient Scroll
+unique	Ancient Sword
+asset	Ancient Tome
+asset	Ankh
+unique	Anna Tilton
+unique	Antarctic Guide
+asset	Appeal to the Council
+asset	Arcane Assistant
+asset	Arcane Blade
+spell	Arcane Insight
+asset	Arcane Manuscripts
+asset	Arcane Scholar
+asset	Arcane Sutra
+asset	Arcane Tome
+asset	Arcanist
+unique	Asenath Waite
+asset	Assassination
+spell	Astral Travel
+asset	Astronomy Guidebook
+asset	Astute Researcher
+condition	Attuned
+asset	Axe
+spell	Azure Flame
+condition	Back Injury
+asset	Bandages
+spell	Banishment
+asset	Bank Loan
+unique	Basil Elton
+spell	Beast Within
+spell	Binding
+artifact	Black Book
+artifact	Black Fan
+condition	Blessed
+asset	Blessed Blade
+spell	Blessing of Isis
+condition	Blight
+asset	Blunderbuss
+asset	Bodyguard
+artifact	Bone Pipes
+asset	Book of Spells
+artifact	Book of the Dead
+asset	Bull Whip
+unique	Bury Them Deep
+spell	Call the Storm
+asset	Camera
+unique	Canopic Jar
+asset	Carbine Rifle
+asset	Cat Burglar
+asset	Chainsaw
+asset	Charter Flight
+asset	Chief Inspector
+spell	Clairvoyance
+condition	Composed
+spell	Conjuration
+asset	Consecration
+asset	Conspiracy Theorist
+unique	Constance Hawberk
+unique	Corinna Jones
+condition	Corruption
+asset	Courier Needed!
+unique	Courier Run
+artifact	Crux of Cykranosh
+unique	Cryptic Text
+artifact	Crystal of the Elder Things
+artifact	Crystallizer of Dreams
+artifact	Cultes des Goules
+asset	Cultist's Journal
+asset	Curiosity Shoppe
+condition	Cursed
+artifact	Cursed Sphere
+unique	Cursed Tablet
+unique	Danforth
+condition	Dark Pact
+artifact	De Vermis Mysteriis
+unique	Death XIII
+condition	Debt
+asset	Delivery Service
+condition	Despair
+condition	Detained
+artifact	Dhol Chants
+unique	Dimensional Study
+condition	Diseased
+asset	Divination
+unique	Dog Sled
+asset	Double-barreled Shotgun
+unique	Dr. Ali Kafour
+unique	Dr. Hiram Upham
+artifact	Dragon Idol
+spell	Dread Curse
+asset	Dream Box
+asset	Dream Diary
+unique	Duke
+asset	Dynamite
+artifact	Elder Key
+asset	Elder Sign
+artifact	Elixir of Life
+artifact	Eltdown Shards
+condition	Elusive
+spell	Enchant Weapon
+asset	Enchanted Blade
+asset	Enchanted Bow
+asset	Enchanted Cane
+asset	Enchanted Dagger
+asset	Enchanted Jewelry
+spell	Enchanting Grace
+unique	Enlist the Masses
+unique	Enoch Bowen
+unique	Erich Weiss
+unique	Esteban Herrero
+asset	Esteemed Author
+unique	Etienne Laurent
+asset	Expedition Guide
+asset	Expedition Map
+asset	Expert's Blade
+unique	Exploring the Ruins
+unique	Eye of Darkness
+unique	Eye of Light
+unique	Father Merluzzo
+spell	Feed the Mind
+artifact	Fetch Stick
+spell	Find Gate
+asset	Fine Clothes
+asset	Fine Jewelry
+asset	Fishing Net
+unique	Five of Pentacles
+asset	Flamethrower
+spell	Flesh Ward
+artifact	Flute of the Outer Gods
+unique	Flux Stabilizer
+unique	For the Greater Good
+asset	Forbidden Secrets
+asset	Forbidden Text
+spell	Forced Learning
+unique	Fossilized Samples
+unique	Four of Cups
+asset	Fresh Fruit
+condition	Funding
+unique	Funding the Cause
+artifact	G'harne Fragments
+asset	Gambler's Dice
+artifact	Gate Box
+asset	Gatling Gun
+asset	Genealogy Research
+artifact	Glass of Mortlan
+unique	Granny Orne
+asset	Grim Lexicon
+asset	Grisly Totem
+asset	Grotesque Compendium
+artifact	Grotesque Statue
+asset	Gruesome Talisman
+condition	Guts
+condition	Hallucinations
+unique	Halpin Chalmers
+asset	Handcuffs
+condition	Haunted
+condition	Head Injury
+condition	Headstrong
+spell	Healing Words
+artifact	Heart of Winter
+artifact	Hemisphere Map
+unique	Henry Wilcox
+unique	Hildred Castaigne
+asset	Hired Muscle
+asset	Hitman
+asset	Holy Cross
+asset	Holy Spear
+asset	Holy Water
+condition	Hunger
+condition	Hunted
+artifact	Hyperborean Crystal
+condition	Hypothermia
+condition	Infection
+spell	Instill Bravery
+asset	Intelligence Report
+condition	Internal Injury
+spell	Intervene
+asset	Investment
+unique	Invoke the Elements
+unique	Jack Brady
+unique	Jake Williams
+unique	Jeweled Scarab
+asset	Kerosene
+artifact	Key to Carcosa
+artifact	Khopesh of the Abyss
+unique	Kid O'Brien
+asset	King James Bible
+artifact	King in Yellow
+unique	Know Thy Enemy
+asset	Lantern
+asset	Lavish Feast
+condition	Leg Injury
+unique	Light of Reason
+artifact	Lightning Gun
+condition	Living Link
+artifact	Livre d'Ivon
+asset	Lodge Disciple
+asset	Lodge Hunter
+asset	Lodge Physician
+asset	Lodge Researcher
+unique	Lost Treasure
+condition	Lost in Time and Space
+asset	Lucky Cigarette Case
+asset	Lucky Rabbit's Foot
+asset	Lucky Ring
+asset	Lucky Talisman
+asset	Magick Shoppe
+asset	Magnifying Glass
+asset	Map of the Ley Lines
+spell	Markings of Isis
+condition	Martial Prowess
+artifact	Mask of Sthenelus
+artifact	Mask of the Watcher
+artifact	Massa di Requiem per Shuggay
+unique	Mastering the Art
+asset	Mauser C96
+asset	Medical Journal
+condition	Meditation
+artifact	Mi-go Brain Case
+artifact	Milk of Shub-Niggurath
+spell	Mind's Eye
+asset	Mineralogy Research
+unique	Miss Doyle
+asset	Mission Briefing
+spell	Mists of Releh
+asset	Monster Hunter
+condition	Moxie
+asset	Museum Curator
+asset	Museum Director
+unique	Mysterious Idol
+asset	Mysterious Tome
+asset	Mystic Bounty Hunter
+asset	Mystic Scroll
+asset	Mystic Tome
+unique	Mythos Codex
+artifact	Necronomicon
+asset	News Report
+asset	Newspaper Report
+asset	Night Classes
+spell	Occult Exaltation
+asset	Occult Grimoire
+asset	Occult Scripture
+asset	Occult Tablet
+asset	Occult Text
+unique	Old Journal
+asset	Opus Arcana
+unique	Ornate Scarab
+asset	Otherworld Codex
+asset	Painkillers
+artifact	Pallid Mask
+condition	Paranoia
+asset	Patrolling the Streets
+artifact	Pentacle of Planes
+condition	Perceptive
+unique	Perplexing Idol
+asset	Personal Assistant
+unique	Pharaonic Mask
+spell	Plumb the Void
+artifact	Pnakotic Manuscripts
+asset	Pocket Watch
+spell	Poison Mist
+condition	Poisoned
+asset	Police Assistance
+asset	Police Ledger
+asset	Police Raid
+condition	Practiced
+unique	Prayer
+asset	Private Care
+asset	Private Flight
+asset	Private Investigator
+asset	Profane Tome
+unique	Professor Armitage
+unique	Professor Morgan
+unique	Professor Rice
+condition	Promise of Power
+asset	Protective Amulet
+asset	Protective Totem
+unique	Provisions
+asset	Psychoanalyst
+unique	Purifying the World
+unique	Push It to the Limit
+asset	Puzzle Box
+condition	Quick Study
+unique	Randolph Carter
+condition	Relentless
+asset	Research Student
+condition	Resilient
+condition	Righteous
+asset	Ritual Candles
+asset	Ritual Dagger
+artifact	Ruby of R'lyeh
+condition	Rugged
+asset	Rumor Mill
+unique	Sacred Icon
+unique	Sacrifices to Make
+asset	Sanctuary
+artifact	Satchel of the Void
+artifact	Scales of Thoth
+asset	Scribe's Journal
+asset	Scroll of Secrets
+unique	Sealing the Old Ones
+asset	Search the Archives
+asset	Secret Page
+asset	Security Squad
+asset	Seek the Truth
+unique	Seeking the Masters
+artifact	Serpent Crown
+artifact	Shining Trapezohedron
+spell	Shriveling
+spell	Shroud of Shadow
+condition	Silver Tongued
+asset	Silver Twilight Host
+asset	Silver Twilight Ritual
+unique	Sir William Brinton
+asset	Skeleton Keys
+condition	Skulduggery
+asset	Sledgehammer
+asset	Specialist
+asset	Specialized Training
+spell	Spectral Razor
+asset	Spirit Dagger
+unique	Stone Calendar
+unique	Stone Chest
+unique	Stone Tablet
+spell	Storm of Spirits
+condition	Studious
+spell	Summon Byakhee
+spell	Summoning
+artifact	Sword of Saint Jerome
+artifact	Sword of Y'ha-Talla
+asset	Syndicate Agent
+artifact	T'tka Halot
+unique	Tablet Shards
+artifact	Tattered Cloak
+asset	Tear Gas
+unique	Tempted by Darkness
+condition	Terror
+unique	The Messenger
+unique	The Moon XVIII
+artifact	The Silver Key
+asset	Three-card Monte
+artifact	Tikkoun Elixir
+asset	Timeworn Brand
+asset	Tome of Secrets
+asset	Tommy Gun
+asset	Training Regimen
+asset	Treasure Hunter
+unique	Treasure Map
+asset	Treasured Memento
+artifact	True Magick
+unique	Turning the Tide
+artifact	Twin Scepters
+unique	Unspeakable Research
+asset	Urban Guide
+artifact	Vach-Viraj Chant
+asset	Vampiric Talisman
+asset	Vatican Missionary
+condition	Visions
+spell	Voice of Ra
+unique	Walking the Ley Lines
+condition	Wanted
+asset	Ward Evil
+unique	Wave of Destruction
+asset	Whiskey
+asset	Willful Aristocrat
+unique	William Dyer
+asset	Winchester Rifle
+asset	Wireless Report
+asset	Witch Doctor
+spell	Wither
+unique	Wooden Puppet
+spell	Wrack
+artifact	Zanthu Tablets
