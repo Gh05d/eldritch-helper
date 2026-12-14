@@ -59,7 +59,7 @@ input[type=search]{width:100%;font:inherit;color:var(--ink);background:var(--pan
 .row.inv img{height:40px;border-radius:50%;object-position:top}
 .row .t{flex:1;min-width:0}.row .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .t span{display:block;font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .x{flex:none;font-size:12px;color:var(--acc)}
+.row .t p{margin:3px 0;font-size:13px;line-height:1.35;white-space:pre-line}.row .x{flex:none;font-size:12px;color:var(--acc)}
 .tag{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--dim);margin-right:4px}
 .empty{color:var(--dim);font-size:14px;padding:6px 2px}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:14px;width:min(94vw,520px);max-height:90vh}
@@ -131,12 +131,12 @@ function render(){
   const st=inv.story,res=st&&ch.story,resName=res&&L(st,res==='reward'?'rewardName':'consName');
   const dsrc=ch.cards.map(k=>byKey.get(k)).filter(Boolean).map(c=>[key(c),title(c),L(c,'text')+'\n'+L(c,'action')]);
   if(res)dsrc.push(['story:'+res,resName,L(st,res)]);
-  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet|reduce the (?:damage|horror)|reduce (?:that|the) Monster's|lose Physical|(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)[^.]*(?:verringer|reduzier|senk)|(?:verringer|reduzier|senk)[^.]*(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)|Resistenz/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id];
+  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet|reduce the (?:damage|horror)|reduce (?:that|the) Monster's|lose Physical|(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)[^.]*(?:verringer|reduzier|senk)|(?:verringer|reduzier|senk)[^.]*(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)|Resistenz|once per round|einmal pro Runde/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id];
     return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(dt)}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${esc(t)}</span></div></button>`
       :`<div class="chip plain"><div><b>${esc(dt)}</b><span>${esc(t)}</span></div></div>`})).join('');
   const hasRound=other.some(b=>b.round)||/data-a="use"/.test(dice);
   const groups=Object.keys(TY).map(t=>{const cs=ch.cards.map((k,i)=>[byKey.get(k),i]).filter(([c])=>c&&c.type===t);
-    return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,c.bonuses.length?c.bonuses.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', '):'')).join('')+'</div>':''}).join('');
+    return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,c.bonuses.length?c.bonuses.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', '):'',1)).join('')+'</div>':''}).join('');
   const para=t=>t.split('\n').filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('');
   const story=!st?'':`<h2>Persönliche Geschichte</h2><div class="box story ${res||''}"><b>${esc(L(st,'name'))}</b>`+(res
     ?`<div class="out">${res==='reward'?'Belohnung':'Konsequenz'}: ${esc(resName)}</div>${para(L(st,res))}<div class="acts"><button data-a="story" data-r="">Zurück auf offen</button></div>`
@@ -150,7 +150,7 @@ function render(){
   <div class="skills">${sk}</div>
   <div class="note">Eingerechnet: ${actTxt}. Pro Fertigkeit zählt nur der höchste Bonus; − / + setzt Verbesserungsmarker (max. ±2).</div>
   ${chips?`<h2>Situationsboni (antippen, wenn sie gelten)</h2><div class="chips">${chips}</div>`:''}
-  ${dice?`<h2>Würfel- und Kampf-Effekte${/data-a="use"/.test(dice)?' (antippen = benutzt)':''}</h2><div class="chips">${dice}</div>`:''}
+  ${dice?`<h2>Effekte im Blick${/data-a="use"/.test(dice)?' (antippen = benutzt)':''}</h2><div class="chips">${dice}</div>`:''}
   ${hasRound?`<button class="newround" data-a="round">↻ Neue Runde (setzt 1× pro Runde zurück)</button>`:''}
   <h2>Fähigkeiten</h2><div class="box">${L(inv,'abilities').split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:|Aktion:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>
   ${story}
@@ -160,8 +160,8 @@ function render(){
   <p style="margin-top:26px"><button class="danger" data-a="del" style="width:100%">Ermittler entfernen</button></p>`;
   results();
 }
-function cardRow(c,attr,extra){
-  return`<button class="row" ${attr}><img loading="lazy" src="${thumb(c.img,96)}" alt=""><div class="t"><b>${esc(title(c))}</b><span>${sub(c)?esc(sub(c))+' · ':''}${TY[c.type]}${c.cost!=null?' · Kosten '+c.cost:''}</span></div>${extra?`<span class="x">${esc(extra)}</span>`:''}</button>`;
+function cardRow(c,attr,extra,full,shown){
+  return`<button class="row" ${attr}><img loading="lazy" src="${thumb(c.img,96)}" alt=""><div class="t"><b>${esc(shown||title(c))}</b>${full?`<p>${esc([L(c,'text'),c.action&&'Aktion: '+L(c,'action'),c.reckoning&&'Abrechnung: '+L(c,'reckoning')].filter(Boolean).join('\n'))}</p>`:''}<span>${shown&&shown!==title(c)?esc(title(c))+' · ':''}${sub(c)?esc(sub(c))+' · ':''}${TY[c.type]}${c.cost!=null?' · Kosten '+c.cost:''}</span></div>${extra?`<span class="x">${esc(extra)}</span>`:''}</button>`;
 }
 function find(q){
   const t=norm(q).split(' ').filter(Boolean);if(!t.length)return[];
@@ -172,7 +172,8 @@ function find(q){
 function results(){
   const r=$('#res');if(!r)return;
   const hits=find(query);
-  r.innerHTML=hits.map(c=>cardRow(c,`data-a="add" data-k="${esc(key(c))}"`,'＋')).join('')||(query.trim().length>1?'<div class="empty">Nichts gefunden. Versuch den englischen Namen oder ein anderes Wort vom Titel.</div>':'');
+  const qt=norm(query).split(' ').filter(Boolean);
+  r.innerHTML=hits.map(c=>{const al=[title(c),...(c.de||[])],m=al.find(n=>qt.every(x=>norm(n).includes(x)));return cardRow(c,`data-a="add" data-k="${esc(key(c))}"`,'＋',0,m)}).join('')||(query.trim().length>1?'<div class="empty">Nichts gefunden. Versuch den englischen Namen oder ein anderes Wort vom Titel.</div>':'');
 }
 function pick(){
   const d=$('#dlg');
