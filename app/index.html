@@ -131,7 +131,7 @@ function render(){
   const st=inv.story,res=st&&ch.story,resName=res&&L(st,res==='reward'?'rewardName':'consName');
   const dsrc=ch.cards.map(k=>byKey.get(k)).filter(Boolean).map(c=>[key(c),title(c),L(c,'text')+'\n'+L(c,'action')]);
   if(res)dsrc.push(['story:'+res,resName,L(st,res)]);
-  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id];
+  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n|(?<=\.)\s+/).filter(t=>/reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet|reduce the (?:damage|horror)|reduce (?:that|the) Monster's|lose Physical|(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)[^.]*(?:verringer|reduzier|senk)|(?:verringer|reduzier|senk)[^.]*(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)|Resistenz/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id];
     return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(dt)}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${esc(t)}</span></div></button>`
       :`<div class="chip plain"><div><b>${esc(dt)}</b><span>${esc(t)}</span></div></div>`})).join('');
   const hasRound=other.some(b=>b.round)||/data-a="use"/.test(dice);
@@ -150,7 +150,7 @@ function render(){
   <div class="skills">${sk}</div>
   <div class="note">Eingerechnet: ${actTxt}. Pro Fertigkeit zählt nur der höchste Bonus; − / + setzt Verbesserungsmarker (max. ±2).</div>
   ${chips?`<h2>Situationsboni (antippen, wenn sie gelten)</h2><div class="chips">${chips}</div>`:''}
-  ${dice?`<h2>Würfel-Effekte${/data-a="use"/.test(dice)?' (antippen = benutzt)':''}</h2><div class="chips">${dice}</div>`:''}
+  ${dice?`<h2>Würfel- und Kampf-Effekte${/data-a="use"/.test(dice)?' (antippen = benutzt)':''}</h2><div class="chips">${dice}</div>`:''}
   ${hasRound?`<button class="newround" data-a="round">↻ Neue Runde (setzt 1× pro Runde zurück)</button>`:''}
   <h2>Fähigkeiten</h2><div class="box">${L(inv,'abilities').split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:|Aktion:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>
   ${story}
