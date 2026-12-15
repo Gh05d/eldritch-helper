@@ -3,6 +3,8 @@
 import json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
+from effects import effects
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = json.loads((ROOT / 'data' / 'raw.json').read_text())
 IMG_CACHE = ROOT / 'data' / 'images.json'
@@ -230,6 +232,13 @@ def main():
                     x[f] = re.sub(pat, en, x[f])
                 if x.get(f + 'De'):
                     x[f + 'De'] = re.sub(pat, de_, x[f + 'De'])
+    for c in cards:
+        c['fx'] = effects(c['text'], c.get('textDe', ''), c['action'], c.get('actionDe', ''), c['type'] == 'spell')
+    for i in invs:
+        i['fx'] = effects(i['abilities'], i.get('abilitiesDe', ''))
+    for st in stories:
+        for f in ('reward', 'cons'):
+            st[f + 'Fx'] = effects(st[f], st.get(f + 'De', ''))
     print('uebersetzt: karten', sum(1 for c in cards if c.get('textDe') or c.get('actionDe')), 'ermittler', sum(1 for i in invs if i.get('abilitiesDe')), 'geschichten', sum(1 for t in stories if t.get('textDe')), 'von', len(stories))
     urls = image_urls([c['file'] for c in cards] + [i['file'] for i in invs])
     miss = [c for c in cards if not urls.get(c['file'].replace(' ', '_')) and not urls.get(c['file'])]

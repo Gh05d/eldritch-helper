@@ -39,13 +39,26 @@ h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)
 .sk .d{font-size:11px;color:var(--dim);min-height:15px}
 .sk .st{display:flex;justify-content:center;margin-top:2px}
 .sk .st button{border:0;background:transparent;min-height:30px;width:32px;padding:0;color:var(--dim);font-size:18px}
+.gold{color:#f2c14e}.bad{color:var(--bad)}
+.bar{display:flex;gap:8px;align-items:center;margin-top:10px}.bar>span{flex:none;width:34px;font-size:12px;color:var(--dim)}.bar .seg{flex:1;margin:0;min-width:0}
+.seg.sit{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.bar .seg button{padding:6px 2px;font-size:14px;min-width:0}
+.bar .seg .on{background:var(--acc);color:#1a1405}
+.hint{width:100%;margin-top:6px;text-align:left;font-size:13px;min-height:36px;padding:6px 10px;background:transparent;border-style:dashed}
+.sk.dice{border-color:#f2c14e}.sk.dice .v{color:#f2c14e}.sk .d b{font-weight:700;white-space:nowrap}
+.skills.n1{grid-template-columns:1fr}.skills.n2{grid-template-columns:repeat(2,1fr)}.skills.n3{grid-template-columns:repeat(3,1fr)}.skills.n4{grid-template-columns:repeat(4,1fr)}
+.sk.big .l{font-size:13px;color:var(--ink);font-weight:600}.sk.big .v{font-size:52px}.sk.big .d{font-size:14px}
+.sk .why{font-size:12px;color:var(--dim);padding:2px 6px}.sk .why span{display:block}.sk .why .gold{color:#f2c14e}.sk .why .bad{color:var(--bad)}
+.rest .sk{opacity:.6;padding-top:4px}.rest .sk .v{font-size:20px}.rest .sk .st button{min-height:26px}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}.pills .cap{font-size:12px;color:var(--dim)}
+.pill{font-size:12.5px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:2px 8px}.pill.gold{color:var(--ink);border-color:#f2c14e}.pill.gold b{color:#f2c14e}.pill.bad b{color:var(--bad)}.pill.weak{opacity:.55}
+details{margin-top:14px;border-top:1px solid var(--line)}summary{padding:12px 2px;font-weight:600;font-size:15px;cursor:pointer}
 .note{font-size:12.5px;color:var(--dim);margin-top:6px}
 .chips{display:flex;flex-direction:column;gap:6px}
 .chip{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;font-size:13.5px}
 .chip.on{border-color:var(--acc);background:#2b2a1c}
 .chip i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--dim);margin-top:1px;display:grid;place-items:center;font-style:normal;font-size:13px}
 .chip.on i{background:var(--acc);border-color:var(--acc);color:#1a1405}
-.chip b{display:block}.chip span{color:var(--dim)}
+.chip span{display:block;color:var(--dim)}.chip small{color:var(--ink);font-size:13px;margin-left:8px}.chip div>b:first-child{font-size:15px}
 .chip.plain{cursor:default}.chip.used{opacity:.5}.chip.used b,.chip.used span{text-decoration:line-through}
 .chip em{font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 5px;margin-left:6px;white-space:nowrap;text-decoration:none;display:inline-block}
 .newround{width:100%;margin-top:10px;border-color:var(--acc);color:var(--acc)}
@@ -88,63 +101,95 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/�
 const thumb=(u,w)=>u?`${u}/revision/latest/scale-to-width-down/${w}`:'icon.svg';
 let DB={cards:[],investigators:[]},byKey=new Map(),invBy=new Map();
 let S=JSON.parse(localStorage.getItem('eh-state')||'null')||{chars:[],cur:null};
-let mode='normal',query='';
+if(!S.sit)S.sit='ort';
+let query='';
+const open=new Set(); // aufgeklappte Abschnitte
 const save=()=>localStorage.setItem('eh-state',JSON.stringify(S));
 const cur=()=>S.chars.find(c=>c.id===S.cur);
 const key=c=>c.type+':'+c.name;
 const title=c=>c.de&&c.de[0]&&c.de[0]!==c.name?c.de[0]:c.name;
 const L=(o,f)=>o[f+'De']||o[f]||'';
+const L2=e=>e.d||e.t;
 const sub=c=>c.de&&c.de[0]&&c.de[0]!==c.name?c.name:'';
 
-function sources(ch){ // alle Bonusquellen des Charakters
-  const inv=invBy.get(ch.inv),out=[];
-  (inv.bonuses||[]).forEach((b,i)=>out.push({...b,src:inv.name,id:'inv:'+i}));
-  ch.cards.forEach((k,n)=>{const c=byKey.get(k);if(c)c.bonuses.forEach((b,i)=>out.push({...b,src:title(c),id:k+':'+i}))});
+const SITS=[['ort','Ort'],['forschung','Forschung'],['tor','Tor'],['expedition','Expedition'],['kampf','Kampf'],['zauber','Zauber'],['sonst','Sonstiges']];
+const FIELDS=[['city','Stadt'],['wild','Wildnis'],['sea','Meer']];
+const MAIN={kampf:['strength','will'],zauber:['lore']}; // hervorgehobene Fertigkeiten, sonst alle
+const GROUPS=[['add','Bei Bedarf dazu (antippen zählt mit)'],['reroll','Neu würfeln'],['result','Ergebnis'],['monster','Monster'],['cast','Zauber wirken'],['protect','Schutz vor Verlust'],['after','Danach'],['other','Außerdem']];
+function effects(ch){ // alle Effekte des Charakters mit Quelle und eindeutiger Kennung
+  const inv=invBy.get(ch.inv),out=[],add=(fx,src,k)=>(fx||[]).forEach(e=>out.push({...e,src,id:k+'#'+e.id}));
+  add(inv.fx,inv.name,'inv');
+  const st=inv.story;
+  if(st&&ch.story)add(st[ch.story+'Fx'],L(st,ch.story==='reward'?'rewardName':'consName'),'story:'+ch.story);
+  new Set(ch.cards).forEach(k=>{const c=byKey.get(k);if(c)add(c.fx,title(c),k)});
   return out;
 }
-const fits=b=>b.cond==='always'||b.cond==='other'||b.cond===mode; // passt zur gewählten Situation
-const manual=b=>b.cond==='other'||b.round; // Schalter statt automatisch
-const active=(ch,b)=>manual(b)?fits(b)&&!!ch.on[b.id]:fits(b);
-const RND=/once per round|einmal pro runde/i;
-function skill(ch,s){
-  const inv=invBy.get(ch.inv),imp=ch.imp[s]||0;
-  let best=null;
-  for(const b of sources(ch))if(b.skill===s&&active(ch,b)&&(!best||b.val>best.val))best=b;
-  return{base:inv[s],imp,best,total:Math.max(0,inv[s]+imp+(best?best.val:0))};
+const inSit=e=>(!e.sit||e.sit.includes(S.sit))&&!(e.no||[]).includes(S.sit);
+const inField=(ch,e)=>!e.f||e.f===ch.field;
+const mods=e=>(e.m||[]).filter(m=>(!m.sit||m.sit.includes(S.sit))&&(S.sit!=='zauber'||m.s==='lore'||m.s==='*')); // beim Zaubern zählt nur Wissen
+const optional=e=>e.opt&&!(e.auto||[]).includes(S.sit);
+const counts=(ch,e)=>inSit(e)&&inField(ch,e)&&(!optional(e)||ch.fx[e.id]===1);
+function mains(ch,fx){
+  const m=MAIN[S.sit];if(!m)return SK.map(x=>x[0]);
+  return [...new Set([...m,...fx.filter(e=>e.swap&&inSit(e)).map(e=>e.swap)])];
 }
+function skill(ch,s,fx){ // höchster Bonus + alle Bonuswürfel, mindestens 1 Würfel
+  const inv=invBy.get(ch.inv),imp=ch.imp[s]||0,dice=[];
+  let best=null,cap=null;
+  for(const e of fx){
+    if(!counts(ch,e))continue;
+    if(e.cap)cap={n:e.cap,src:e.src};
+    for(const m of mods(e))if(m.s===s||m.s==='*'){
+      if(m.d)dice.push({n:m.d,src:e.src});
+      else if(!best||m.b>best.n)best={n:m.b,src:e.src,id:e.id};
+    }
+  }
+  const extra=dice.reduce((a,d)=>a+d.n,0),raw=Math.max(1,inv[s]+imp+(best?best.n:0)+extra);
+  return{base:inv[s],imp,best,dice,extra,cap:cap&&raw>cap.n?cap:null,total:cap?Math.min(raw,cap.n):raw};
+}
+const sgn=n=>(n>0?'+':'−')+Math.abs(n);
 
 function render(){
   $('#tabs').innerHTML=S.chars.map(c=>`<button class="${c.id===S.cur?'on':''}" data-a="sel" data-id="${c.id}">${esc(c.inv)}</button>`).join('')+`<button data-a="pick">＋ Ermittler</button>`;
   const ch=cur(),m=$('#main');
   if(!ch){m.innerHTML=`<h2>Los geht's</h2><div class="box">Wähle deinen Ermittler, dann füge deine Karten per Suche hinzu. Die Werte werden automatisch berechnet.</div><p><button data-a="pick" style="width:100%">Ermittler wählen</button></p>`;return}
-  const inv=invBy.get(ch.inv),src=sources(ch);
-  const sk=SK.map(([s,l])=>{const r=skill(ch,s);
-    const d=[r.imp?`${r.imp>0?'+':''}${r.imp} Marker`:'',r.best?`+${r.best.val} ${esc(r.best.src)}`:''].filter(Boolean).join(' · ');
-    return`<div class="sk ${r.total>r.base?'up':r.total<r.base?'down':''}"><div class="l">${l}</div><div class="v">${r.total}</div><div class="d" title="${d}">${r.base}${r.imp?(r.imp>0?'+':'')+r.imp:''}${r.best?'+'+r.best.val:''}</div><div class="st"><button data-a="imp" data-s="${s}" data-d="-1" aria-label="${l} senken">−</button><button data-a="imp" data-s="${s}" data-d="1" aria-label="${l} verbessern">+</button></div></div>`}).join('');
-  const act=src.filter(b=>active(ch,b));
-  const actTxt=act.length?act.map(b=>`+${b.val} ${SKN[b.skill]} (${esc(b.src)})`).join(', '):'keine';
-  ch.used=ch.used||{};
-  const other=src.filter(b=>manual(b)&&fits(b));
-  const grp=new Map();other.forEach(b=>{const g=b.src+'|'+b.when;(grp.get(g)||grp.set(g,[]).get(g)).push(b)});
-  const chips=[...grp.values()].map(g=>{const on=g.every(b=>ch.on[b.id]);
-    return`<button class="chip ${on?'on':''}" data-a="tog" data-ids="${esc(g.map(b=>b.id).join('|'))}"><i>${on?'✓':''}</i><div><b>${esc(g[0].src)}: ${g.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', ')}${g[0].round?'<em>1× pro Runde</em>':''}</b><span>${esc(L(g[0],'when'))}</span></div></button>`}).join('');
+  const inv=invBy.get(ch.inv),fx=effects(ch),big=mains(ch,fx),all=big.length===5;
+  const tile=([s,l])=>{const r=skill(ch,s,fx),isBig=big.includes(s);
+    const sum=r.base+(r.imp?' '+sgn(r.imp):'')+(r.best?' +'+r.best.n:'');
+    const why=[r.best?`<span>+${r.best.n} ${esc(r.best.src)}</span>`:'',...r.dice.map(d=>`<span class="${d.n>0?'gold':'bad'}">${sgn(d.n)} Würfel ${esc(d.src)}</span>`),r.cap?`<span class="bad">höchstens ${r.cap.n}: ${esc(r.cap.src)}</span>`:''].join('');
+    return`<div class="sk ${isBig&&!all?'big':''} ${r.extra>0?'dice':r.total>r.base?'up':r.total<r.base?'down':''}"><div class="l">${isBig&&!all?SKN[s]:l}</div><div class="v">${r.total}</div><div class="d">${sum}${r.extra?` <b class="${r.extra>0?'gold':'bad'}">${sgn(r.extra)}🎲</b>`:''}</div>${isBig&&!all?`<div class="why">${why}</div>`:''}<div class="st"><button data-a="imp" data-s="${s}" data-d="-1" aria-label="${SKN[s]} senken">−</button><button data-a="imp" data-s="${s}" data-d="1" aria-label="${SKN[s]} verbessern">+</button></div></div>`};
+  const sk=all?`<div class="skills">${SK.map(tile).join('')}</div>`
+    :`<div class="skills main n${big.length}">${SK.filter(x=>big.includes(x[0])).map(tile).join('')}</div><div class="skills rest n${5-big.length}">${SK.filter(x=>!big.includes(x[0])).map(tile).join('')}</div>`;
+  const touches=e=>!e.sk||all||e.sk.some(s=>big.includes(s)); // betrifft eine Fertigkeit, die hier geprobt wird
+  const sees=e=>inSit(e)&&inField(ch,e);
+  // automatisch eingerechnet; schwächere Boni zählen nicht mit und werden so gezeigt
+  const won=new Set(SK.flatMap(([s])=>{const b=skill(ch,s,fx).best;return b?[b.id]:[]}));
+  const auto=fx.filter(e=>(e.m||e.cap)&&!optional(e)&&sees(e)&&touches(e)&&(e.cap||mods(e).length));
+  const autoHtml=auto.map(e=>{const d=mods(e).some(m=>m.d),weak=!d&&!e.cap&&!won.has(e.id);
+    return`<span class="pill ${d?(mods(e)[0].d>0?'gold':'bad'):''} ${weak?'weak':''}"><b>${esc(e.l)}</b> ${esc(e.src)}${weak?' (nur höchster Bonus zählt)':''}</span>`}).join('');
+  const hints=ch.field?[]:fx.filter(e=>e.f&&e.m&&inSit(e));
+  const hintHtml=hints.map(e=>`<button class="hint" data-a="field" data-f="${e.f}">Auf ${FIELDS.find(f=>f[0]===e.f)[1]}: <b class="gold">${esc(e.l)}</b> ${esc(e.src)}</button>`).join('');
+  const groupOf=e=>{
+    if(e.m||e.cap)return!optional(e)?null:mods(e).length?'add':S.sit==='zauber'?'cast':null;
+    if(e.k==='action'||e.k==='other')return e.sit?'other':null;
+    return e.k;
+  };
+  const chip=e=>{const ms=mods(e),st=ch.fx[e.id]||0,tap=e.round||(optional(e)&&ms.length),dice=ms.some(m=>m.d>0);
+    const txt=esc(L2(e)).replace(/^(Action|Aktion):/,'<b>Aktion:</b>');
+    const head=e.l?`<b class="${dice?'gold':''}">${esc(e.l)}</b><small>${esc(e.src)}</small>`:`<b>${esc(e.src)}</b>`;
+    const em=st===2?'<em>benutzt</em>':st===1?`<em>${ms.some(m=>m.d)||won.has(e.id)?'zählt mit':'höherer Bonus aktiv'}</em>`:e.round?'<em>1× pro Runde</em>':'';
+    return tap?`<button class="chip ${st===1?'on':st===2?'used':''}" data-a="fx" data-id="${esc(e.id)}" data-m="${ms.length&&optional(e)?1:''}" data-r="${e.round?1:''}"><i>${st?'✓':''}</i><div>${head}${em}<span>${txt}</span></div></button>`
+      :`<div class="chip plain"><div>${head}<span>${txt}</span></div></div>`};
+  const shown=new Set(auto);
+  const fxHtml=GROUPS.map(([g,name])=>{const es=fx.filter(e=>sees(e)&&groupOf(e)===g&&(g==='cast'||touches(e)));es.forEach(e=>shown.add(e));
+    return es.length?`<h2>${name}</h2><div class="chips">${es.map(chip).join('')}</div>`:''}).join('');
+  const general=fx.filter(e=>!shown.has(e)&&!e.sit&&!e.m&&(e.k==='action'||e.k==='other'));
+  const fold=(id,name,html)=>html?`<details data-k="${id}" ${open.has(id)?'open':''}><summary>${name}</summary>${html}</details>`:'';
   const st=inv.story,res=st&&ch.story,resName=res&&L(st,res==='reward'?'rewardName':'consName');
-  const dsrc=ch.cards.map(k=>byKey.get(k)).filter(Boolean).map(c=>[key(c),title(c),L(c,'text')+(c.action?'\nAktion: '+L(c,'action').replace(/\s*\n\s*/g,' '):'')]);
-  if(res)dsrc.push(['story:'+res,resName,L(st,res)]);
-  let anyRound=false;
-  const actHtml=t=>esc(t).replace(/^(Action|Aktion):/,'<b>Aktion:</b>');
-  const bonusTxt=new Set(src.filter(manual).map(b=>L(b,'when').trim()));
-  const dice=dsrc.flatMap(([dk,dt,dx])=>dx.split(/\n/).map(t=>t.trim()).filter(t=>/^(?:Action|Aktion):|reroll|additional di|add \d+ to the result|counts? as (?:\d+ |two )?success|als (?:\d+ |zwei )?Erfolg|neu (zu )?würfel|zusätzliche[nr]? Würfel|Ergebnis von|zum Ergebnis|als Erfolg|Erfolge? gewertet|reduce the (?:damage|horror)|reduce (?:that|the) Monster's|lose Physical|(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)[^.]*(?:verringer|reduzier|senk)|(?:verringer|reduzier|senk)[^.]*(?:Schaden|Schrecken|Grauen|Entsetzen|Horror|Zähigkeit)|Resistenz|once per round|einmal pro Runde|recover|regenerier|additional|zusätzlich/i.test(t)).map((t,i)=>{const id=dk+'#'+i,u=ch.used[id],cb=/combat encounter|kampfbegegnung|monster/i.test(t),sp=/spell|zauber/i.test(t);
-    if(RND.test(t))anyRound=true;
-    if(bonusTxt.has(t.trim()))return''; // steht schon als Schalter bei den Situationsboni
-    if(!/^(?:Action|Aktion):/.test(t)&&(cb||sp)&&!((cb&&mode==='combat')||(sp&&mode==='spell')))return'';
-    return RND.test(t)?`<button class="chip ${u?'used':''}" data-a="use" data-id="${esc(id)}"><i>${u?'✓':''}</i><div><b>${esc(dt)}<em>${u?'benutzt':'1× pro Runde'}</em></b><span>${actHtml(t)}</span></div></button>`
-      :`<div class="chip plain"><div><b>${esc(dt)}</b><span>${actHtml(t)}</span></div></div>`})).join('');
-  const hasRound=src.some(b=>b.round)||anyRound;
   const groups=Object.keys(TY).map(t=>{const cs=ch.cards.map((k,i)=>[byKey.get(k),i]).filter(([c])=>c&&c.type===t);
-    return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,c.bonuses.length?c.bonuses.map(b=>'+'+b.val+' '+SKN[b.skill]).join(', '):'',1)).join('')+'</div>':''}).join('');
+    return cs.length?`<h2>${TY[t]} (${cs.length})</h2><div class="res">`+cs.map(([c,i])=>cardRow(c,`data-a="card" data-i="${i}"`,(c.fx.find(e=>e.m)||{}).l||'',1)).join('')+'</div>':''}).join('');
   const para=t=>t.split('\n').filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('');
-  const story=!st?'':`<h2>Persönliche Geschichte</h2><div class="box story ${res||''}"><b>${esc(L(st,'name'))}</b>`+(res
+  const story=!st?'':`<div class="box story ${res||''}"><b>${esc(L(st,'name'))}</b>`+(res
     ?`<div class="out">${res==='reward'?'Belohnung':'Konsequenz'}: ${esc(resName)}</div>${para(L(st,res))}<div class="acts"><button data-a="story" data-r="">Zurück auf offen</button></div>`
     :`${para(L(st,'text'))}<div class="acts"><button data-a="story" data-r="reward">Belohnung: ${esc(L(st,'rewardName'))}</button><button data-a="story" data-r="cons">Konsequenz: ${esc(L(st,'consName'))}</button></div>`)+'</div>';
   m.innerHTML=`
@@ -152,17 +197,19 @@ function render(){
     <div style="flex:1;min-width:0"><div class="n">${esc(inv.name)}</div><div class="p">${esc(inv.prof)} · ${esc(inv.role)}</div>
       <div class="vit"><div class="hp"><button data-a="vit" data-k="hp" data-d="-1" aria-label="Ausdauer senken">−</button><span>❤ <b>${ch.hp}</b><small>/${inv.health}</small></span><button data-a="vit" data-k="hp" data-d="1" aria-label="Ausdauer erhöhen">+</button></div>
       <div class="sa"><button data-a="vit" data-k="san" data-d="-1" aria-label="Geistige Gesundheit senken">−</button><span>✦ <b>${ch.san}</b><small>/${inv.sanity}</small></span><button data-a="vit" data-k="san" data-d="1" aria-label="Geistige Gesundheit erhöhen">+</button></div></div></div></div>
-  <div class="seg">${[['normal','Normal'],['combat','Kampf'],['spell','Zauber']].map(([k,l])=>`<button class="${mode===k?'on':''}" data-a="mode" data-m="${k}">${l}</button>`).join('')}</div>
-  <div class="skills">${sk}</div>
-  <div class="note">Eingerechnet: ${actTxt}. Kampf- und Zauber-Effekte erscheinen nur im passenden Modus. Pro Fertigkeit zählt nur der höchste Bonus; − / + setzt Verbesserungsmarker (max. ±2).</div>
-  ${chips?`<h2>Situationsboni (antippen, wenn sie gelten)</h2><div class="chips">${chips}</div>`:''}
-  ${dice?`<h2>Effekte im Blick${/data-a="use"/.test(dice)?' (antippen = benutzt)':''}</h2><div class="chips">${dice}</div>`:''}
-  ${hasRound?`<button class="newround" data-a="round">↻ Neue Runde (setzt 1× pro Runde zurück)</button>`:''}
-  <h2>Fähigkeiten</h2><div class="box">${L(inv,'abilities').split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:|Aktion:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>
-  ${story}
+  <div class="bar"><span>Was?</span><div class="seg sit">${SITS.map(([k,l])=>`<button class="${S.sit===k?'on':''}" aria-pressed="${S.sit===k}" data-a="sit" data-m="${k}">${l}</button>`).join('')}</div></div>
+  <div class="bar"><span>Wo?</span><div class="seg">${FIELDS.map(([k,l])=>`<button class="${ch.field===k?'on':''}" aria-pressed="${ch.field===k}" data-a="field" data-f="${k}">${l}</button>`).join('')}</div></div>
+  ${hintHtml}
+  ${sk}
+  ${autoHtml?`<div class="pills"><span class="cap">Eingerechnet</span>${autoHtml}</div>`:''}
+  ${fxHtml}
+  ${fx.some(e=>e.round||e.opt)?`<button class="newround" data-a="round">↻ Neue Runde (setzt alle Häkchen zurück)</button>`:''}
+  ${fold('gen',`Aktionen und Übriges (${general.length})`,general.length?`<div class="chips">${general.map(chip).join('')}</div>`:'')}
+  ${fold('abil','Fähigkeiten',`<div class="box">${L(inv,'abilities').split('\n').map(a=>'<p>'+esc(a).replace(/^(Action:|Aktion:)/,'<b>Aktion:</b>')+'</p>').join('')}</div>`)}
+  ${fold('story','Persönliche Geschichte'+(res?': '+esc(resName):''),story)}
   <h2>Karte hinzufügen</h2>
   <div class="search"><input type="search" id="q" placeholder="Name deutsch oder englisch, z. B. Schrot…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(query)}"><div class="res" id="res"></div></div>
-  ${groups||'<div class="empty">Noch keine Karten.</div>'}
+  ${groups?fold('cards',`Karten (${ch.cards.length})`,groups):'<div class="empty">Noch keine Karten.</div>'}
   <p style="margin-top:26px"><button class="danger" data-a="del" style="width:100%">Ermittler entfernen</button></p>`;
   results();
 }
@@ -200,26 +247,31 @@ document.addEventListener('click',e=>{
   if(a==='sel'){S.cur=b.dataset.id;query=''}
   else if(a==='pick')return pick();
   else if(a==='close')return $('#dlg').close();
-  else if(a==='newchar'){const i=invBy.get(b.dataset.n);const c={id:Date.now().toString(36),inv:i.name,imp:{},hp:i.health,san:i.sanity,cards:[],on:{}};S.chars.push(c);S.cur=c.id;query='';$('#dlg').close()}
-  else if(a==='mode')mode=b.dataset.m;
+  else if(a==='newchar'){const i=invBy.get(b.dataset.n);const c={id:Date.now().toString(36),inv:i.name,imp:{},hp:i.health,san:i.sanity,cards:[],fx:{}};S.chars.push(c);S.cur=c.id;query='';$('#dlg').close()}
+  else if(a==='sit')S.sit=b.dataset.m;
+  else if(a==='field')ch.field=ch.field===b.dataset.f?null:b.dataset.f;
   else if(a==='imp'){const s=b.dataset.s;ch.imp[s]=Math.max(-2,Math.min(2,(ch.imp[s]||0)+ +b.dataset.d))}
   else if(a==='vit'){const k=b.dataset.k,inv=invBy.get(ch.inv);ch[k]=Math.max(0,Math.min(k==='hp'?inv.health:inv.sanity,ch[k]+ +b.dataset.d))}
-  else if(a==='story'){if(b.dataset.r)ch.story=b.dataset.r;else delete ch.story;Object.keys(ch.used||{}).forEach(i=>i.startsWith('story:')&&delete ch.used[i])}
-  else if(a==='use'){ch.used=ch.used||{};const i=b.dataset.id;ch.used[i]?delete ch.used[i]:ch.used[i]=1}
-  else if(a==='round'){for(const c of S.chars){c.used={};const rb=new Set(sources(c).filter(x=>x.round).map(x=>x.id));Object.keys(c.on).forEach(i=>rb.has(i)&&delete c.on[i])}}
-  else if(a==='tog'){const ids=b.dataset.ids.split('|'),on=!ids.every(i=>ch.on[i]);ids.forEach(i=>on?ch.on[i]=1:delete ch.on[i])}
+  else if(a==='story'){if(b.dataset.r)ch.story=b.dataset.r;else delete ch.story;Object.keys(ch.fx).forEach(i=>i.startsWith('story:')&&delete ch.fx[i])}
+  else if(a==='fx'){ // Wurfänderung: aus → zählt → (benutzt) → aus; sonst nur benutzt an/aus
+    const i=b.dataset.id,st=ch.fx[i]||0,n=b.dataset.m?(st===0?1:st===1&&b.dataset.r?2:0):(st?0:2);
+    n?ch.fx[i]=n:delete ch.fx[i]}
+  else if(a==='round')for(const c of S.chars)c.fx={};
   else if(a==='add'){ch.cards.push(b.dataset.k);query=''}
   else if(a==='card')return showCard(+b.dataset.i);
-  else if(a==='rm'){const k=ch.cards.splice(+b.dataset.i,1)[0];if(!ch.cards.includes(k))Object.keys(ch.on).forEach(i=>i.startsWith(k+':')&&delete ch.on[i]);$('#dlg').close()}
+  else if(a==='rm'){const k=ch.cards.splice(+b.dataset.i,1)[0];if(!ch.cards.includes(k))Object.keys(ch.fx).forEach(i=>i.startsWith(k+'#')&&delete ch.fx[i]);$('#dlg').close()}
   else if(a==='del'){if(b.dataset.sure){S.chars=S.chars.filter(c=>c!==ch);S.cur=S.chars[0]?.id||null}else{b.dataset.sure=1;b.textContent='Wirklich entfernen? Nochmal tippen';return}}
   save();render();
 });
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
 document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;results()}});
 fetch('cards.json').then(r=>r.json()).then(d=>{
   DB=d;
   d.cards.forEach(c=>{c._n=[c.name,...(c.de||[])].map(norm);c._h=c._n.join(' | ');byKey.set(key(c),c)});
   d.investigators.forEach(i=>invBy.set(i.name,i));
-  S.chars=S.chars.filter(c=>invBy.has(c.inv));if(!cur())S.cur=S.chars[0]?.id||null;
+  S.chars=S.chars.filter(c=>invBy.has(c.inv));
+  S.chars.forEach(c=>{c.fx=c.fx||{};delete c.on;delete c.used}); // Stand aus der Version ohne Situationen übernehmen
+ if(!cur())S.cur=S.chars[0]?.id||null;
   render();
 }).catch(()=>{$('#main').innerHTML='<div class="box">Kartendaten konnten nicht geladen werden.</div>'});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
