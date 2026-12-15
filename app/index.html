@@ -40,7 +40,7 @@ h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)
 .sk .st{display:flex;justify-content:center;margin-top:2px}
 .sk .st button{border:0;background:transparent;min-height:30px;width:32px;padding:0;color:var(--dim);font-size:18px}
 .gold{color:#f2c14e}.bad{color:var(--bad)}
-.bar{display:flex;gap:8px;align-items:center;margin-top:10px}.bar>span{flex:none;width:34px;font-size:12px;color:var(--dim)}.bar .seg{flex:1;margin:0;min-width:0}
+.bar{display:flex;gap:8px;align-items:center;margin-top:10px}.bar .seg{flex:1;margin:0;min-width:0}
 .seg.sit{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.bar .seg button{padding:6px 2px;font-size:14px;min-width:0}
 .bar .seg .on{background:var(--acc);color:#1a1405}
 .hint{width:100%;margin-top:6px;text-align:left;font-size:13px;min-height:36px;padding:6px 10px;background:transparent;border-style:dashed}
@@ -113,7 +113,7 @@ const L2=e=>e.d||e.t;
 const sub=c=>c.de&&c.de[0]&&c.de[0]!==c.name?c.name:'';
 
 const SITS=[['ort','Ort'],['forschung','Forschung'],['tor','Tor'],['expedition','Expedition'],['kampf','Kampf'],['zauber','Zauber'],['sonst','Sonstiges']];
-const FIELDS=[['city','Stadt'],['wild','Wildnis'],['sea','Meer']];
+const FIELDS=[['city','Stadt'],['wild','Wildnis'],['sea','Ozean']];
 const MAIN={kampf:['strength','will'],zauber:['lore']}; // hervorgehobene Fertigkeiten, sonst alle
 const GROUPS=[['add','Bei Bedarf dazu (antippen zählt mit)'],['reroll','Neu würfeln'],['result','Ergebnis'],['monster','Monster'],['cast','Zauber wirken'],['protect','Schutz vor Verlust'],['after','Danach'],['other','Außerdem']];
 function effects(ch){ // alle Effekte des Charakters mit Quelle und eindeutiger Kennung
@@ -168,7 +168,7 @@ function render(){
   const autoHtml=auto.map(e=>{const d=mods(e).some(m=>m.d),weak=!d&&!e.cap&&!won.has(e.id);
     return`<span class="pill ${d?(mods(e)[0].d>0?'gold':'bad'):''} ${weak?'weak':''}"><b>${esc(e.l)}</b> ${esc(e.src)}${weak?' (nur höchster Bonus zählt)':''}</span>`}).join('');
   const hints=ch.field?[]:fx.filter(e=>e.f&&e.m&&inSit(e));
-  const hintHtml=hints.map(e=>`<button class="hint" data-a="field" data-f="${e.f}">Auf ${FIELDS.find(f=>f[0]===e.f)[1]}: <b class="gold">${esc(e.l)}</b> ${esc(e.src)}</button>`).join('');
+  const hintHtml=hints.map(e=>`<button class="hint" data-a="field" data-f="${e.f}">${FIELDS.find(f=>f[0]===e.f)[1]}: <b class="gold">${esc(e.l)}</b> ${esc(e.src)}</button>`).join('');
   const groupOf=e=>{
     if(e.m||e.cap)return!optional(e)?null:mods(e).length?'add':S.sit==='zauber'?'cast':null;
     if(e.k==='action'||e.k==='other')return e.sit?'other':null;
@@ -197,8 +197,8 @@ function render(){
     <div style="flex:1;min-width:0"><div class="n">${esc(inv.name)}</div><div class="p">${esc(inv.prof)} · ${esc(inv.role)}</div>
       <div class="vit"><div class="hp"><button data-a="vit" data-k="hp" data-d="-1" aria-label="Ausdauer senken">−</button><span>❤ <b>${ch.hp}</b><small>/${inv.health}</small></span><button data-a="vit" data-k="hp" data-d="1" aria-label="Ausdauer erhöhen">+</button></div>
       <div class="sa"><button data-a="vit" data-k="san" data-d="-1" aria-label="Geistige Gesundheit senken">−</button><span>✦ <b>${ch.san}</b><small>/${inv.sanity}</small></span><button data-a="vit" data-k="san" data-d="1" aria-label="Geistige Gesundheit erhöhen">+</button></div></div></div></div>
-  <div class="bar"><span>Was?</span><div class="seg sit">${SITS.map(([k,l])=>`<button class="${S.sit===k?'on':''}" aria-pressed="${S.sit===k}" data-a="sit" data-m="${k}">${l}</button>`).join('')}</div></div>
-  <div class="bar"><span>Wo?</span><div class="seg">${FIELDS.map(([k,l])=>`<button class="${ch.field===k?'on':''}" aria-pressed="${ch.field===k}" data-a="field" data-f="${k}">${l}</button>`).join('')}</div></div>
+  <div class="bar"><div class="seg sit" role="group" aria-label="Situation">${SITS.map(([k,l])=>`<button class="${S.sit===k?'on':''}" aria-pressed="${S.sit===k}" data-a="sit" data-m="${k}">${l}</button>`).join('')}</div></div>
+  <div class="bar"><div class="seg" role="group" aria-label="Feld">${FIELDS.map(([k,l])=>`<button class="${ch.field===k?'on':''}" aria-pressed="${ch.field===k}" data-a="field" data-f="${k}">${l}</button>`).join('')}</div></div>
   ${hintHtml}
   ${sk}
   ${autoHtml?`<div class="pills"><span class="cap">Eingerechnet</span>${autoHtml}</div>`:''}
