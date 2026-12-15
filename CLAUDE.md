@@ -10,12 +10,17 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 - Übersetzungen greifen nur, wenn der englische Text noch dem in `data/tr-in-*.json` entspricht. Ändert sich die Textbereinigung in `clean()`, fallen Karten still auf Englisch zurück → Build-Ausgabe „uebersetzt: karten N“ prüfen. Kosmetische Ersetzungen deshalb in der `fix`-Liste nach dem Übersetzen, nicht in `clean()`.
 - Situationen: `tools/effects.py` ordnet jede Textzeile (englisch) einer Liste `fx` zu: Situation (`sit`/`no`), Feld (`f`), Fertigkeiten, Bonus/Würfel (`m`), `opt` (zählt erst nach Antippen), `round`. Die App rechnet nur noch mit `fx`; `bonuses()` in `build.py` dient der Übersetzung und als Gegenprobe im Test.
 - Nach jedem Build `python3 tools/test_effects.py` laufen lassen; `--liste` zeigt die ganze Zuordnung zum Gegenlesen. Im Wiki-Text stecken geschützte Leerzeichen, `effects()` ersetzt sie.
+- Nach Änderungen an `effects.py` `--liste` vorher/nachher vergleichen und die Unterschiede lesen: Der Test kennt nur bekannte Fälle. Jeden Fund dort als Prüffall ergänzen.
 
 ## Fallen
 
 - Kartenbilder werden von static.wikia.nocookie.net geladen und brauchen einen Referer: ohne (z. B. `referrerpolicy="no-referrer"`) kommt 403 mit CORP-Block.
 - Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel.
+- Spielstand: `localStorage['eh-state']`. Häkchen in `ch.fx[<Karten-Key>#<Zeilen-id>]`: 1 = zählt mit, 2 = benutzt. Situationswechsel löscht sie absichtlich nicht (kurzes Nachsehen), nur „Neue Runde“.
+- Offen: Bonuswürfel von Mitspielern auf demselben Feld werden nicht eingerechnet. „Mindestens 1 Würfel“ ist nicht im Regelheft nachgeschlagen.
 
 ## Testen
 
 - `cd app && python3 -m http.server 8765 --bind 127.0.0.1`, dann per Playwright durchklicken (Ermittler wählen, Karten suchen, jede Situation und jedes Feld) und prüfen, dass Bilder laden und die Konsole leer bleibt.
+- Schneller als Klicken: Spielstand per `localStorage` setzen und neu laden, dann die Zahlen in `.sk .v` prüfen. Handybreite 390 px, kein Querscrollen. Danach alle Ermittler × `SITS` per `render()` auf `undefined`/`NaN` prüfen.
+- Nach dem Deploy `index.html` und `cards.json` live mit `?v=<commit>` abrufen und per `sha256sum` mit `app/` vergleichen.
