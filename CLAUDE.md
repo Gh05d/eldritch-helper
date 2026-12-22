@@ -9,7 +9,7 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 - `python3 tools/scrape.py stories` – nur die persönlichen Geschichten (Masks of Nyarlathotep) nach `data/raw-stories.json` (gitignored); `build.py` hängt sie als `story` an den Ermittler. Ihre Vorlagen `tr-in-4/5` enthalten schon die `fix`-Ersetzungen, deshalb wendet der Build diese bei Geschichten vor dem Abgleich an.
 - Übersetzungen greifen nur, wenn der englische Text noch dem in `data/tr-in-*.json` entspricht. Ändert sich die Textbereinigung in `clean()`, fallen Karten still auf Englisch zurück → Build-Ausgabe „uebersetzt: karten N“ prüfen. Kosmetische Ersetzungen deshalb in der `fix`-Liste nach dem Übersetzen, nicht in `clean()`.
 - Situationen: `tools/effects.py` ordnet jede Textzeile (englisch) einer Liste `fx` zu: Situation (`sit`/`no`), Feld (`f`), Fertigkeiten, Bonus/Würfel (`m`), `opt` (zählt erst nach Antippen), `round`. Die App rechnet nur noch mit `fx`; `bonuses()` in `build.py` dient der Übersetzung und als Gegenprobe im Test.
-- `setup` am Ermittler (Startkarten, feste Verbesserung, Rest als `note`) und `reck` an Karten bzw. `textReck`/`rewardReck`/`consReck` an Geschichten entstehen in `build.py`. Abrechnungen stehen teils nur im Fließtext („Reckoning:“). Nicht zuordenbare Startausrüstung bricht den Build ab.
+- `setup` am Ermittler (Startkarten, feste Verbesserung, Marker `tok`, Rest als `note`) und `reck` an Karten bzw. `textReck`/`rewardReck`/`consReck` an Geschichten entstehen in `build.py`. Abrechnungen stehen teils nur im Fließtext („Reckoning:“). Nicht zuordenbare Startausrüstung bricht den Build ab.
 - Nach jedem Build `python3 tools/test_effects.py` laufen lassen; `--liste` zeigt die ganze Zuordnung zum Gegenlesen. Im Wiki-Text stecken geschützte Leerzeichen, `effects()` ersetzt sie.
 - Nach Änderungen an `effects.py` `--liste` vorher/nachher vergleichen und die Unterschiede lesen: Der Test kennt nur bekannte Fälle. Jeden Fund dort als Prüffall ergänzen.
 
@@ -17,6 +17,7 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 
 - Kartenbilder werden von static.wikia.nocookie.net geladen und brauchen einen Referer: ohne (z. B. `referrerpolicy="no-referrer"`) kommt 403 mit CORP-Block.
 - Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel (Wiki-Seite „Tests“, verweist auf Referenzhandbuch S. 11): gilt erst nach dem Zu-/Abschlag der Probe (`pm`, je Fertigkeit, weil Monster Stärke und Wille verschieden ändern; nicht gespeichert, Situations- oder Ermittlerwechsel setzt zurück).
+- Marker `ch.tok`, Obergrenzen laut Wiki: Fokus 2, Ressourcen 2, Zug- und Schiffstickets zusammen 2, Hinweise unbegrenzt.
 - Erfolgschance (`chance()`): rechnet mit `r` an den Effekten (`ab` = Erfolg ab, `six`/`one` = Erfolge pro 6/1), ohne Neuwürfe, „+1 auf 1 Würfel“ und „+1 Erfolg“.
 - Service Worker testen: auf localhost `sw.js` von Hand registrieren; Playwright fängt dessen Abrufe nur mit `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1` ab.
 - Spielstand: `localStorage['eh-state']`. Häkchen in `ch.fx[<Karten-Key>#<Zeilen-id>]`: 1 = zählt mit, 2 = benutzt. Situationswechsel löscht sie absichtlich nicht (kurzes Nachsehen), nur „Neue Runde“.

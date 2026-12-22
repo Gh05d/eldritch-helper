@@ -89,6 +89,8 @@ footer a{color:var(--dim)}
 .reck h2{margin-top:14px}.reck .list{max-height:62vh;overflow:auto}.reck .chip{width:100%}.reck .chip span{white-space:pre-line}
 .sk .ch{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.sk.big .ch{font-size:16px}.sk .ch small{font-weight:400;color:var(--dim);font-size:12px}
 .sk .pm{font-size:12px;min-height:32px;padding:2px 0;width:calc(100% - 10px);max-width:150px;margin-top:4px;background:transparent;border-style:dashed;color:var(--dim);white-space:nowrap}.sk .pm.on{border:1px solid var(--acc);color:var(--acc);font-weight:700}
+.toks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.tok{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 0;min-width:0}.tok.w{grid-column:span 3}.tok.w button{width:44px}
+.tok button{min-height:40px;width:30px;padding:0;border:0;background:transparent;font-size:20px;flex:none}.tok button:disabled{opacity:.25}.tok div{text-align:center;min-width:0;line-height:1.15}.tok small{display:block;letter-spacing:-.02em;font-size:10px;color:var(--dim)}.tok b{font-size:17px;font-variant-numeric:tabular-nums}.tok.has b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -112,6 +114,8 @@ if(!S.sit)S.sit='ort';
 let query='';
 let pm={}; // Zu-/Abschlag der laufenden Probe je Fertigkeit, absichtlich nicht gespeichert
 const PM=[0,-1,-2,-3,1,2];
+const TOK=[['clue','Hinweise'],['focus','Fokus',2],['res','Ressourcen',2],['train','Zugtickets'],['ship','Schiffstickets']];
+const full=(ch,k)=>{const t=ch.tok||{},max=TOK.find(x=>x[0]===k)[2];return k==='train'||k==='ship'?(t.train||0)+(t.ship||0)>=2:max?(t[k]||0)>=max:false}; // Tickets zusammen höchstens 2
 const open=new Set(); // aufgeklappte Abschnitte
 const save=()=>localStorage.setItem('eh-state',JSON.stringify(S));
 const cur=()=>S.chars.find(c=>c.id===S.cur);
@@ -235,10 +239,11 @@ function render(){
       <div class="sa"><button data-a="vit" data-k="san" data-d="-1" aria-label="Geistige Gesundheit senken">−</button><span>✦ <b>${ch.san}</b><small>/${inv.sanity}</small></span><button data-a="vit" data-k="san" data-d="1" aria-label="Geistige Gesundheit erhöhen">+</button></div></div></div></div>
   <div class="bar"><div class="seg sit" role="group" aria-label="Situation">${SITS.map(([k,l])=>`<button class="${S.sit===k?'on':''}" aria-pressed="${S.sit===k}" data-a="sit" data-m="${k}">${l}</button>`).join('')}</div></div>
   <div class="bar"><div class="seg" role="group" aria-label="Feld">${FIELDS.map(([k,l])=>`<button class="${ch.field===k?'on':''}" aria-pressed="${ch.field===k}" data-a="field" data-f="${k}">${l}</button>`).join('')}</div></div>
-  ${ch.todo?`<h2>Spielstart</h2><div class="box start">Startkarten sind eingetragen. Das fehlt noch:<ul>${ch.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button data-a="todo">Erledigt</button></div>`:''}
+  ${ch.todo?`<h2>Spielstart</h2><div class="box start">Startkarten und Marker sind eingetragen. Das fehlt noch:<ul>${ch.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button data-a="todo">Erledigt</button></div>`:''}
   ${hintHtml}
   ${sk}
   <div class="note">%: Chance auf mindestens 1 Erfolg${rules.size?' ('+[...rules].map(e=>esc(L2(e)===e.t||!e.l||e.m?e.src:e.src+': '+e.l)).join(', ')+')':''}, ohne Neuwürfe. „Probe“ antippen: Zu- oder Abschlag, z. B. Wissen −1</div>
+  <div class="toks">${TOK.map(([k,l],i)=>{const n=(ch.tok||{})[k]||0;return`<div class="tok ${i>2?'w':''} ${n?'has':''}" data-t="${k}"><button data-a="tok" data-k="${k}" data-d="-1" aria-label="${l} senken" ${n?'':'disabled'}>−</button><div><small>${l}</small><b>${n}</b></div><button data-a="tok" data-k="${k}" data-d="1" aria-label="${l} erhöhen" ${full(ch,k)?'disabled':''}>+</button></div>`}).join('')}</div>
   ${autoHtml?`<div class="pills"><span class="cap">Eingerechnet</span>${autoHtml}</div>`:''}
   ${fxHtml}
   ${nReck?`<button class="newround" data-a="reck">Abrechnung (${nReck})</button>`:''}
@@ -300,8 +305,9 @@ document.addEventListener('click',e=>{
   else if(a==='reck')return showReck();
   else if(a==='reckdone'){const r=S.reck=S.reck||{},i=b.dataset.id;r[i]?delete r[i]:r[i]=1;save();return showReck()}
   else if(a==='reckreset'){S.reck={};save();return showReck()}
+  else if(a==='tok'){const k=b.dataset.k,d=+b.dataset.d,t=ch.tok=ch.tok||{};if(d<0||!full(ch,k))t[k]=Math.max(0,(t[k]||0)+d)}
   else if(a==='todo')delete ch.todo;
-  else if(a==='newchar'){const i=invBy.get(b.dataset.n),s=i.setup||{cards:[],imp:{},note:[]};const c={id:Date.now().toString(36),inv:i.name,imp:{...s.imp},hp:i.health,san:i.sanity,cards:[...s.cards],fx:{}};if(s.note.length)c.todo=[...s.note];S.chars.push(c);S.cur=c.id;query='';$('#dlg').close()}
+  else if(a==='newchar'){const i=invBy.get(b.dataset.n),s={cards:[],imp:{},tok:{},note:[],...i.setup};const c={id:Date.now().toString(36),inv:i.name,imp:{...s.imp},hp:i.health,san:i.sanity,cards:[...s.cards],tok:{...s.tok},fx:{}};if(s.note.length)c.todo=[...s.note];S.chars.push(c);S.cur=c.id;query='';$('#dlg').close()}
   else if(a==='sit')S.sit=b.dataset.m;
   else if(a==='field')ch.field=ch.field===b.dataset.f?null:b.dataset.f;
   else if(a==='imp'){const s=b.dataset.s;ch.imp[s]=Math.max(-2,Math.min(2,(ch.imp[s]||0)+ +b.dataset.d))}

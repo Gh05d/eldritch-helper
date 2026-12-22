@@ -132,13 +132,13 @@ def image_urls(files):
     return cache
 
 
-NOTES = {'Clue': '%s Hinweis', 'Resource': '%s Ressource', 'Focus': '%s Fokus', 'Ship Ticket': '%s Schiffsticket'}
+TOKENS = {'Clue': 'clue', 'Resource': 'res', 'Focus': 'focus', 'Ship Ticket': 'ship', 'Train Ticket': 'train'}
 KINDS = {'Unique Asset': 'unique', 'Asset': 'asset', 'Spell': 'spell', 'Artifact': 'artifact', 'Condition': 'condition', 'Talent': 'condition'}
 
 
 def setup(start, cards):
-    """Startausruestung: Karten-Schluessel, feste Verbesserungen und was der Spieler selbst nehmen muss."""
-    out = {'cards': [], 'imp': {}, 'note': []}
+    """Startausruestung: Karten-Schluessel, feste Verbesserungen, Marker und was der Spieler selbst nehmen muss."""
+    out = {'cards': [], 'imp': {}, 'tok': {}, 'note': []}
     for line in start.split('\n'):
         line = line.strip().lstrip('*').strip()
         if not line:
@@ -151,8 +151,8 @@ def setup(start, cards):
             out['note'].append('Verbessere 1 Fertigkeit deiner Wahl')
             continue
         n, name = re.fullmatch(r'(?:(\d+) )?(.+)', line).groups()
-        if name in NOTES:
-            out['note'].append(NOTES[name] % (n or 1))
+        if name in TOKENS:
+            out['tok'][TOKENS[name]] = int(n or 1)
             continue
         kind = next((k for k in KINDS if name.endswith(' ' + k)), None)
         base = name[:-len(kind) - 1] if kind else name

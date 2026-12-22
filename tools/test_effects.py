@@ -78,11 +78,14 @@ for i in INV.values():
     s = i['setup']
     assert set(s['cards']) <= KEYS, i['name']
     n = len([l for l in i['start'].split('\n') if l.strip()])
-    assert n == len(s['cards']) + len(s['imp']) + len(s['note']), i['name']
-assert INV['Jenny Barnes']['setup'] == {'cards': ['asset:.25 Automatic', 'asset:Fine Jewelry'], 'imp': {}, 'note': ['1 Schiffsticket']}
-assert INV['Daniela Reyes']['setup'] == {'cards': ['condition:Headstrong'], 'imp': {}, 'note': ['1 Hinweis', '1 Ressource']}
+    assert n == len(s['cards']) + len(s['imp']) + len(s['tok']) + len(s['note']), i['name']
+assert INV['Jenny Barnes']['setup'] == {'cards': ['asset:.25 Automatic', 'asset:Fine Jewelry'], 'imp': {}, 'tok': {'ship': 1}, 'note': []}
+assert INV['Daniela Reyes']['setup'] == {'cards': ['condition:Headstrong'], 'imp': {}, 'tok': {'clue': 1, 'res': 1}, 'note': []}
 assert INV['Carson Sinclair']['setup']['cards'] == ['asset:Lucky Cigarette Case']
 assert INV['"Ashcan" Pete']['setup']['cards'] == ['unique:Duke']
+assert INV['William Yorick']['setup']['tok'] == {'focus': 1}
+assert INV['Sister Mary']['setup']['tok'] == {'ship': 1, 'clue': 1}
+assert {n for i in INV.values() for n in i['setup']['note']} == {'Verbessere 1 Fertigkeit deiner Wahl'}
 assert INV['Tommy Muldoon']['setup']['imp'] == {'will': 1}
 assert INV['Rex Murphy']['setup']['note'] == ['Verbessere 1 Fertigkeit deiner Wahl']
 # Abrechnung: auch wenn sie im Kartentext steht, immer mit deutschem Text
