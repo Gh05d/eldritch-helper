@@ -15,6 +15,7 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 
 ## Fallen
 
+- Spielregeln vor dem Einbau in der Wiki-API nachschlagen (`api.php?action=query&prop=revisions&titles=Tests|Focus|…`, nennt Seiten im Referenzhandbuch); Monsterwerte über `Category:Monsters`.
 - Kartenbilder werden von static.wikia.nocookie.net geladen und brauchen einen Referer: ohne (z. B. `referrerpolicy="no-referrer"`) kommt 403 mit CORP-Block.
 - Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel (Wiki-Seite „Tests“, verweist auf Referenzhandbuch S. 11): gilt erst nach dem Zu-/Abschlag der Probe (`pm`, je Fertigkeit, weil Monster Stärke und Wille verschieden ändern; nicht gespeichert, Situations- oder Ermittlerwechsel setzt zurück).
 - Marker `ch.tok`, Obergrenzen laut Wiki: Fokus 2, Ressourcen 2, Zug- und Schiffstickets zusammen 2, Hinweise unbegrenzt.
@@ -26,6 +27,9 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 
 ## Testen
 
+- `node tools/test_browser.cjs [Ordner für Screenshots]` nach jeder Änderung an `app/` (~25 s, vier Tests parallel, eigener Webserver, Kartenbilder ersetzt). Neue Funktion = neuer Eintrag in `TESTS`; `sweep()` prüft alle Ermittler × Situationen. Playwright-Pfad (global, pnpm) und Chrome stehen oben im Skript, änderbar per `PLAYWRIGHT`/`CHROME`.
+- Beschriftungen in schmalen Kacheln: `scrollWidth > clientWidth` am innersten Element prüfen, nicht an der Kachel, und den Screenshot ansehen.
 - `cd app && python3 -m http.server 8765 --bind 127.0.0.1`, dann per Playwright durchklicken (Ermittler wählen, Karten suchen, jede Situation und jedes Feld) und prüfen, dass Bilder laden und die Konsole leer bleibt.
 - Schneller als Klicken: Spielstand per `localStorage` setzen und neu laden, dann die Zahlen in `.sk .v` prüfen. Handybreite 390 px, kein Querscrollen. Danach alle Ermittler × `SITS` per `render()` auf `undefined`/`NaN` prüfen.
-- Nach dem Deploy `index.html` und `cards.json` live mit `?v=<commit>` abrufen und per `sha256sum` mit `app/` vergleichen.
+- Nach dem Push erscheint der Lauf erst nach einigen Sekunden in `gh run list` → nach `headSha` suchen und wiederholen. Scheitert er mit „Found 0 artifact(s)“ (GitHub-Fehler, deshalb zwei Jobs in `pages.yml`): `gh run rerun <id>`.
+- Nach dem Deploy `index.html`, `cards.json` und `sw.js` live mit `?v=<commit>` abrufen und mit `app/` vergleichen (`cmp`).
