@@ -65,6 +65,30 @@ for c in D['cards']:
         continue
     have = {(m['s'], m['b']) for e in c['fx'] for m in e.get('m', []) if 'b' in m}
     assert {(b['skill'], b['val']) for b in c['bonuses']} <= have, c['name']
+# Startausruestung: jede Zeile ist zugeordnet, jede Karte existiert
+KEYS = {c['type'] + ':' + c['name'] for c in D['cards']}
+INV = {i['name']: i for i in D['investigators']}
+for i in INV.values():
+    s = i['setup']
+    assert set(s['cards']) <= KEYS, i['name']
+    n = len([l for l in i['start'].split('\n') if l.strip()])
+    assert n == len(s['cards']) + len(s['imp']) + len(s['note']), i['name']
+assert INV['Jenny Barnes']['setup'] == {'cards': ['asset:.25 Automatic', 'asset:Fine Jewelry'], 'imp': {}, 'note': ['1 Schiffsticket']}
+assert INV['Daniela Reyes']['setup'] == {'cards': ['condition:Headstrong'], 'imp': {}, 'note': ['1 Hinweis', '1 Ressource']}
+assert INV['Carson Sinclair']['setup']['cards'] == ['asset:Lucky Cigarette Case']
+assert INV['"Ashcan" Pete']['setup']['cards'] == ['unique:Duke']
+assert INV['Tommy Muldoon']['setup']['imp'] == {'will': 1}
+assert INV['Rex Murphy']['setup']['note'] == ['Verbessere 1 Fertigkeit deiner Wahl']
+# Abrechnung: auch wenn sie im Kartentext steht, immer mit deutschem Text
+for x, fs in [(c, ('text', 'action', 'reckoning')) for c in D['cards']]:
+    assert ('reck' in x) == any('Reckoning:' in x[f] or (f == 'reckoning' and x[f]) for f in fs), x['name']
+    assert 'reck' not in x or x['reck']['d'], x['name']
+CB = {c['name']: c for c in D['cards']}
+assert sum('reck' in c for c in D['cards']) == 61
+assert CB['King in Yellow']['reck']['t'] == 'Gain a Blight Condition.'
+for n, k in (("\"Skids\" O'Toole", 'text'), ('Rex Murphy', 'reward'), ('Rex Murphy', 'cons'), ('Silas Marsh', 'cons'), ('Ursula Downs', 'cons')):
+    assert INV[n]['story'][k + 'Reck']['d'], n
+assert INV["\"Skids\" O'Toole"]['story']['textReck']['d'].count('\n') == 2
 print('ok')
 if '--liste' in sys.argv:
     rows = [(c['name'], e) for c in D['cards'] for e in c['fx']] + [(i['name'], e) for i in D['investigators'] for e in

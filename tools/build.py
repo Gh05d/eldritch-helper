@@ -132,6 +132,47 @@ def image_urls(files):
     return cache
 
 
+NOTES = {'Clue': '%s Hinweis', 'Resource': '%s Ressource', 'Focus': '%s Fokus', 'Ship Ticket': '%s Schiffsticket'}
+KINDS = {'Unique Asset': 'unique', 'Asset': 'asset', 'Spell': 'spell', 'Artifact': 'artifact', 'Condition': 'condition', 'Talent': 'condition'}
+
+
+def setup(start, cards):
+    """Startausruestung: Karten-Schluessel, feste Verbesserungen und was der Spieler selbst nehmen muss."""
+    out = {'cards': [], 'imp': {}, 'note': []}
+    for line in start.split('\n'):
+        line = line.strip().lstrip('*').strip()
+        if not line:
+            continue
+        m = re.fullmatch(r'Improve (\w+)', line)
+        if m:
+            out['imp'][m[1].lower()] = 1
+            continue
+        if line == 'Improve 1 skill of your choice':
+            out['note'].append('Verbessere 1 Fertigkeit deiner Wahl')
+            continue
+        n, name = re.fullmatch(r'(?:(\d+) )?(.+)', line).groups()
+        if name in NOTES:
+            out['note'].append(NOTES[name] % (n or 1))
+            continue
+        kind = next((k for k in KINDS if name.endswith(' ' + k)), None)
+        base = name[:-len(kind) - 1] if kind else name
+        hit = [c for c in cards if c['name'] == base and (not kind or c['type'] == KINDS[kind])]
+        if len(hit) != 1:
+            raise SystemExit('Startausruestung nicht zugeordnet: ' + line)
+        out['cards'] += [hit[0]['type'] + ':' + base] * int(n or 1)
+    return out
+
+
+def reck(x, *fields):
+    """Abrechnungseffekt aus eigenem Feld oder aus dem Text ab 'Reckoning:'."""
+    t, d = x.get('reckoning', ''), x.get('reckoningDe', '')
+    for f in fields:
+        if not t and 'Reckoning:' in x.get(f, ''):
+            t = x[f].split('Reckoning:', 1)[1].strip()
+            d = x.get(f + 'De', '').partition('Abrechnung:')[2].strip()
+    return {'t': t, 'd': d} if t else None
+
+
 def main():
     de = json.loads(DE.read_text()) if DE.exists() else {}
     cards, invs, skipped = [], [], []
@@ -234,11 +275,19 @@ def main():
                     x[f + 'De'] = re.sub(pat, de_, x[f + 'De'])
     for c in cards:
         c['fx'] = effects(c['text'], c.get('textDe', ''), c['action'], c.get('actionDe', ''), c['type'] == 'spell')
+        r = reck(c, 'text', 'action')
+        if r:
+            c['reck'] = r
     for i in invs:
         i['fx'] = effects(i['abilities'], i.get('abilitiesDe', ''))
+        i['setup'] = setup(i['start'], cards)
     for st in stories:
         for f in ('reward', 'cons'):
             st[f + 'Fx'] = effects(st[f], st.get(f + 'De', ''))
+        for f in ('text', 'reward', 'cons'):
+            r = reck(st, f)
+            if r:
+                st[f + 'Reck'] = r
     print('uebersetzt: karten', sum(1 for c in cards if c.get('textDe') or c.get('actionDe')), 'ermittler', sum(1 for i in invs if i.get('abilitiesDe')), 'geschichten', sum(1 for t in stories if t.get('textDe')), 'von', len(stories))
     urls = image_urls([c['file'] for c in cards] + [i['file'] for i in invs])
     miss = [c for c in cards if not urls.get(c['file'].replace(' ', '_')) and not urls.get(c['file'])]
