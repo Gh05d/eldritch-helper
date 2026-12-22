@@ -193,6 +193,17 @@ def classify(line, spell=False, action=False):
         e['swap'] = m.group(1)
     if 'once per round' in low:
         e['round'] = True
+    r = {}  # Wertung der Wuerfel fuer die Erfolgschance
+    if '4, 5, and 6' in low:
+        r['ab'] = 4
+    elif "only 6's" in low:
+        r['ab'] = 6
+    if re.search(r'each 6 you roll .*counts as (2|two) successes', low):
+        r['six'] = 2
+    if 'each 1 negates 1 success' in low:
+        r['one'] = -1
+    if r:
+        e['r'] = r
     lab = label(kind, line, sk, ms)
     if lab:
         e['l'] = lab

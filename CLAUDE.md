@@ -16,10 +16,12 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 ## Fallen
 
 - Kartenbilder werden von static.wikia.nocookie.net geladen und brauchen einen Referer: ohne (z. B. `referrerpolicy="no-referrer"`) kommt 403 mit CORP-Block.
-- Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel.
+- Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel (Wiki-Seite „Tests“, verweist auf Referenzhandbuch S. 11): gilt erst nach dem Zu-/Abschlag der Probe, den die App nicht kennt.
+- Erfolgschance (`chance()`): rechnet mit `r` an den Effekten (`ab` = Erfolg ab, `six`/`one` = Erfolge pro 6/1), ohne Neuwürfe, „+1 auf 1 Würfel“ und „+1 Erfolg“.
+- Service Worker testen: auf localhost `sw.js` von Hand registrieren; Playwright fängt dessen Abrufe nur mit `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1` ab.
 - Spielstand: `localStorage['eh-state']`. Häkchen in `ch.fx[<Karten-Key>#<Zeilen-id>]`: 1 = zählt mit, 2 = benutzt. Situationswechsel löscht sie absichtlich nicht (kurzes Nachsehen), nur „Neue Runde“.
 - Abrechnungs-Häkchen: `S.reck[<Ermittler-id>|<Karten-Key>|<Kopie>]`. „Rückgängig“ (`toast()`) stellt gezielt nur das Gelöschte wieder her, nicht den ganzen Spielstand.
-- Offen: Bonuswürfel von Mitspielern auf demselben Feld werden nicht eingerechnet. „Mindestens 1 Würfel“ ist nicht im Regelheft nachgeschlagen.
+- Offen: Bonuswürfel von Mitspielern auf demselben Feld werden nicht eingerechnet.
 
 ## Testen
 

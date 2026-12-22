@@ -87,6 +87,7 @@ footer a{color:var(--dim)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(94vw,520px);display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--acc);border-radius:var(--r);padding:8px 8px 8px 14px;font-size:14px;box-shadow:0 6px 24px #000a;z-index:5}
 .toast[hidden]{display:none}.toast button{flex:none;color:var(--acc);font-weight:600}
 .reck h2{margin-top:14px}.reck .list{max-height:62vh;overflow:auto}.reck .chip{width:100%}.reck .chip span{white-space:pre-line}
+.sk .ch{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.sk.big .ch{font-size:16px}.sk .ch small{font-weight:400;color:var(--dim);font-size:12px}
 </style>
 </head>
 <body>
@@ -166,6 +167,17 @@ function toast(msg,undo){ // kurze Meldung mit Rückgängig
   undoT=setTimeout(hideToast,8000);
 }
 function hideToast(){undoFn=null;clearTimeout(undoT);$('#toast').hidden=true}
+function chance(ch,s,n,fx){ // Verteilung der Erfolge bei n Würfeln, ohne Neuwürfe
+  let six=1,one=0;const ab=new Set(),src=[];
+  for(const e of fx)if(e.r&&counts(ch,e)&&(!e.sk||e.sk.includes(s))){
+    if(e.r.ab)ab.add(e.r.ab);if(e.r.six)six=e.r.six;if(e.r.one)one=e.r.one;src.push(e)}
+  const from=ab.size===1?[...ab][0]:5; // Gesegnet und Verflucht heben sich auf
+  const val=w=>w===6?six:w>=from?1:w===1?one:0;
+  let p=new Map([[0,1]]);
+  for(let i=0;i<n;i++){const q=new Map();for(const [k,v] of p)for(let w=1;w<7;w++){const t=k+val(w);q.set(t,(q.get(t)||0)+v/6)}p=q}
+  let hit=0,avg=0;for(const [k,v] of p)if(k>0){hit+=v;avg+=k*v}
+  return{pct:Math.min(99,Math.round(hit*100)),avg,src};
+}
 const sgn=n=>(n>0?'+':'−')+Math.abs(n);
 
 function render(){
@@ -173,10 +185,11 @@ function render(){
   const ch=cur(),m=$('#main');
   if(!ch){m.innerHTML=`<h2>Los geht's</h2><div class="box">Wähle deinen Ermittler, dann füge deine Karten per Suche hinzu. Die Werte werden automatisch berechnet.</div><p><button data-a="pick" style="width:100%">Ermittler wählen</button></p>`;return}
   const inv=invBy.get(ch.inv),fx=effects(ch),big=mains(ch,fx),all=big.length===5;
-  const tile=([s,l])=>{const r=skill(ch,s,fx),isBig=big.includes(s);
+  const rules=new Set();
+  const tile=([s,l])=>{const r=skill(ch,s,fx),isBig=big.includes(s),c=chance(ch,s,r.total,fx);if(isBig)c.src.forEach(e=>rules.add(e));
     const sum=r.base+(r.imp?' '+sgn(r.imp):'')+(r.best?' +'+r.best.n:'');
     const why=[r.best?`<span>+${r.best.n} ${esc(r.best.src)}</span>`:'',...r.dice.map(d=>`<span class="${d.n>0?'gold':'bad'}">${sgn(d.n)} Würfel ${esc(d.src)}</span>`),r.cap?`<span class="bad">höchstens ${r.cap.n}: ${esc(r.cap.src)}</span>`:''].join('');
-    return`<div class="sk ${isBig&&!all?'big':''} ${r.extra>0?'dice':r.total>r.base?'up':r.total<r.base?'down':''}"><div class="l">${isBig&&!all?SKN[s]:l}</div><div class="v">${r.total}</div><div class="d">${sum}${r.extra?` <b class="${r.extra>0?'gold':'bad'}">${sgn(r.extra)}🎲</b>`:''}</div>${isBig&&!all?`<div class="why">${why}</div>`:''}<div class="st"><button data-a="imp" data-s="${s}" data-d="-1" aria-label="${SKN[s]} senken">−</button><button data-a="imp" data-s="${s}" data-d="1" aria-label="${SKN[s]} verbessern">+</button></div></div>`};
+    return`<div class="sk ${isBig&&!all?'big':''} ${r.extra>0?'dice':r.total>r.base?'up':r.total<r.base?'down':''}"><div class="l">${isBig&&!all?SKN[s]:l}</div><div class="v">${r.total}</div><div class="d">${sum}${r.extra?` <b class="${r.extra>0?'gold':'bad'}">${sgn(r.extra)}🎲</b>`:''}</div><div class="ch">${c.pct} %${isBig&&!all?` <small>Ø ${c.avg.toFixed(1).replace('.',',')} Erfolge</small>`:''}</div>${isBig&&!all?`<div class="why">${why}</div>`:''}<div class="st"><button data-a="imp" data-s="${s}" data-d="-1" aria-label="${SKN[s]} senken">−</button><button data-a="imp" data-s="${s}" data-d="1" aria-label="${SKN[s]} verbessern">+</button></div></div>`};
   const sk=all?`<div class="skills">${SK.map(tile).join('')}</div>`
     :`<div class="skills main n${big.length}">${SK.filter(x=>big.includes(x[0])).map(tile).join('')}</div><div class="skills rest n${5-big.length}">${SK.filter(x=>!big.includes(x[0])).map(tile).join('')}</div>`;
   const touches=e=>!e.sk||all||e.sk.some(s=>big.includes(s)); // betrifft eine Fertigkeit, die hier geprobt wird
@@ -222,6 +235,7 @@ function render(){
   ${ch.todo?`<h2>Spielstart</h2><div class="box start">Startkarten sind eingetragen. Das fehlt noch:<ul>${ch.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button data-a="todo">Erledigt</button></div>`:''}
   ${hintHtml}
   ${sk}
+  <div class="note">%: Chance auf mindestens 1 Erfolg${rules.size?' ('+[...rules].map(e=>esc(L2(e)===e.t||!e.l||e.m?e.src:e.src+': '+e.l)).join(', ')+')':''}, ohne Neuwürfe und ohne Zu- oder Abschlag der Probe</div>
   ${autoHtml?`<div class="pills"><span class="cap">Eingerechnet</span>${autoHtml}</div>`:''}
   ${fxHtml}
   ${nReck?`<button class="newround" data-a="reck">Abrechnung (${nReck})</button>`:''}

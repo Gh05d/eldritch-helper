@@ -65,6 +65,12 @@ for c in D['cards']:
         continue
     have = {(m['s'], m['b']) for e in c['fx'] for m in e.get('m', []) if 'b' in m}
     assert {(b['skill'], b['val']) for b in c['bonuses']} <= have, c['name']
+# Wertung der Wuerfel: ab = Erfolg ab, six = Erfolge pro 6, one = Erfolge pro 1
+RU = {c['name']: e['r'] for c in D['cards'] for e in c['fx'] if 'r' in e}
+assert RU == {'Blessed': {'ab': 4}, 'Cursed': {'ab': 6}, 'Blunderbuss': {'six': 2, 'one': -1},
+              **{n: {'six': 2} for n in ('Azure Flame', 'Chainsaw', 'Double-barreled Shotgun', 'Fine Clothes', 'Glass of Mortlan', 'Grotesque Compendium')}}, RU
+assert [(i['name'], k) for i in D['investigators'] for k in ('fx', 'rewardFx', 'consFx')
+        for e in (i['fx'] if k == 'fx' else i['story'][k]) if 'r' in e] == [('Agnes Baker', 'rewardFx')]
 # Startausruestung: jede Zeile ist zugeordnet, jede Karte existiert
 KEYS = {c['type'] + ':' + c['name'] for c in D['cards']}
 INV = {i['name']: i for i in D['investigators']}
