@@ -16,7 +16,7 @@ Ermittlerbogen für Eldritch Horror: statische PWA ohne Build-Schritt, live auf 
 ## Fallen
 
 - Kartenbilder werden von static.wikia.nocookie.net geladen und brauchen einen Referer: ohne (z. B. `referrerpolicy="no-referrer"`) kommt 403 mit CORP-Block.
-- Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel (Wiki-Seite „Tests“, verweist auf Referenzhandbuch S. 11): gilt erst nach dem Zu-/Abschlag der Probe, den die App nicht kennt.
+- Regel im Rechner: pro Fertigkeit zählt nur der höchste Bonus, Verbesserungsmarker und alle Bonuswürfel addieren sich dazu. Mindestens 1 Würfel (Wiki-Seite „Tests“, verweist auf Referenzhandbuch S. 11): gilt erst nach dem Zu-/Abschlag der Probe (`pm`, je Fertigkeit, weil Monster Stärke und Wille verschieden ändern; nicht gespeichert, Situations- oder Ermittlerwechsel setzt zurück).
 - Erfolgschance (`chance()`): rechnet mit `r` an den Effekten (`ab` = Erfolg ab, `six`/`one` = Erfolge pro 6/1), ohne Neuwürfe, „+1 auf 1 Würfel“ und „+1 Erfolg“.
 - Service Worker testen: auf localhost `sw.js` von Hand registrieren; Playwright fängt dessen Abrufe nur mit `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1` ab.
 - Spielstand: `localStorage['eh-state']`. Häkchen in `ch.fx[<Karten-Key>#<Zeilen-id>]`: 1 = zählt mit, 2 = benutzt. Situationswechsel löscht sie absichtlich nicht (kurzes Nachsehen), nur „Neue Runde“.
