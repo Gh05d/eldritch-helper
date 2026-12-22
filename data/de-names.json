@@ -1201,7 +1201,6 @@
 "Razzia"
 ],
 "Practiced": [
-"Experte",
 "Geübt",
 "Erfahren",
 "Routiniert"
@@ -1437,6 +1436,7 @@
 "Schmiedehammer"
 ],
 "Specialist": [
+"Experte",
 "Spezialist",
 "Spezialistin",
 "Fachmann"
