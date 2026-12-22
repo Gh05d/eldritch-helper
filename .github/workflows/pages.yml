@@ -10,16 +10,23 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: true
+# Zwei Jobs mit Absicht: Direkt nach dem Hochladen listet GitHub das Paket manchmal noch nicht
+# ("Found 0 artifact(s)"), der Start des zweiten Jobs verschafft ein paar Sekunden.
+# https://github.com/actions/deploy-pages/issues/458
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
